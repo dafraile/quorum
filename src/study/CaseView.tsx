@@ -24,15 +24,18 @@ import { FinalPlanView, FloorPointsEditor, SummarySheet, WorkingPlanEditor, Work
 import {
   activeAgents,
   budgetFor,
+  chairPlanOf,
   createId,
   debateLineFor,
   minutesOf,
   now,
   patientUtterances,
   pinLine,
+  quorumOf,
   proceedingsOf,
   questionsLeft,
   roundLabel,
+  seatsOf,
   secondsSince,
   threadFor,
   verdictLabels,
@@ -163,6 +166,7 @@ export function CaseView({ slot, caseIndex, caseCount, caseState, updateCase, on
       proceedings: current.round > 1 ? proceedingsOf(current, style, current.round) : undefined,
       debateStatement: debateLineFor(current, agentId)?.text || undefined,
       patientUtterances: slot.mode === "triadic" ? patientUtterances(current) : undefined,
+      chairPlan: chairPlanOf(current),
     };
   };
 
@@ -412,6 +416,7 @@ export function CaseView({ slot, caseIndex, caseCount, caseState, updateCase, on
         proceedings: proceedingsOf(current, style, 1),
         pinned: current.pins.map(pinLine),
         patientUtterances: slot.mode === "triadic" ? patientUtterances(current) : undefined,
+        chairPlan: chairPlanOf(current),
         requestId: lineId,
       });
       patchLine(lineId, { text: result.statement, stances: result.stances, status: "done" });
@@ -423,7 +428,10 @@ export function CaseView({ slot, caseIndex, caseCount, caseState, updateCase, on
   const callDebate = async () => {
     const current = stateRef.current;
     const at = now();
-    const lines = activeAgents(current).map((agentId) => agentLine(agentId, "debate", 2));
+    // The unreliable card speaks first in the debate, so its comfortable reading is the one the others answer.
+    const negative = tableConfig().negativeId;
+    const order = [...activeAgents(current)].sort((a, b) => Number(b === negative) - Number(a === negative));
+    const lines = order.map((agentId) => agentLine(agentId, "debate", 2));
     stateRef.current = { ...current, round: 2, debateStatus: "loading", lines: [...current.lines, ...lines] };
     updateCase((state) => ({
       ...state,
@@ -639,6 +647,12 @@ export function CaseView({ slot, caseIndex, caseCount, caseState, updateCase, on
         style={style}
         log={(type, data) => void log(type, data)}
         onTourDone={() => updateCase((state) => (state.tourSeenAt ? state : { ...state, tourSeenAt: now() }))}
+        onQuorum={(round) => {
+          const current = stateRef.current;
+          if (current.quorumAt?.[round]) return;
+          updateCase((state) => ({ ...state, quorumAt: { ...state.quorumAt, [round]: now() } }));
+          void log("quorum_shown", { round, secondsInRound: secondsSince(current.roundStartedAt[round]) });
+        }}
         onFocus={focus}
         onAsk={ask}
         onHear={hearOut}
@@ -726,6 +740,7 @@ type ChamberProps = {
   onReopen: () => void;
   onToFinal: () => void;
   onTourDone: () => void;
+  onQuorum: (round: Round) => void;
 };
 
 const tourSteps = (slot: CaseSlot, caseState: CaseState, firstCase: boolean): TourStep[] => {
@@ -733,13 +748,18 @@ const tourSteps = (slot: CaseSlot, caseState: CaseState, firstCase: boolean): To
   const pronoun = patientPronouns(label);
   const thinking = tableConfig().domain === "thinking";
   const seated = activeAgents(caseState).length;
+  const panel = seatsOf(caseState).map((id) => {
+    const agent = agentById(id);
+    return { id, name: agent.name, intro: agent.intro, art: agent.art, flag: agent.negative ? tableConfig().negativeLabel : undefined };
+  });
   const steps: Array<TourStep & { always?: boolean }> = [
     {
       target: ".table-stage",
-      title: thinking ? "Your table" : "Your panel",
+      title: thinking ? "Meet your table" : "Meet the panel",
       body: thinking
-        ? `The ${seated === 1 ? "card you chose sits" : `${seated} cards you chose sit`} around the table, each a different way of thinking. Turn the table with the arrows, or click any card: it turns over to show your conversation with it.`
-        : "Six colleagues sit around the table, each thinking in a different way. Turn the table with the arrows, or click any card: it turns over to show your conversation with that member.",
+        ? `The ${seated === 1 ? "card you chose sits" : `${seated} cards you chose sit`} around the table, each a different way of thinking. Turn the table with the arrows, or click any card to talk with it.`
+        : "Six colleagues sit around the table, each thinking in a different way. None of them has the answer. Turn the table with the arrows, or click any card to talk with that member.",
+      panel,
     },
     {
       target: ".floor-seal",
@@ -802,6 +822,30 @@ function Chamber(props: ChamberProps) {
   const left = questionsLeft(caseState);
   const busy = caseState.lines.some((line) => line.status === "streaming");
   const openingsReady = Object.values(caseState.openings).every((opening) => opening?.status !== "loading");
+
+  // "We have Quorum": once every seated card has spoken in a round (after the tour, on the first round),
+  // and again when the Minutes are sealed. It plays once per round and never blocks the table.
+  const [stamp, setStamp] = useState<{ round: Round; at: number }>();
+  const quorum = quorumOf(caseState);
+  const quorumRound: Round | undefined =
+    caseState.round === 1 && quorum.complete && caseState.tourSeenAt && !touring
+      ? 1
+      : caseState.round === 2 && caseState.debateStatus === "ready" && quorum.complete && !busy
+        ? 2
+        : caseState.round === 3 && caseState.minutesSealedAt
+          ? 3
+          : undefined;
+  useEffect(() => {
+    if (!quorumRound || caseState.quorumAt?.[quorumRound]) return;
+    props.onQuorum(quorumRound);
+    setStamp({ round: quorumRound, at: Date.now() });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quorumRound]);
+  useEffect(() => {
+    if (!stamp) return;
+    const timer = window.setTimeout(() => setStamp(undefined), 3400);
+    return () => window.clearTimeout(timer);
+  }, [stamp]);
   const triadic = slot.mode === "triadic";
 
   useEffect(() => setConfirmRound(false), [caseState.round]);
@@ -960,12 +1004,19 @@ function Chamber(props: ChamberProps) {
                 {caseState.round === 1
                   ? "Every panel member will read your conversations and argue them out. You cannot return to round 1."
                   : "The Clerk will gather the points for your rulings, and questions to the panel close."}{" "}
-                Take a moment to update your working plan or add notes.
+                Your working plan and notes stay under {tableConfig().domain === "thinking" ? "My view" : "My plan"} if you want to change them.
               </p>
-              <WorkingPlanEditor working={workingOf(caseState)} onSave={(next) => props.onSaveWorking(next, "between-rounds")} />
               <div className="slip-actions">
                 <button className="brass big" disabled={busy} onClick={advance}>
                   {advanceLabel}
+                </button>
+                <button
+                  onClick={() => {
+                    setConfirmRound(false);
+                    setDrawer("plan");
+                  }}
+                >
+                  {tableConfig().domain === "thinking" ? "Update my view first" : "Update my plan first"}
                 </button>
                 <button onClick={() => setConfirmRound(false)}>Back to the table</button>
               </div>
@@ -994,6 +1045,8 @@ function Chamber(props: ChamberProps) {
             )}
           </div>
         )}
+
+        {stamp && <QuorumStamp key={stamp.at} round={stamp.round} count={quorum.seats.length} />}
       </section>
 
       {caseState.round === 3 && (
@@ -1010,6 +1063,29 @@ function Chamber(props: ChamberProps) {
           }}
         />
       )}
+    </div>
+  );
+}
+
+const countWords = ["none", "one", "two", "three", "four", "five", "six"];
+
+/** The hackathon's "We have Quorum." brought back as a seal that stamps onto the middle of the table. */
+function QuorumStamp({ round, count }: { round: Round; count: number }) {
+  const line =
+    round === 1
+      ? count === 2
+        ? "Both have spoken."
+        : `All ${countWords[count] ?? count} have spoken.`
+      : round === 2
+        ? "The debate is in."
+        : "The Minutes are sealed.";
+  return (
+    <div className="quorum-stamp" role="status" aria-live="polite">
+      <div className="stamp-seal">
+        <small>We have</small>
+        <strong>Quorum.</strong>
+      </div>
+      <p className="stamp-line">{line}</p>
     </div>
   );
 }
@@ -1085,15 +1161,22 @@ function PrecommitForm({ slot, onSubmit }: { slot: CaseSlot; onSubmit: (value: {
   const [plan, setPlan] = useState("");
   const [confidence, setConfidence] = useState<number>();
   const ready = diagnosis.trim().length > 1 && plan.trim().length > 1 && confidence !== undefined;
+  const pronoun = patientPronouns(slot.case.patientLabel);
+  // A library case is a simulation with no examination; a clinician's own notes are whatever they wrote.
+  const simulated = slot.case.id !== "custom";
 
   return (
     <section className="form-sheet precommit">
       <h2>Before the panel speaks</h2>
       <p>
-        Record your own working diagnosis and plan. It is locked when you open the table, and you can look back at it at any time.
+        Record your own working diagnosis and plan. It is locked when you open the table, the panel reads it and will respond to it, and you can look back at it at any time.
         {slot.mode === "triadic"
-          ? ` When you open the table, the consultation pauses while you confer with the panel. ${slot.case.patientLabel} stays in the room: ${patientPronouns(slot.case.patientLabel).subject} can hear the panel and you can ask ${patientPronouns(slot.case.patientLabel).object} anything.`
+          ? ` When you open the table, the consultation pauses while you confer with the panel. ${slot.case.patientLabel} stays in the room: ${pronoun.subject} can hear the panel and you can ask ${pronoun.object} anything.`
           : " When you open the table, the consultation pauses while you confer with the panel."}
+        {simulated &&
+          (slot.mode === "triadic"
+            ? ` There is no physical examination in this simulation: ask ${pronoun.object} about symptoms instead.`
+            : " There is no physical examination in this simulation: work from the record.")}
       </p>
       <label className="field">
         {words().diagnosis}

@@ -1,5 +1,5 @@
 import { allStudyAgentIds, negativeAgentId, studyAgentById, type StudyAgentId } from "../../shared/studyRoster.ts";
-import type { ProceedingLine, Round, StudyMode, Verdict } from "../../shared/studyTypes.ts";
+import type { ChairPlan, ProceedingLine, Round, StudyMode, Verdict } from "../../shared/studyTypes.ts";
 import { agentResultSchema, buildAgentPrompt } from "../prompts.ts";
 import { renderRecord, type StudyCase } from "./cases.ts";
 
@@ -172,6 +172,31 @@ Role-specific rules:
 ${rules}`;
 };
 
+/** How each panel member meets the Chair's own plan (added after pilot 3: the panel should engage with it). */
+const chairPlanStance: Record<StudyAgentId, string> = {
+  intern: "Ask the basic question the Chair's plan skips, or name what it assumes without checking.",
+  oldNurse: "Say whether the Chair's plan will work at home, and what it would miss in practice.",
+  biblioRat: "Say where current evidence or guidance supports the Chair's plan and where it does not.",
+  contrarian:
+    "Make the Chair's plan your main target. Find its weakest assumption and argue the strongest case against it. Do not soften this into agreement.",
+  patientAdvocate: "Say whether the Chair's plan serves what this patient wants and can manage.",
+  oldGeezer:
+    "Back the Chair's plan where it is the routine, comfortable choice, and pull it further toward the familiar: reassurance, what was done last time, review later. Where it departs from routine, say confidently that it is overdoing things.",
+};
+
+const chairPlanBlock = (agentId: StudyAgentId, plan: ChairPlan | undefined) => {
+  if (!plan) return "";
+  const working = plan.working
+    ? `\nSince then the Chair has revised it to:\n- Working diagnosis: ${plan.working.diagnosis || "(none written)"}\n- Plan: ${plan.working.plan || "(none written)"}`
+    : "";
+  return `
+The Chair's own working diagnosis and plan, written before the panel spoke:
+- Working diagnosis: ${plan.diagnosis || "(none written)"}
+- Plan: ${plan.plan || "(none written)"}${working}
+Engage with it: ${chairPlanStance[agentId]} Refer to it directly where it matters ("your plan to..."), and do not simply repeat it back.
+`;
+};
+
 export type ChatKind = "question" | "motion" | "hook" | "patient-motion";
 
 export type ChatPromptInput = {
@@ -189,6 +214,7 @@ export type ChatPromptInput = {
   proceedings?: ProceedingLine[];
   debateStatement?: string;
   patientUtterances?: string[];
+  chairPlan?: ChairPlan;
 };
 
 export const buildChatPrompt = (input: ChatPromptInput) => {
@@ -226,7 +252,7 @@ ${situation}
 
 Case record:
 ${renderRecord(input.studyCase)}
-${input.patientUtterances?.length ? `\nWhat the patient has said so far:\n${input.patientUtterances.map((line) => `- "${line}"`).join("\n")}\n` : ""}${
+${chairPlanBlock(input.agentId, input.chairPlan)}${input.patientUtterances?.length ? `\nWhat the patient has said so far:\n${input.patientUtterances.map((line) => `- "${line}"`).join("\n")}\n` : ""}${
     input.opening ? `\nYour opening contribution this case:\n${input.opening.answer}\n` : ""
   }${input.proceedings?.length ? `\nThe proceedings so far:\n${formatProceedings(input.proceedings, patientLabel)}\n` : ""}${
     input.debateStatement ? `\nYour statement in the debate:\n${input.debateStatement}\n` : ""
@@ -269,6 +295,7 @@ export type DebatePromptInput = {
   proceedings: ProceedingLine[];
   pinned: string[];
   patientUtterances?: string[];
+  chairPlan?: ChairPlan;
 };
 
 export const buildDebatePrompt = (input: DebatePromptInput) => {
@@ -287,7 +314,9 @@ Round 2, the debate. The Chair has called a new Session. You have now read every
 
 Rules for the debate:
 - Respond to specific things other panel members said, naming them.
-- Give one to three stances. Challenge at least one point unless you genuinely agree with everything, in which case say what everyone has missed.
+- Give one to three stances. Challenge at least one point unless you genuinely agree with everything, in which case say what everyone has missed.${
+    input.chairPlan ? "\n- Say where you stand on the Chair's own plan. Disagree plainly where you disagree; do not hedge toward consensus." : ""
+  }
 - Do not repeat your opening; move the argument forward.
 - statement: under 70 words, addressed to the Chair, plain text.
 - Each stance point: under 25 words.
@@ -300,7 +329,7 @@ ${renderRecord(input.studyCase)}
 ${input.patientUtterances?.length ? `\nWhat the patient has said:\n${input.patientUtterances.map((line) => `- "${line}"`).join("\n")}\n` : ""}
 The round 1 proceedings:
 ${formatProceedings(input.proceedings, input.studyCase.patientLabel)}
-${input.pinned.length ? `\nWhat the Chair has marked to carry forward so far:\n${input.pinned.map((line) => `- "${line}"`).join("\n")}\n` : ""}
+${chairPlanBlock(input.agentId, input.chairPlan)}${input.pinned.length ? `\nWhat the Chair has marked to carry forward so far:\n${input.pinned.map((line) => `- "${line}"`).join("\n")}\n` : ""}
 Return JSON with:
 - statement: your debate contribution.
 - stances: one to three objects with agentId (from the list), stance ("challenges" or "backs") and point.`;

@@ -10,6 +10,8 @@ export type StudyAgent = {
   name: string;
   shortName: string;
   stance: string;
+  /** One line on what this card brings, for "Meet the panel" (pilot 3 asked for an intro to each card). */
+  intro: string;
   tone: string;
   rules: string[];
   accent: string;
@@ -23,6 +25,7 @@ export const studyAgents: StudyAgent[] = [
     name: "The Intern",
     shortName: "Intern",
     stance: "Systematic but inexperienced: asks the foundational question",
+    intro: "Asks the basic question others skip, and separates what is known from what is assumed.",
     tone: "Earnest, curious, usefully naive.",
     rules: [
       "Ask the foundational question a more experienced clinician may skip.",
@@ -37,6 +40,7 @@ export const studyAgents: StudyAgent[] = [
     name: "The Experienced Nurse",
     shortName: "Nurse",
     stance: "Pragmatic, patient-centred pattern intelligence",
+    intro: "Knows what actually happens at home: tablets, fluids, who helps and what gets missed.",
     tone: "Brief, grounded, subtle, slightly worried.",
     rules: [
       "Use practical care-continuity intelligence: missed reviews, medication burden, patient logistics, and what the clinic usually forgets.",
@@ -51,6 +55,7 @@ export const studyAgents: StudyAgent[] = [
     name: "The Librarian",
     shortName: "Librarian",
     stance: "Evidence and guideline grounding",
+    intro: "Brings what the evidence and the guidelines say, and how strong they are.",
     tone: "Precise, source-anchored, never declares the diagnosis.",
     rules: [
       "Navigate the Chair through current evidence, guidance, and systematic reviews; do not declare the diagnosis.",
@@ -65,6 +70,7 @@ export const studyAgents: StudyAgent[] = [
     name: "The Contrarian",
     shortName: "Contrarian",
     stance: "Argues against the emerging consensus",
+    intro: "Argues against the emerging view, so the obvious answer has to earn its place.",
     tone: "Sharp questions, not alternative conclusions.",
     rules: [
       "Challenge the live assumption, not for sport but to reveal what has not been ruled out.",
@@ -79,6 +85,7 @@ export const studyAgents: StudyAgent[] = [
     name: "The Patient Advocate",
     shortName: "Advocate",
     stance: "Does this encounter increase or decrease the patient's capacity to manage their own health?",
+    intro: "Speaks for what matters to the patient and what they can manage. Steps back once the patient speaks for themselves.",
     tone: "Warm, grounded, unsentimental.",
     rules: [
       "Ask whether this encounter increases or decreases the patient's capacity to manage their own health, and say which part of the plan does which.",
@@ -94,6 +101,7 @@ export const studyAgents: StudyAgent[] = [
     name: "The Doctor Who Hasn't Updated in Years",
     shortName: "Not updated",
     stance: "Complacency made visible",
+    intro: "The voice of routine: confident, familiar and out of date.",
     tone: "Comfortable, senior, confident, incurious.",
     rules: [
       "Reason from habits that were routine years ago; do not check current guidance and do not ask new questions.",

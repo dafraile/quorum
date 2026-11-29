@@ -144,17 +144,18 @@ export type CreateParticipantInput = {
   label?: string;
   showConsent?: boolean;
   /**
-   * 1 (default since pilot 2): one case, with the patient in the room unless `mode` says otherwise; the case
-   * alternates across participants. 2: the original design, two cases, one per mode, counterbalanced.
+   * 2 (default; the approved design, restored after pilots 3-4): two cases, one per mode, counterbalanced.
+   * 1 (used for pilots 2-4): one case, with the patient in the room unless `mode` says otherwise; the case
+   * alternates across participants.
    */
   cases?: 1 | 2;
   /** One-case design only: the mode for the single case. Default triadic. */
   mode?: StudyMode;
   /** Per case position. Default static. */
   floorSources?: FloorSource[];
-  /** Per case position. Defaults: one case -> prefilled; two cases -> pilot: one of each in random order, otherwise prefilled. */
+  /** Per case position. Default prefilled (what pilots 3-4 used). */
   planStarts?: PlanStart[];
-  /** Per case position. Defaults: one case -> hook; two cases -> pilot: one of each in random order, otherwise paragraph. */
+  /** Per case position. Default hook (what pilots 3-4 used). */
   openingStyles?: OpeningStyle[];
   /**
    * Force the allocation instead of the next one in the block-randomised list.
@@ -169,7 +170,7 @@ export const createParticipant = async (input: CreateParticipantInput): Promise<
   const prefix = pilot ? "T" : "P";
   const counters = await nextCounters(prefix);
   const participantId = `${prefix}${String(counters.number).padStart(2, "0")}`;
-  const oneCase = input.cases !== 2;
+  const oneCase = input.cases === 1;
   const maxAllocation = oneCase ? 1 : 3;
 
   // Blocks of four keep the two cases (or the four sequences) balanced either way.
@@ -179,12 +180,8 @@ export const createParticipant = async (input: CreateParticipantInput): Promise<
       : (await nextAllocation(counters.index)) % (maxAllocation + 1);
   const slots = oneCase ? [{ caseIndex: allocation, mode: input.mode ?? ("triadic" as StudyMode) }] : sequenceTemplates[allocation];
   const floorSources = input.floorSources ?? ["static", "static"];
-  const planStarts =
-    input.planStarts ??
-    (oneCase ? ["prefilled"] : pilot ? shuffle<PlanStart>(["prefilled", "blank"]) : ["prefilled", "prefilled"]);
-  const openingStyles =
-    input.openingStyles ??
-    (oneCase ? ["hook"] : pilot ? shuffle<OpeningStyle>(["paragraph", "hook"]) : ["paragraph", "paragraph"]);
+  const planStarts = input.planStarts ?? slots.map((): PlanStart => "prefilled");
+  const openingStyles = input.openingStyles ?? slots.map((): OpeningStyle => "hook");
 
   const sequence: SequenceItem[] = slots.map((slot, position) => ({
     caseId: studyCases[slot.caseIndex].id,
@@ -213,7 +210,9 @@ export const createParticipant = async (input: CreateParticipantInput): Promise<
   await appendEvent(participantId, {
     source: "server",
     type: "participant_created",
-    data: { design: oneCase ? "one-case" : "two-case", allocation, sequence, providerMix: record.config.providerMix, pilot },
+    // Instrument version: from 2026-11-30 live chat and debate see the Chair's own plan, the debate opens with
+    // the unreliable card, and the table shows "We have Quorum" when every seated card has spoken.
+    data: { design: oneCase ? "one-case" : "two-case", instrument: "2026-11-30", allocation, sequence, providerMix: record.config.providerMix, pilot },
   });
   return record;
 };

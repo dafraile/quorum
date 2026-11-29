@@ -666,3 +666,16 @@ body.body-thinking {
   align-items: center;
   margin-top: 16px;
 }
+
+/* The public server while the demo is off: a plain holding page */
+.landing.closed {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.landing.closed .landing-head p {
+  max-width: 34em;
+  margin-inline: auto;
+}

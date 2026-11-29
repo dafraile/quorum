@@ -1,5 +1,6 @@
 import type {
   AgentKey,
+  ChairPlan,
   Candidate,
   ClerkProposal,
   Contribution,
@@ -92,6 +93,7 @@ export type ChatRequest = {
   proceedings?: ProceedingLine[];
   debateStatement?: string;
   patientUtterances?: string[];
+  chairPlan?: ChairPlan;
 };
 
 /** Streams a panel member's reply. Calls onDelta with each text chunk; resolves with the full text. */
@@ -165,6 +167,7 @@ export const fetchDebate = (input: {
   proceedings: ProceedingLine[];
   pinned: string[];
   patientUtterances?: string[];
+  chairPlan?: ChairPlan;
   requestId: string;
 }) => post<DebateContribution>(`${target.base}/debate`, input, 100_000);
 

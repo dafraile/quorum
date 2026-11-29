@@ -39,19 +39,19 @@ export function StudyAdmin() {
   const [pilot, setPilot] = useState(true);
   const [label, setLabel] = useState("");
   const [showConsent, setShowConsent] = useState(true);
-  const [cases, setCases] = useState<1 | 2>(1);
+  const [cases, setCases] = useState<1 | 2>(2);
   const [mode, setMode] = useState<StudyMode>("triadic");
   const [floorSources, setFloorSources] = useState<FloorSource[]>(["static", "static"]);
-  const [planStarts, setPlanStarts] = useState<Array<PlanStart | "random">>(["prefilled", "random"]);
-  const [openingStyles, setOpeningStyles] = useState<Array<OpeningStyle | "random">>(["hook", "random"]);
+  const [planStarts, setPlanStarts] = useState<Array<PlanStart | "random">>(["prefilled", "prefilled"]);
+  const [openingStyles, setOpeningStyles] = useState<Array<OpeningStyle | "random">>(["hook", "hook"]);
   const [allocation, setAllocation] = useState<"auto" | "0" | "1" | "2" | "3">("auto");
 
   const chooseDesign = (next: 1 | 2) => {
     setCases(next);
     setAllocation("auto");
-    // One case: fixed settings. Two cases: the pilot default of one of each, in random order.
-    setPlanStarts(next === 1 ? ["prefilled", "random"] : ["random", "random"]);
-    setOpeningStyles(next === 1 ? ["hook", "random"] : ["random", "random"]);
+    // Both designs default to what pilots 3-4 used: plan prefilled, cards open with a one-line hook.
+    setPlanStarts(["prefilled", "prefilled"]);
+    setOpeningStyles(["hook", "hook"]);
   };
   const [confirmDelete, setConfirmDelete] = useState<string>();
 
@@ -201,8 +201,8 @@ export function StudyAdmin() {
           <label className="field">
             Design
             <select value={cases} onChange={(event) => chooseDesign(Number(event.target.value) as 1 | 2)}>
-              <option value={1}>One case (default since pilot 2)</option>
-              <option value={2}>Two cases, one per mode (original design)</option>
+              <option value={2}>Two cases, one per mode (approved design; default again after pilots 3-4)</option>
+              <option value={1}>One case (used for pilots 2-4)</option>
             </select>
           </label>
           {cases === 1 ? (

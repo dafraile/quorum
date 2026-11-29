@@ -87,6 +87,13 @@ export type Contribution = {
 };
 
 /** One line of the proceedings, as the client sends it for debate and synthesis. */
+/** The Chair's own plan, written before the panel spoke, and its latest revision if it has changed. */
+export type ChairPlan = {
+  diagnosis: string;
+  plan: string;
+  working?: { diagnosis: string; plan: string };
+};
+
 export type ProceedingLine = {
   id: string;
   round: Round;

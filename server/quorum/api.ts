@@ -37,6 +37,7 @@ import {
   textList,
   verbatimQuote,
   verdicts,
+  chairPlanFrom,
 } from "../study/api.ts";
 import { publicCase, studyCaseById, studyCases, type StudyCase } from "../study/cases.ts";
 import { loadStaticFloor } from "../study/floors.ts";
@@ -237,6 +238,7 @@ const chat = async (req: IncomingMessage, res: ServerResponse) => {
             ...shared,
             mode: table.mode,
             patientUtterances: table.mode === "triadic" ? textList(body.patientUtterances, 12, 600) : undefined,
+            chairPlan: chairPlanFrom(body.chairPlan),
           });
   } catch (error) {
     const status = error instanceof HttpError || error instanceof ProviderError ? error.status : 500;
@@ -289,6 +291,7 @@ const debate = route("POST", async (req, res) => {
             proceedings,
             pinned,
             patientUtterances: table.mode === "triadic" ? textList(body.patientUtterances, 12, 600) : undefined,
+            chairPlan: chairPlanFrom(body.chairPlan),
           }),
     schemaName: "quorum_debate",
     schema: debateSchema(agentId, others),

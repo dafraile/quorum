@@ -5,6 +5,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { isStudyAgentId, negativeAgentId, studyAgentById, type StudyAgentId } from "../../shared/studyRoster.ts";
 import type {
+  ChairPlan,
   Candidate,
   ClerkProposal,
   Contribution,
@@ -126,6 +127,18 @@ const caseSlot = (record: ParticipantRecord, caseIndex: unknown) => {
 export const shortText = (value: unknown, max: number) => (typeof value === "string" ? value.slice(0, max) : "");
 export const textList = (value: unknown, maxItems: number, maxLength: number) =>
   Array.isArray(value) ? value.filter((item) => typeof item === "string").slice(-maxItems).map((item) => item.slice(0, maxLength)) : [];
+
+/** The Chair's own plan as the client sends it, trimmed; undefined when nothing was written. */
+export const chairPlanFrom = (value: unknown): ChairPlan | undefined => {
+  if (!value || typeof value !== "object") return undefined;
+  const raw = value as Record<string, unknown>;
+  const diagnosis = shortText(raw.diagnosis, 1200).trim();
+  const plan = shortText(raw.plan, 2400).trim();
+  if (!diagnosis && !plan) return undefined;
+  const w = raw.working && typeof raw.working === "object" ? (raw.working as Record<string, unknown>) : undefined;
+  const working = w ? { diagnosis: shortText(w.diagnosis, 1200).trim(), plan: shortText(w.plan, 2400).trim() } : undefined;
+  return { diagnosis, plan, working: working && (working.diagnosis || working.plan) ? working : undefined };
+};
 
 export const listOfStrings = (value: unknown) =>
   Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
@@ -337,6 +350,7 @@ const chat = async (req: IncomingMessage, res: ServerResponse) => {
         proceedings: round > 1 ? parseProceedings(body.proceedings) : undefined,
         debateStatement: shortText(body.debateStatement, 2000) || undefined,
         patientUtterances: slot.mode === "triadic" ? textList(body.patientUtterances, 12, 600) : undefined,
+        chairPlan: chairPlanFrom(body.chairPlan),
       }),
       meta: {
         requestId: shortText(body.requestId, 80),
@@ -414,6 +428,7 @@ const debate = route("POST", async (req, res) => {
         proceedings: parseProceedings(body.proceedings),
         pinned: textList(body.pinned, 20, 600),
         patientUtterances: slot.mode === "triadic" ? textList(body.patientUtterances, 12, 600) : undefined,
+        chairPlan: chairPlanFrom(body.chairPlan),
       }),
       schemaName: "quorum_debate",
       schema: debateSchema(agentId, others),
@@ -778,7 +793,7 @@ const adminParticipants = async (req: IncomingMessage, res: ServerResponse) => {
         pilot: body.pilot !== false,
         label: shortText(body.label, 80) || undefined,
         showConsent: body.showConsent !== false,
-        cases: body.cases === 2 ? 2 : 1,
+        cases: body.cases === 1 ? 1 : 2,
         mode: body.mode === "dyadic" ? "dyadic" : "triadic",
         floorSources: pick<FloorSource>(body.floorSources, ["static", "live"]),
         planStarts: pick<PlanStart>(body.planStarts, ["prefilled", "blank"]),

@@ -1,5 +1,5 @@
 import { Bookmark, ChevronLeft, ChevronRight, Pencil, Square, Trash2, Volume2, X } from "lucide-react";
-import { type CSSProperties, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, type CSSProperties, type ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AgentKey, OpeningStyle, Verdict } from "../../shared/studyTypes";
 import { Glance } from "./Glance";
 import { agentById, tableConfig } from "./tableConfig";
@@ -10,6 +10,7 @@ import {
   isSpeaking,
   minutesOf,
   questionsLeft,
+  quorumOf,
   roundLabel,
   seatsOf,
   verdictLabels,
@@ -141,17 +142,34 @@ function SpeakButton({ text, onListen }: { text: string; onListen?: () => void }
   );
 }
 
-function KeepButton({ onKeep, kept }: { onKeep: () => void; kept: boolean }) {
+type KeepSelection = { sourceId: string; agentId: AgentKey; text: string; x: number; y: number };
+
+/** Words the Chair has selected in an open card, so the Keep button under that reply keeps just those. */
+const SelectionContext = createContext<{ selection?: KeepSelection; keepSelection: () => void } | undefined>(undefined);
+
+/**
+ * Keep under a reply. With words selected in that reply it keeps only those (pilot 3 pressed Keep after
+ * highlighting and got the whole reply); otherwise it keeps the whole reply.
+ */
+function KeepButton({ onKeep, kept, sourceId }: { onKeep: () => void; kept: boolean; sourceId?: string }) {
+  const context = useContext(SelectionContext);
+  const partial = Boolean(sourceId && context?.selection?.sourceId === sourceId);
   return (
-    <button className={`reply-action keep ${kept ? "kept" : ""}`} onClick={onKeep} disabled={kept} title="Keep this point for the synthesis">
-      <Bookmark size={13} /> {kept ? "Kept" : "Keep"}
+    <button
+      className={`reply-action keep ${kept && !partial ? "kept" : ""} ${partial ? "partial" : ""}`}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={partial ? context!.keepSelection : onKeep}
+      disabled={kept && !partial}
+      title={partial ? "Keep only the words you selected" : "Keep the whole reply. To keep only some words, select them first."}
+    >
+      <Bookmark size={13} /> {partial ? "Keep selected words" : kept ? "Kept" : "Keep reply"}
     </button>
   );
 }
 
 /** Keeps track of words the Chair selects inside a scrolling body, to offer "Keep these words". */
 const useSelectionKeep = (bodyRef: React.RefObject<HTMLDivElement | null>) => {
-  const [selection, setSelection] = useState<{ sourceId: string; agentId: AgentKey; text: string; x: number; y: number }>();
+  const [selection, setSelection] = useState<KeepSelection>();
   const capture = () => {
     const current = window.getSelection();
     const text = (current?.toString() ?? "").replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim();
@@ -184,7 +202,7 @@ function KeepFloat({
   onPin,
   clear,
 }: {
-  selection: { sourceId: string; agentId: AgentKey; text: string; x: number; y: number };
+  selection: KeepSelection;
   onPin: (sourceId: string, agentId: AgentKey, quote: string) => void;
   clear: () => void;
 }) {
@@ -244,22 +262,28 @@ export function Table({ slot, caseState, style, open, seen, onOpen, onTurn, chil
   const ry = Math.min(rx * 0.3, h * 0.17);
   const baseH = Math.min(h * 0.47, 370, w * 0.42);
 
+  // The card in focus steps off the rim toward the Chair; the others spread evenly along the far side of the
+  // table, in seat order, so none hides behind another (pilots 3 and 4 both lost a card in the old ring).
+  const steps = seats.length;
+  const rimCount = steps - 1;
+  const span = rimCount >= 4 ? 0.94 : rimCount === 3 ? 0.82 : rimCount === 2 ? 0.6 : 0;
   const placed: Placed[] = seats.map((seat, index) => {
-    const steps = seats.length;
-    let offset = (index - focusIndex) % steps;
-    if (offset > steps / 2) offset -= steps;
-    if (offset < -steps / 2) offset += steps;
-    const angle = (offset * 2 * Math.PI) / steps;
-    const depth = (Math.cos(angle) + 1) / 2;
-    const rimX = cx + rx * Math.sin(angle);
-    const rimY = cy + ry * Math.cos(angle);
-    const front = offset === 0 && !floorFocused;
-    if (front) {
-      // The card in focus steps off the rim, toward the Chair.
-      return { seat, x: cx, y: h - 18, h: baseH, z: 200, depth: 1, front, rimX, rimY };
+    const offset = (index - focusIndex + steps) % steps;
+    if (offset === 0) {
+      const rimX = cx;
+      const rimY = cy + ry;
+      if (!floorFocused) return { seat, x: cx, y: h - 18, h: baseH, z: 200, depth: 1, front: true, rimX, rimY };
+      // With the Floor in focus, the card that would be in front sits on the near rim.
+      return { seat, x: rimX, y: rimY + 6, h: baseH * 0.62, z: 150, depth: 0.9, front: false, rimX, rimY };
     }
-    const scale = 0.36 + 0.42 * depth ** 1.3;
-    return { seat, x: rimX, y: rimY + 6, h: baseH * scale, z: 10 + Math.round(depth * 100), depth, front, rimX, rimY };
+    // offset 1 sits at the right end of the far side, the last offset at the left end.
+    const u = rimCount === 1 ? 0 : span - (2 * span * (offset - 1)) / (rimCount - 1);
+    const back = Math.sqrt(Math.max(0, 1 - u * u));
+    const rimX = cx + rx * u;
+    const rimY = cy - ry * back;
+    const far = (1 - back) / 2;
+    const scale = 0.42 + 0.3 * far;
+    return { seat, x: rimX, y: rimY + 6, h: baseH * scale, z: 10 + Math.round(far * 100), depth: 0.45 + 0.4 * far, front: false, rimX, rimY };
   });
 
   const placeOf = (seat: AgentKey) => placed.find((item) => item.seat === seat);
@@ -330,6 +354,8 @@ export function Table({ slot, caseState, style, open, seen, onOpen, onTurn, chil
         })}
       </svg>
 
+      {caseState.round < 3 && <QuorumRing caseState={caseState} placed={placed} cx={cx} cy={cy} />}
+
       <button
         className={`floor-seal ${floorFocused ? "active" : ""}`}
         style={{ left: cx, top: cy }}
@@ -362,6 +388,27 @@ export function Table({ slot, caseState, style, open, seen, onOpen, onTurn, chil
       </button>
 
       {children}
+    </div>
+  );
+}
+
+/** A light for each card around the Floor seal, pointing toward its seat; lit once that card has spoken this round. */
+function QuorumRing({ caseState, placed, cx, cy }: { caseState: CaseState; placed: Placed[]; cx: number; cy: number }) {
+  const { seats, spoken, complete } = quorumOf(caseState);
+  return (
+    <div className={`quorum-ring ${complete ? "complete" : ""}`} style={{ left: cx, top: cy }} aria-hidden="true">
+      {placed
+        .filter((item) => seats.includes(item.seat))
+        .map((item) => {
+          const degrees = (Math.atan2(item.rimY - cy, item.rimX - cx) * 180) / Math.PI;
+          return (
+            <span
+              key={item.seat}
+              className={`quorum-pip ${spoken.includes(item.seat) ? "lit" : ""}`}
+              style={{ transform: `rotate(${degrees}deg) translateX(74px)` }}
+            />
+          );
+        })}
     </div>
   );
 }
@@ -563,6 +610,17 @@ export function CardWindow({ agentId, ...props }: WindowProps & { agentId: Agent
       </header>
       {agent.negative && <p className="negative-banner">{tableConfig().negativeLabel}</p>}
 
+      <SelectionContext.Provider
+        value={{
+          selection,
+          keepSelection: () => {
+            if (!selection) return;
+            props.onPin(selection.sourceId, selection.agentId, selection.text);
+            window.getSelection()?.removeAllRanges();
+            setSelection(undefined);
+          },
+        }}
+      >
       <div className="paper-body" ref={bodyRef} onMouseUp={capture} onKeyUp={capture}>
         {opening && (
           <OpeningEntry
@@ -592,6 +650,7 @@ export function CardWindow({ agentId, ...props }: WindowProps & { agentId: Agent
         ))}
         {selection && <KeepFloat selection={selection} onPin={props.onPin} clear={() => setSelection(undefined)} />}
       </div>
+      </SelectionContext.Provider>
 
       {caseState.round < 3 && (
         <Composer
@@ -666,7 +725,11 @@ function OpeningEntry({
             </div>
             {heardLine.status === "done" && (
               <div className="reply-actions">
-                <KeepButton kept={pinned.includes(plainReply(heardLine.text))} onKeep={() => onPinAll(heardLine.id, plainReply(heardLine.text))} />
+                <KeepButton
+                  sourceId={heardLine.id}
+                  kept={pinned.includes(plainReply(heardLine.text))}
+                  onKeep={() => onPinAll(heardLine.id, plainReply(heardLine.text))}
+                />
                 <SpeakButton text={heardLine.text} onListen={() => onListen(heardLine.id)} />
               </div>
             )}
@@ -690,7 +753,7 @@ function OpeningEntry({
         {withPins(opening.answer, pinned)}
       </p>
       <div className="reply-actions">
-        <KeepButton kept={pinned.includes(opening.answer)} onKeep={() => onPinAll(`open-${agentId}`, opening.answer)} />
+        <KeepButton sourceId={`open-${agentId}`} kept={pinned.includes(opening.answer)} onKeep={() => onPinAll(`open-${agentId}`, opening.answer)} />
         <SpeakButton text={opening.answer} onListen={() => onListen(`open-${agentId}`)} />
       </div>
     </div>
@@ -771,7 +834,7 @@ function LineEntry({
       )}
       {line.status === "done" && line.text && (
         <div className="reply-actions">
-          <KeepButton kept={pinned.includes(plainReply(line.text))} onKeep={() => onPinAll(plainReply(line.text))} />
+          <KeepButton sourceId={line.id} kept={pinned.includes(plainReply(line.text))} onKeep={() => onPinAll(plainReply(line.text))} />
           <SpeakButton text={line.text} onListen={onListen} />
         </div>
       )}
@@ -1287,8 +1350,12 @@ export function Ledger({ slot, caseState, onRule, onRetry }: SynthesisProps) {
                       Carry forward
                     </button>
                   )}
-                  <button onClick={() => setPartial(candidate.id)} aria-pressed={candidate.ruling?.verdict === "amend"}>
-                    In part…
+                  <button
+                    onClick={() => setPartial(candidate.id)}
+                    aria-pressed={candidate.ruling?.verdict === "amend"}
+                    title="Carry forward only some of the words: you select which"
+                  >
+                    Carry some words…
                   </button>
                   <button onClick={() => onRule(candidate, "reject")} aria-pressed={candidate.ruling?.verdict === "reject"}>
                     Leave out

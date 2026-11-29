@@ -15,14 +15,38 @@ const routeOf = (path: string): Route =>
 
 export function QuorumApp() {
   const route = routeOf(window.location.pathname);
+  // The demo's API is off on the public server until it is gated (QUORUM_DEMO); show a plain page there.
+  const [open, setOpen] = useState<boolean>();
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/quorum/library")
+      .then((response) => !cancelled && setOpen(response.ok))
+      .catch(() => !cancelled && setOpen(false));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   useEffect(() => {
     document.body.classList.toggle("body-thinking", route === "thinking");
     document.title = route === "thinking" ? "Quorum · Thinking" : route === "landing" ? "Quorum" : "Quorum · Clinical";
   }, [route]);
+  if (open === undefined) return null;
+  if (!open) return <Closed />;
   if (route === "training") return <Training />;
   if (route === "consult") return <Consult />;
   if (route === "thinking") return <Thinking />;
   return <Landing />;
+}
+
+function Closed() {
+  return (
+    <div className="landing closed">
+      <header className="landing-head">
+        <span className="wordmark">Quorum</span>
+        <p>A research prototype from Macquarie University. If you were sent a study link, please open that link.</p>
+      </header>
+    </div>
+  );
 }
 
 // ================================================================ landing

@@ -1,6 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 
-export type TourStep = { target: string; title: string; body: string };
+/** A card shown in the "Meet the panel" step. */
+export type PanelIntro = { id: string; name: string; intro: string; art: string; flag?: string };
+
+/** A step lights up `target`. A step with `panel` is a wide sheet in the middle of the screen introducing each card. */
+export type TourStep = { target: string; title: string; body: string; panel?: PanelIntro[] };
 
 type Rect = { top: number; left: number; width: number; height: number };
 
@@ -66,16 +70,34 @@ export function Tour({ steps, onDone }: { steps: TourStep[]; onDone: (completed:
     else left = Math.min(Math.max(16, spot.left + 24), viewportW - cardW - 16);
   }
   const last = index === available.length - 1;
+  const wide = Boolean(step.panel?.length);
+  const placement = wide
+    ? { top: "50%", left: "50%", width: Math.min(840, viewportW - 32), transform: "translate(-50%, -50%)" }
+    : { top, left, width: cardW };
 
   return (
     <div className="tour" role="dialog" aria-modal="true" aria-label="How this works">
       <div className="tour-spot" style={{ top: spot.top, left: spot.left, width: spot.width, height: spot.height }} />
-      <div className="tour-card" style={{ top, left, width: cardW }}>
+      <div className={`tour-card ${wide ? "wide" : ""}`} style={placement}>
         <span className="tour-count">
           {index + 1} of {available.length}
         </span>
         <h3>{step.title}</h3>
         <p>{step.body}</p>
+        {wide && (
+          <ul className="panel-intros">
+            {step.panel!.map((card) => (
+              <li key={card.id} className={card.flag ? "flagged" : ""}>
+                <img src={card.art} alt="" />
+                <span>
+                  <strong>{card.name}</strong>
+                  {card.flag && <em>{card.flag}</em>}
+                  <small>{card.intro}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="tour-actions">
           <button className="link" onClick={() => onDone(false, index + 1)}>
             Skip

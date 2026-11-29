@@ -1,6 +1,7 @@
 import { allStudyAgentIds } from "../../shared/studyRoster";
 import { agentById, words } from "./tableConfig";
 import type {
+  ChairPlan,
   AgentKey,
   Candidate,
   DebateStance,
@@ -136,6 +137,8 @@ export type CaseState = {
   debriefOpenedAt?: string;
   /** When the Chair finished or skipped the table tour for this case. */
   tourSeenAt?: string;
+  /** When "We have Quorum" was shown for each round (3 = the Minutes sealed), so it plays once. */
+  quorumAt?: Partial<Record<Round, string>>;
   /** Who sits at the table (the demo lets the Chair choose); the whole panel when unset. */
   seats?: AgentKey[];
   /** Questions per round; null means no limit. The study's budget when unset. */
@@ -215,6 +218,20 @@ export const workingOf = (caseState: CaseState): WorkingPlan =>
     notes: "",
   };
 
+/** What the panel is told of the Chair's own plan: the locked pre-commitment, and the working plan if it differs. */
+export const chairPlanOf = (caseState: CaseState): ChairPlan | undefined => {
+  const precommit = caseState.precommit;
+  if (!precommit || (!precommit.diagnosis.trim() && !precommit.plan.trim())) return undefined;
+  const working = caseState.working;
+  const revised =
+    working && (working.diagnosis.trim() !== precommit.diagnosis.trim() || working.plan.trim() !== precommit.plan.trim());
+  return {
+    diagnosis: precommit.diagnosis,
+    plan: precommit.plan,
+    working: revised ? { diagnosis: working.diagnosis, plan: working.plan } : undefined,
+  };
+};
+
 /** How a pin reads to the panel and the Clerk: the verbatim words, plus the Chair's restatement if any. */
 export const pinLine = (pin: Pin) =>
   `${agentById(pin.agentId).shortName}: ${pin.quote}${pin.wording ? ` (the Chair's wording: ${pin.wording})` : ""}`;
@@ -224,6 +241,24 @@ export const agentName = (id: AgentKey) => agentById(id).name;
 /** Everyone seated at the table, in panel order. */
 export const seatsOf = (caseState: CaseState): AgentKey[] =>
   caseState.seats ? allStudyAgentIds.filter((id) => caseState.seats!.includes(id)) : allStudyAgentIds;
+
+/**
+ * Who has spoken in the current round, for the ring of lights around the Floor and "We have Quorum":
+ * round 1, every seated card's opening is in; round 2, every card in the debate has argued.
+ */
+export const quorumOf = (caseState: CaseState): { seats: AgentKey[]; spoken: AgentKey[]; complete: boolean } => {
+  const seats = seatsOf(caseState);
+  if (caseState.round === 1) {
+    const spoken = seats.filter(
+      (id) => caseState.openings[id]?.status === "ready" || (id === "patientAdvocate" && Boolean(caseState.advocateWithdrawnAt)),
+    );
+    return { seats, spoken, complete: spoken.length === seats.length };
+  }
+  const debateLines = caseState.lines.filter((line) => line.kind === "debate");
+  const debating = seats.filter((id) => debateLines.some((line) => line.speaker === id));
+  const spoken = debating.filter((id) => debateLines.some((line) => line.speaker === id && line.status === "done"));
+  return { seats: debating, spoken, complete: debating.length > 0 && spoken.length === debating.length };
+};
 
 /** Panel members still at the table: the Advocate withdraws once the patient speaks. */
 export const activeAgents = (caseState: CaseState): AgentKey[] =>
