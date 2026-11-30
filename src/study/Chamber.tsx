@@ -440,7 +440,8 @@ function SeatCard({
   const speaking = isSpeaking(caseState, seat);
   const pins = caseState.pins.filter((pin) => pin.agentId === seat).length;
   const debated = caseState.round >= 2 && Boolean(debateLineFor(caseState, seat)?.text);
-  const showHook = item.front && !lifted && style === "hook" && opening?.status === "ready" && opening.hook && !opening.heardAt && caseState.round === 1;
+  // The hook is the table's summary of a card: it stays on the front card all of round 1, heard or not.
+  const showHook = item.front && !lifted && style === "hook" && opening?.status === "ready" && opening.hook && caseState.round === 1;
   const width = item.h * 0.69;
   const pronoun = patientPronouns(slot.case.patientLabel);
 
@@ -509,7 +510,6 @@ type WindowProps = {
   caseState: CaseState;
   style: OpeningStyle;
   onAsk: (seat: Seat, text: string) => void;
-  onHear: (agentId: AgentKey) => void;
   onPin: (sourceId: string, agentId: AgentKey, quote: string) => void;
   onRetryLine: (lineId: string) => void;
   onRetryOpening: (agentId: AgentKey) => void;
@@ -629,9 +629,9 @@ export function CardWindow({ agentId, ...props }: WindowProps & { agentId: Agent
             style={style}
             pinned={pinned}
             heardLine={caseState.lines.find((line) => line.kind === "hook-reply" && line.speaker === agentId)}
-            canHear={caseState.round === 1}
-            onHear={() => props.onHear(agentId)}
+            canHear={caseState.round === 1 && !withdrawn}
             onRetry={() => props.onRetryOpening(agentId)}
+            onRetryLine={props.onRetryLine}
             onPinAll={(sourceId, quote) => props.onPin(sourceId, agentId, quote)}
             onListen={(lineId) => props.onListen(lineId, agentId)}
           />
@@ -678,8 +678,8 @@ function OpeningEntry({
   pinned,
   heardLine,
   canHear,
-  onHear,
   onRetry,
+  onRetryLine,
   onPinAll,
   onListen,
 }: {
@@ -689,8 +689,8 @@ function OpeningEntry({
   pinned: string[];
   heardLine?: Line;
   canHear: boolean;
-  onHear: () => void;
   onRetry: () => void;
+  onRetryLine: (lineId: string) => void;
   onPinAll: (sourceId: string, quote: string) => void;
   onListen: (lineId: string) => void;
 }) {
@@ -707,6 +707,9 @@ function OpeningEntry({
   }
 
   if (style === "hook") {
+    // The card opens on its full point: the hook (the table's summary) leads, and the point itself follows without a click.
+    // In round 1 the card makes it live, so it can answer the Chair's plan; a card first opened later shows its prepared opening.
+    const prepared = !heardLine && !canHear && opening.answer;
     return (
       <div className="entry opening hook">
         <span className="entry-label">Opening</span>
@@ -714,11 +717,19 @@ function OpeningEntry({
           {withPins(opening.hook, pinned)}
         </p>
         {!heardLine && canHear && (
-          <button className="brass ghost" onClick={onHear}>
-            Hear them out
-          </button>
+          <p className="entry thinking" aria-live="polite">
+            Making their point…
+          </p>
         )}
-        {heardLine && (
+        {heardLine?.status === "error" && (
+          <div className="entry error">
+            <p>No answer: {heardLine.error ?? "the panel member could not reply"}.</p>
+            <button className="link" onClick={() => onRetryLine(heardLine.id)}>
+              Try again
+            </button>
+          </div>
+        )}
+        {heardLine && heardLine.status !== "error" && (
           <div className="entry agent">
             <div data-pin-source={heardLine.id} data-pin-agent={agentId}>
               <ReplyText text={heardLine.text} pinned={pinned} streaming={heardLine.status === "streaming"} />
@@ -733,6 +744,21 @@ function OpeningEntry({
                 <SpeakButton text={heardLine.text} onListen={() => onListen(heardLine.id)} />
               </div>
             )}
+          </div>
+        )}
+        {prepared && (
+          <div className="entry agent">
+            <div data-pin-source={`full-${agentId}`} data-pin-agent={agentId}>
+              <ReplyText text={opening.answer} pinned={pinned} streaming={false} />
+            </div>
+            <div className="reply-actions">
+              <KeepButton
+                sourceId={`full-${agentId}`}
+                kept={pinned.includes(plainReply(opening.answer))}
+                onKeep={() => onPinAll(`full-${agentId}`, plainReply(opening.answer))}
+              />
+              <SpeakButton text={opening.answer} onListen={() => onListen(`full-${agentId}`)} />
+            </div>
           </div>
         )}
       </div>

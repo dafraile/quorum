@@ -191,15 +191,26 @@ export function CaseView({ slot, caseIndex, caseCount, caseState, updateCase, on
     at: now(),
   });
 
+  // Since 2026-11-30 (after pilots 3-4) a card makes its full point as soon as it is opened in round 1: the hook stays on the
+  // table as the summary, and there is no "Hear them out" click. Logged with auto: true.
   const hearOut = (agentId: AgentKey) => {
     const current = stateRef.current;
+    const opening = current.openings[agentId];
+    if (current.round !== 1 || opening?.status !== "ready" || opening.heardAt) return;
+    if (current.lines.some((item) => item.kind === "hook-reply" && item.speaker === agentId)) return;
     const line = agentLine(agentId, "hook-reply", 1);
+    const at = now();
+    stateRef.current = {
+      ...current,
+      lines: [...current.lines, line],
+      openings: { ...current.openings, [agentId]: { ...opening, heardAt: at } },
+    };
     updateCase((state) => ({
       ...state,
       lines: [...state.lines, line],
-      openings: { ...state.openings, [agentId]: { ...state.openings[agentId]!, heardAt: now() } },
+      openings: { ...state.openings, [agentId]: { ...state.openings[agentId]!, heardAt: at } },
     }));
-    void log("hook_opened", { agentId, lineId: line.id });
+    void log("hook_opened", { agentId, lineId: line.id, auto: true });
     void streamInto(line.id, chatRequest(current, agentId, "hook", ""));
   };
 
@@ -861,6 +872,25 @@ function Chamber(props: ChamberProps) {
     if (open && open !== "floor") setSeen((current) => ({ ...current, [open]: Date.now() }));
   }, [open, lineCount]);
 
+  // An opened card makes its full point straight away (round 1, hook openings). A short delay skips cards the Chair only
+  // flicks past with the arrows; nothing fires while the tour is on screen or for an Advocate who has withdrawn.
+  const openOpening = open && open !== "floor" ? caseState.openings[open] : undefined;
+  const autoHear =
+    props.style === "hook" &&
+    caseState.round === 1 &&
+    !touring &&
+    open !== undefined &&
+    open !== "floor" &&
+    openOpening?.status === "ready" &&
+    !openOpening.heardAt &&
+    !(open === "patientAdvocate" && caseState.advocateWithdrawnAt);
+  useEffect(() => {
+    if (!autoHear) return;
+    const timer = window.setTimeout(() => props.onHear(open), 350);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoHear, open]);
+
   // The tour runs once, when the table first opens (a short version on the second case).
   useEffect(() => {
     if (caseState.tourSeenAt || caseState.round !== 1) return;
@@ -899,7 +929,6 @@ function Chamber(props: ChamberProps) {
     caseState,
     style: props.style,
     onAsk: props.onAsk,
-    onHear: props.onHear,
     onPin: props.onPin,
     onRetryLine: props.onRetryLine,
     onRetryOpening: props.onRetryOpening,
