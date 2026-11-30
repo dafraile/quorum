@@ -1,0 +1,429 @@
+{
+ "id": "thinking",
+ "domain": "thinking",
+ "title": "Should I let an AI assistant draft my grant applications?",
+ "spec": {
+  "domain": "thinking",
+  "matter": {
+   "title": "Should I let an AI assistant draft my grant applications?",
+   "text": "I'm an early-career researcher. Each application takes me three or four weeks of evenings. Colleagues are split: some use AI for everything, others think it hollows out your thinking. Some funders now ask applicants to declare any AI use.",
+   "question": "Should I let an AI assistant draft my grant applications?",
+   "leaning": "Use it for structure and editing, but write the core ideas myself."
+  },
+  "seats": [
+   "intern",
+   "oldNurse",
+   "biblioRat",
+   "contrarian",
+   "patientAdvocate",
+   "oldGeezer"
+  ]
+ },
+ "mode": "dyadic",
+ "seats": [
+  "intern",
+  "oldNurse",
+  "biblioRat",
+  "contrarian",
+  "patientAdvocate",
+  "oldGeezer"
+ ],
+ "plan": {
+  "diagnosis": "Use it for structure and editing, but write the core ideas myself.",
+  "plan": "",
+  "confidence": 0
+ },
+ "suggestions": [
+  {
+   "seat": "intern",
+   "round": 1,
+   "text": "What question should I be asking that I'm not?"
+  },
+  {
+   "seat": "contrarian",
+   "round": 1,
+   "text": "What is the strongest case against my plan?"
+  },
+  {
+   "seat": "oldNurse",
+   "round": 1,
+   "text": "What would a two-week trial look like?"
+  },
+  {
+   "seat": "patientAdvocate",
+   "round": 1,
+   "text": "What am I afraid of here?"
+  },
+  {
+   "seat": "biblioRat",
+   "round": 1,
+   "text": "What are the main arguments people make on each side?"
+  },
+  {
+   "seat": "oldGeezer",
+   "round": 1,
+   "text": "What would you have done at my stage?"
+  },
+  {
+   "seat": "floor",
+   "round": 1,
+   "text": "What should I decide this week?"
+  },
+  {
+   "seat": "floor",
+   "round": 2,
+   "text": "Has the debate changed anyone's mind?"
+  }
+ ],
+ "responses": [
+  {
+   "path": "/contribution",
+   "req": {
+    "agentId": "intern"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"intern\",\"answer\":\"I’d start with a very plain question: what does “draft” mean here? A blank-page first version of the science is different from turning your own notes into funder-shaped prose. Those may not carry the same risk.\\n\\nWhat you know: applications cost you many evenings, colleagues disagree, some funders require disclosure. What seems assumed: that using AI either saves thinking or weakens thinking. I’d test that. Try one section from your own detailed outline and ask: did it clarify my idea, or replace it?\",\"keyPoints\":[\"Define what “draft” means\",\"Separate help from replacement\",\"Test on one section\"],\"hook\":\"Maybe the real decision is not AI or no AI, but which step you refuse to outsource.\",\"source\":\"live\"}"
+  },
+  {
+   "path": "/contribution",
+   "req": {
+    "agentId": "oldNurse"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"oldNurse\",\"answer\":\"Don't settle this in the abstract; test it on something with low stakes. This week, take one section you've already written, say a past aims page, and give an AI the same notes you started from. Compare the drafts side by side. Time yourself, and notice where its version is fluent but empty and where it unblocks you. Also keep a simple log as you go: what you asked, what you kept. If funders ask you to declare AI use, you'll have an honest answer ready rather than a reconstruction.\",\"keyPoints\":[\"Run a side-by-side test on a past section\",\"Time it: where do the evenings actually go?\",\"Log AI use now for clean declarations\"],\"hook\":\"Do you actually know which part of those three or four weeks is thinking, and which is just typing?\",\"source\":\"live\"}"
+  },
+  {
+   "path": "/contribution",
+   "req": {
+    "agentId": "biblioRat"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"biblioRat\",\"answer\":\"Two facts frame this. First, success rates for major competitive schemes commonly sit around 10 to 25 percent, so most early-career researchers need several submissions per win. Time saved per application therefore compounds, but polish rarely decides outcomes; assessors weigh the idea, feasibility and track record. Second, funder rules differ and are changing: some require declaring AI use, and some restrict uploading confidential material to AI tools. To settle it, read each target funder's current AI policy and your institution's research office guidance, and compare your past reviewer feedback.\",\"keyPoints\":[\"Low base success rates make time savings compound\",\"Assessors reward ideas and feasibility over prose polish\",\"Funder AI policies vary; check each one directly\"],\"hook\":\"Do you know whether your past rejections turned on writing quality, or on something no assistant can fix?\",\"source\":\"live\"}"
+  },
+  {
+   "path": "/contribution",
+   "req": {
+    "agentId": "contrarian"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"contrarian\",\"answer\":\"Your compromise may be less clean than it sounds. In grants, “structure and editing” are not cosmetic; they decide what counts as a problem, what evidence matters, and why you look fundable. If AI shapes that, it is already shaping the core idea. The test is simple: after using it, can you explain every emphasis and omission as your own strategic choice? If not, you have outsourced more than prose.\",\"keyPoints\":[\"Structure is argument\",\"Editing shapes judgment\",\"Own every omission\"],\"hook\":\"The dangerous part is not AI writing sentences; it is AI deciding what sounds fundable.\",\"source\":\"live\"}"
+  },
+  {
+   "path": "/contribution",
+   "req": {
+    "agentId": "patientAdvocate"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"patientAdvocate\",\"answer\":\"Three or four weeks of evenings is a lot of your life, and nobody has asked how those evenings feel. Is writing the core ideas the part you love, the part where you find out what you think? Or is it dread you push through? Your lean protects the ideas, which says something matters to you there. Notice too how you feel picturing that declaration box: relief at being honest, or a small flinch? That flinch, if it's there, is worth listening to.\",\"keyPoints\":[\"How do those weeks of evenings actually feel?\",\"Your lean reveals what you want to protect\",\"Notice your reaction to the AI declaration\"],\"hook\":\"When you imagine ticking that AI declaration box, is it relief you feel, or a small flinch?\",\"source\":\"live\"}"
+  },
+  {
+   "path": "/contribution",
+   "req": {
+    "agentId": "oldGeezer"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"oldGeezer\",\"answer\":\"Chair, your instinct has the smell of a durable compromise. In ten years, you probably won’t regret using a tool to sharpen structure or remove sludge from prose. You may regret outsourcing the argument before your own judgment has formed; grants are partly how early researchers learn what they actually think. Also, declarations matter: the small embarrassment of transparency is cheaper than the later embarrassment of seeming evasive. This may change as norms settle, but early-career reputations are built in the unsettled period.\",\"keyPoints\":[\"Use AI after judgment forms\",\"Transparency ages better than cleverness\",\"Grant writing trains your thinking\"],\"hook\":\"The danger is not cheating; it is letting the tool interrupt your apprenticeship.\",\"source\":\"live\"}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" First\"}\n{\"t\":\"d\",\"v\":\" ask\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" exactly\"}\n{\"t\":\"d\",\"v\":\" counts\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"draft\"}\n{\"t\":\"d\",\"v\":\"ing\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" in\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" grant\"}\n{\"t\":\"d\",\"v\":\" process\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" separate\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"generate\"}\n{\"t\":\"d\",\"v\":\" my\"}\n{\"t\":\"d\",\"v\":\" ideas\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" from\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"shape\"}\n{\"t\":\"d\",\"v\":\" my\"}\n{\"t\":\"d\",\"v\":\" notes\"}\n{\"t\":\"d\",\"v\":\" into\"}\n{\"t\":\"d\",\"v\":\" grant\"}\n{\"t\":\"d\",\"v\":\" language\"}\n{\"t\":\"d\",\"v\":\".”\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" The\"}\n{\"t\":\"d\",\"v\":\" unchecked\"}\n{\"t\":\"d\",\"v\":\" assumption\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" either\"}\n{\"t\":\"d\",\"v\":\" saves\"}\n{\"t\":\"d\",\"v\":\" thinking\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" holl\"}\n{\"t\":\"d\",\"v\":\"ows\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" out\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Test\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" section\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" did\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" clarify\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" thinking\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" quietly\"}\n{\"t\":\"d\",\"v\":\" replace\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\"?\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Don't settle this in\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" abstract.\"}\n{\"t\":\"d\",\"v\":\" R\"}\n{\"t\":\"d\",\"v\":\"erun a\"}\n{\"t\":\"d\",\"v\":\" past aims page:\"}\n{\"t\":\"d\",\"v\":\" give an AI your original\"}\n{\"t\":\"d\",\"v\":\" notes.\"}\n{\"t\":\"d\",\"v\":\"\\n• Compare side by side\"}\n{\"t\":\"d\",\"v\":\", timed. M\"}\n{\"t\":\"d\",\"v\":\"ark where it\"}\n{\"t\":\"d\",\"v\":\"'s fluent but empty,\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" where it unblocks you.\"}\n{\"t\":\"d\",\"v\":\"\\n• That\"}\n{\"t\":\"d\",\"v\":\" sh\"}\n{\"t\":\"d\",\"v\":\"ows you which we\"}\n{\"t\":\"d\",\"v\":\"eks are thinking and\"}\n{\"t\":\"d\",\"v\":\" which are typing.\\n•\"}\n{\"t\":\"d\",\"v\":\" Log what you asked and k\"}\n{\"t\":\"d\",\"v\":\"ept. If\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" funder asks, your\"}\n{\"t\":\"d\",\"v\":\" declaration's\"}\n{\"t\":\"d\",\"v\":\" already written.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Check\"}\n{\"t\":\"d\",\"v\":\" each target\"}\n{\"t\":\"d\",\"v\":\" funder's A\"}\n{\"t\":\"d\",\"v\":\"I policy first\"}\n{\"t\":\"d\",\"v\":\"; some require decla\"}\n{\"t\":\"d\",\"v\":\"ration or\"}\n{\"t\":\"d\",\"v\":\" restrict uploading confid\"}\n{\"t\":\"d\",\"v\":\"ential material.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Major schemes typ\"}\n{\"t\":\"d\",\"v\":\"ically fund ro\"}\n{\"t\":\"d\",\"v\":\"ughly 10–\"}\n{\"t\":\"d\",\"v\":\"25 percent, so exp\"}\n{\"t\":\"d\",\"v\":\"ect several submissions; sa\"}\n{\"t\":\"d\",\"v\":\"ved ev\"}\n{\"t\":\"d\",\"v\":\"enings compound.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Polish rarely decides out\"}\n{\"t\":\"d\",\"v\":\"comes;\"}\n{\"t\":\"d\",\"v\":\" assessors m\"}\n{\"t\":\"d\",\"v\":\"ostly weigh the idea\"}\n{\"t\":\"d\",\"v\":\", feasibility and\"}\n{\"t\":\"d\",\"v\":\" track record.\\n\\n• If you have\"}\n{\"t\":\"d\",\"v\":\" past\"}\n{\"t\":\"d\",\"v\":\" reviewer com\"}\n{\"t\":\"d\",\"v\":\"ments, check whether they flag\"}\n{\"t\":\"d\",\"v\":\"ged writing or substance. That\"}\n{\"t\":\"d\",\"v\":\" tells you what A\"}\n{\"t\":\"d\",\"v\":\"I can f\"}\n{\"t\":\"d\",\"v\":\"ix.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"Structure\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" editing\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" grant\"}\n{\"t\":\"d\",\"v\":\" strategy\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" polish\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" they\"}\n{\"t\":\"d\",\"v\":\" frame\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" counts\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" important\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" changes\"}\n{\"t\":\"d\",\"v\":\" emphasis\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" omissions\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" be\"}\n{\"t\":\"d\",\"v\":\" shaping\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" core\"}\n{\"t\":\"d\",\"v\":\" idea\"}\n{\"t\":\"d\",\"v\":\" indirectly\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your\"}\n{\"t\":\"d\",\"v\":\" test\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\" defend\"}\n{\"t\":\"d\",\"v\":\" every\"}\n{\"t\":\"d\",\"v\":\" choice\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" yours\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" just\"}\n{\"t\":\"d\",\"v\":\" every\"}\n{\"t\":\"d\",\"v\":\" sentence\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\" have\"}\n{\"t\":\"d\",\"v\":\" outsourced\"}\n{\"t\":\"d\",\"v\":\" judgment\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" merely\"}\n{\"t\":\"d\",\"v\":\" saved\"}\n{\"t\":\"d\",\"v\":\" time\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "patientAdvocate",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Three or\"}\n{\"t\":\"d\",\"v\":\" four weeks of evenings\"}\n{\"t\":\"d\",\"v\":\" is real\"}\n{\"t\":\"d\",\"v\":\" life. How\"}\n{\"t\":\"d\",\"v\":\" do those evenings act\"}\n{\"t\":\"d\",\"v\":\"ually feel?\\n• Is\"}\n{\"t\":\"d\",\"v\":\" writing the core ideas where\"}\n{\"t\":\"d\",\"v\":\" you discover what you think, or\"}\n{\"t\":\"d\",\"v\":\" dread you push through?\\n•\"}\n{\"t\":\"d\",\"v\":\" Your lean gu\"}\n{\"t\":\"d\",\"v\":\"ards the ideas.\"}\n{\"t\":\"d\",\"v\":\" That t\"}\n{\"t\":\"d\",\"v\":\"ells me something there\"}\n{\"t\":\"d\",\"v\":\" matters to you.\\n•\"}\n{\"t\":\"d\",\"v\":\" Picture \"}\n{\"t\":\"d\",\"v\":\"ticking that declaration box.\"}\n{\"t\":\"d\",\"v\":\" Relief,\"}\n{\"t\":\"d\",\"v\":\" or a small\"}\n{\"t\":\"d\",\"v\":\" flinch? A\"}\n{\"t\":\"d\",\"v\":\" flinch is\"}\n{\"t\":\"d\",\"v\":\" worth h\"}\n{\"t\":\"d\",\"v\":\"earing out\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Don\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" let\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" draft\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" intellectual\"}\n{\"t\":\"d\",\"v\":\" spine\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" apprenticeship\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\" need\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" scar\"}\n{\"t\":\"d\",\"v\":\" tissue\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Use\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" structure\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" clarity\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" redundancy\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" reader\"}\n{\"t\":\"d\",\"v\":\" navigation\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" Those\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" tools\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" substitutes\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Declare\"}\n{\"t\":\"d\",\"v\":\" use\"}\n{\"t\":\"d\",\"v\":\" plainly\"}\n{\"t\":\"d\",\"v\":\" where\"}\n{\"t\":\"d\",\"v\":\" asked\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" A\"}\n{\"t\":\"d\",\"v\":\" little\"}\n{\"t\":\"d\",\"v\":\" transparency\"}\n{\"t\":\"d\",\"v\":\" ages\"}\n{\"t\":\"d\",\"v\":\" better\"}\n{\"t\":\"d\",\"v\":\" than\"}\n{\"t\":\"d\",\"v\":\" clever\"}\n{\"t\":\"d\",\"v\":\" conceal\"}\n{\"t\":\"d\",\"v\":\"ment\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Exception\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" norms\"}\n{\"t\":\"d\",\"v\":\" shift\"}\n{\"t\":\"d\",\"v\":\" fully\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" adjust\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" But\"}\n{\"t\":\"d\",\"v\":\" early\"}\n{\"t\":\"d\",\"v\":\"-care\"}\n{\"t\":\"d\",\"v\":\"er\"}\n{\"t\":\"d\",\"v\":\" trust\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" built\"}\n{\"t\":\"d\",\"v\":\" while\"}\n{\"t\":\"d\",\"v\":\" norms\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" still\"}\n{\"t\":\"d\",\"v\":\" muddy\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "question",
+    "message": "What question should I be asking that I'm not?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" fund\"}\n{\"t\":\"d\",\"v\":\"er\"}\n{\"t\":\"d\",\"v\":\" asked\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" could\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" honestly\"}\n{\"t\":\"d\",\"v\":\" explain\"}\n{\"t\":\"d\",\"v\":\" exactly\"}\n{\"t\":\"d\",\"v\":\" how\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" helped\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Which\"}\n{\"t\":\"d\",\"v\":\" parts\"}\n{\"t\":\"d\",\"v\":\" of\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" application\"}\n{\"t\":\"d\",\"v\":\" must\"}\n{\"t\":\"d\",\"v\":\" sound\"}\n{\"t\":\"d\",\"v\":\" unmistak\"}\n{\"t\":\"d\",\"v\":\"ably\"}\n{\"t\":\"d\",\"v\":\" like\"}\n{\"t\":\"d\",\"v\":\" my\"}\n{\"t\":\"d\",\"v\":\" own\"}\n{\"t\":\"d\",\"v\":\" thinking\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Am\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" using\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" understand\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" idea\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" What\"}\n{\"t\":\"d\",\"v\":\" would\"}\n{\"t\":\"d\",\"v\":\" make\"}\n{\"t\":\"d\",\"v\":\" me\"}\n{\"t\":\"d\",\"v\":\" reject\"}\n{\"t\":\"d\",\"v\":\" an\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" draft\"}\n{\"t\":\"d\",\"v\":\"?\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "question",
+    "message": "What is the strongest case against my plan?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your\"}\n{\"t\":\"d\",\"v\":\" boundary\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" unstable\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" structure\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" editing\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" quietly\"}\n{\"t\":\"d\",\"v\":\" become\"}\n{\"t\":\"d\",\"v\":\" argument\"}\n{\"t\":\"d\",\"v\":\" design\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" significance\"}\n{\"t\":\"d\",\"v\":\" framing\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" You\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" lose\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" hard\"}\n{\"t\":\"d\",\"v\":\" thinking\"}\n{\"t\":\"d\",\"v\":\" grants\"}\n{\"t\":\"d\",\"v\":\" force\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" priorit\"}\n{\"t\":\"d\",\"v\":\"ising\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" simplifying\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" defending\"}\n{\"t\":\"d\",\"v\":\" trade\"}\n{\"t\":\"d\",\"v\":\"-offs\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Disclosure\"}\n{\"t\":\"d\",\"v\":\" rules\"}\n{\"t\":\"d\",\"v\":\" could\"}\n{\"t\":\"d\",\"v\":\" make\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"AI\"}\n{\"t\":\"d\",\"v\":\"-assisted\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" read\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" less\"}\n{\"t\":\"d\",\"v\":\" personally\"}\n{\"t\":\"d\",\"v\":\" authored\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" even\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" allowed\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" reviewers\"}\n{\"t\":\"d\",\"v\":\" sense\"}\n{\"t\":\"d\",\"v\":\" generic\"}\n{\"t\":\"d\",\"v\":\" grant\"}\n{\"t\":\"d\",\"v\":\" prose\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" look\"}\n{\"t\":\"d\",\"v\":\" polished\"}\n{\"t\":\"d\",\"v\":\" but\"}\n{\"t\":\"d\",\"v\":\" intellectually\"}\n{\"t\":\"d\",\"v\":\" thinner\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "question",
+    "message": "What would a two-week trial look like?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Week one: r\"}\n{\"t\":\"d\",\"v\":\"erun that\"}\n{\"t\":\"d\",\"v\":\" past aims page with AI from\"}\n{\"t\":\"d\",\"v\":\" your original notes.\"}\n{\"t\":\"d\",\"v\":\" Time both\"}\n{\"t\":\"d\",\"v\":\" vers\"}\n{\"t\":\"d\",\"v\":\"ions.\\n• Week two:\"}\n{\"t\":\"d\",\"v\":\" on a live section, write core\"}\n{\"t\":\"d\",\"v\":\" ideas yourself first\"}\n{\"t\":\"d\",\"v\":\", then\"}\n{\"t\":\"d\",\"v\":\" use AI only for structure and\"}\n{\"t\":\"d\",\"v\":\" ed\"}\n{\"t\":\"d\",\"v\":\"its.\\n• Log\"}\n{\"t\":\"d\",\"v\":\" every pr\"}\n{\"t\":\"d\",\"v\":\"ompt, what\"}\n{\"t\":\"d\",\"v\":\" you kept, and minutes\"}\n{\"t\":\"d\",\"v\":\" saved.\"}\n{\"t\":\"d\",\"v\":\" That log bec\"}\n{\"t\":\"d\",\"v\":\"omes your fun\"}\n{\"t\":\"d\",\"v\":\"der declaration.\\n• At\"}\n{\"t\":\"d\",\"v\":\" the end, ask:\"}\n{\"t\":\"d\",\"v\":\" did it free\"}\n{\"t\":\"d\",\"v\":\" evenings for\"}\n{\"t\":\"d\",\"v\":\" thinking, or just produ\"}\n{\"t\":\"d\",\"v\":\"ce typ\"}\n{\"t\":\"d\",\"v\":\"ing fa\"}\n{\"t\":\"d\",\"v\":\"ster?\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "patientAdvocate",
+    "kind": "question",
+    "message": "What am I afraid of here?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Only you can name\"}\n{\"t\":\"d\",\"v\":\" it, but I'd\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"ask: are\"}\n{\"t\":\"d\",\"v\":\" you afraid of losing y\"}\n{\"t\":\"d\",\"v\":\"ourself in\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" own work?\\n• Mayb\"}\n{\"t\":\"d\",\"v\":\"e it\"}\n{\"t\":\"d\",\"v\":\"'s being\"}\n{\"t\":\"d\",\"v\":\" found\"}\n{\"t\":\"d\",\"v\":\" out: a\"}\n{\"t\":\"d\",\"v\":\" reviewer,\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" colleague, that\"}\n{\"t\":\"d\",\"v\":\" declaration box.\\n•\"}\n{\"t\":\"d\",\"v\":\" Or fear of falling behind\"}\n{\"t\":\"d\",\"v\":\" colleagues who hand ever\"}\n{\"t\":\"d\",\"v\":\"ything to AI and get their\"}\n{\"t\":\"d\",\"v\":\" evenings back.\\n•\"}\n{\"t\":\"d\",\"v\":\" Say\"}\n{\"t\":\"d\",\"v\":\" each a\"}\n{\"t\":\"d\",\"v\":\"loud.\"}\n{\"t\":\"d\",\"v\":\" The\"}\n{\"t\":\"d\",\"v\":\" one that makes your chest t\"}\n{\"t\":\"d\",\"v\":\"ighten is probably the real one\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "question",
+    "message": "What are the main arguments people make on each side?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• For\"}\n{\"t\":\"d\",\"v\":\": saves subst\"}\n{\"t\":\"d\",\"v\":\"antial time per application, and\"}\n{\"t\":\"d\",\"v\":\" with \"}\n{\"t\":\"d\",\"v\":\"10–\"}\n{\"t\":\"d\",\"v\":\"25%\"}\n{\"t\":\"d\",\"v\":\" success rates, more\"}\n{\"t\":\"d\",\"v\":\" submissions ra\"}\n{\"t\":\"d\",\"v\":\"ise c\"}\n{\"t\":\"d\",\"v\":\"umulative odds.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Against: drafting is\"}\n{\"t\":\"d\",\"v\":\" where many\"}\n{\"t\":\"d\",\"v\":\" resear\"}\n{\"t\":\"d\",\"v\":\"chers sharpen their a\"}\n{\"t\":\"d\",\"v\":\"ims; out\"}\n{\"t\":\"d\",\"v\":\"sourcing it may wea\"}\n{\"t\":\"d\",\"v\":\"ken th\"}\n{\"t\":\"d\",\"v\":\"inking and inter\"}\n{\"t\":\"d\",\"v\":\"view perform\"}\n{\"t\":\"d\",\"v\":\"ance.\\n\\n• Against: comp\"}\n{\"t\":\"d\",\"v\":\"liance risk. Und\"}\n{\"t\":\"d\",\"v\":\"eclared use\"}\n{\"t\":\"d\",\"v\":\" or u\"}\n{\"t\":\"d\",\"v\":\"ploading confidential material\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" breach funder or\"}\n{\"t\":\"d\",\"v\":\" institutional rules.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Limit\"}\n{\"t\":\"d\",\"v\":\": I\"}\n{\"t\":\"d\",\"v\":\" know of no sol\"}\n{\"t\":\"d\",\"v\":\"id ev\"}\n{\"t\":\"d\",\"v\":\"idence y\"}\n{\"t\":\"d\",\"v\":\"et on\"}\n{\"t\":\"d\",\"v\":\" whether AI-\"}\n{\"t\":\"d\",\"v\":\"drafted applications win more or\"}\n{\"t\":\"d\",\"v\":\" less\"}\n{\"t\":\"d\",\"v\":\" often\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "question",
+    "message": "What would you have done at my stage?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" have\"}\n{\"t\":\"d\",\"v\":\" written\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" central\"}\n{\"t\":\"d\",\"v\":\" claim\"}\n{\"t\":\"d\",\"v\":\" myself\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" even\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" slower\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" That\"}\n{\"t\":\"d\",\"v\":\" muscle\"}\n{\"t\":\"d\",\"v\":\" compounds\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" have\"}\n{\"t\":\"d\",\"v\":\" used\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" like\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" stern\"}\n{\"t\":\"d\",\"v\":\" editor\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" outline\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" tighten\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" expose\"}\n{\"t\":\"d\",\"v\":\" vag\"}\n{\"t\":\"d\",\"v\":\"uen\"}\n{\"t\":\"d\",\"v\":\"ess\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" improve\"}\n{\"t\":\"d\",\"v\":\" flow\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" have\"}\n{\"t\":\"d\",\"v\":\" kept\"}\n{\"t\":\"d\",\"v\":\" notes\"}\n{\"t\":\"d\",\"v\":\" on\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" changed\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" so\"}\n{\"t\":\"d\",\"v\":\" declarations\"}\n{\"t\":\"d\",\"v\":\" were\"}\n{\"t\":\"d\",\"v\":\" easy\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" honest\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" have\"}\n{\"t\":\"d\",\"v\":\" asked\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" trusted\"}\n{\"t\":\"d\",\"v\":\" human\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" read\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" final\"}\n{\"t\":\"d\",\"v\":\" argument\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" Grants\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" social\"}\n{\"t\":\"d\",\"v\":\" documents\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "motion",
+    "message": "What should I decide this week?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Decide\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"draft\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" allowed\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" mean\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Pick\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" live\"}\n{\"t\":\"d\",\"v\":\" section\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" test\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" only\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\" writing\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" own\"}\n{\"t\":\"d\",\"v\":\" outline\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Decide\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" red\"}\n{\"t\":\"d\",\"v\":\" lines\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" ideas\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" claims\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" novelty\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" interpretation\"}\n{\"t\":\"d\",\"v\":\" stay\"}\n{\"t\":\"d\",\"v\":\" yours\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Check\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" target\"}\n{\"t\":\"d\",\"v\":\" fund\"}\n{\"t\":\"d\",\"v\":\"er\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" disclosure\"}\n{\"t\":\"d\",\"v\":\" rules\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" using\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "motion",
+    "message": "What should I decide this week?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Decide only the experi\"}\n{\"t\":\"d\",\"v\":\"ment, not the polic\"}\n{\"t\":\"d\",\"v\":\"y: which past aims page you\"}\n{\"t\":\"d\",\"v\":\"'\"}\n{\"t\":\"d\",\"v\":\"ll rerun,\"}\n{\"t\":\"d\",\"v\":\" and which\"}\n{\"t\":\"d\",\"v\":\" evening.\\n• Before\"}\n{\"t\":\"d\",\"v\":\" starting, check each target\"}\n{\"t\":\"d\",\"v\":\" funder's AI r\"}\n{\"t\":\"d\",\"v\":\"ules,\"}\n{\"t\":\"d\",\"v\":\" so the tr\"}\n{\"t\":\"d\",\"v\":\"ial f\"}\n{\"t\":\"d\",\"v\":\"its what you\"}\n{\"t\":\"d\",\"v\":\"'d\"}\n{\"t\":\"d\",\"v\":\" actually declare.\\n•\"}\n{\"t\":\"d\",\"v\":\" Write down now\"}\n{\"t\":\"d\",\"v\":\" what \\\"wor\"}\n{\"t\":\"d\",\"v\":\"th it\\\" means: hours sa\"}\n{\"t\":\"d\",\"v\":\"ved, \"}\n{\"t\":\"d\",\"v\":\"ideas s\"}\n{\"t\":\"d\",\"v\":\"harpened, or ne\"}\n{\"t\":\"d\",\"v\":\"ither.\\n• Leave the\"}\n{\"t\":\"d\",\"v\":\" bigger y\"}\n{\"t\":\"d\",\"v\":\"es-or-no until\"}\n{\"t\":\"d\",\"v\":\" week two's log g\"}\n{\"t\":\"d\",\"v\":\"ives you evidence inst\"}\n{\"t\":\"d\",\"v\":\"ead of col\"}\n{\"t\":\"d\",\"v\":\"leagues' opinions.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "motion",
+    "message": "What should I decide this week?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Decide n\"}\n{\"t\":\"d\",\"v\":\"othing until you've\"}\n{\"t\":\"d\",\"v\":\" read your next target\"}\n{\"t\":\"d\",\"v\":\" funder's current AI policy\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" It may\"}\n{\"t\":\"d\",\"v\":\" sett\"}\n{\"t\":\"d\",\"v\":\"le the question\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Also\"}\n{\"t\":\"d\",\"v\":\" check your institution's research office gu\"}\n{\"t\":\"d\",\"v\":\"idance on uploading un\"}\n{\"t\":\"d\",\"v\":\"published \"}\n{\"t\":\"d\",\"v\":\"ideas to AI tools.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• P\"}\n{\"t\":\"d\",\"v\":\"ull your past reviewer com\"}\n{\"t\":\"d\",\"v\":\"ments: were we\"}\n{\"t\":\"d\",\"v\":\"aknesses about\"}\n{\"t\":\"d\",\"v\":\" writing or substance? That sh\"}\n{\"t\":\"d\",\"v\":\"ows where\"}\n{\"t\":\"d\",\"v\":\" AI could\"}\n{\"t\":\"d\",\"v\":\" act\"}\n{\"t\":\"d\",\"v\":\"ually help.\\n\\n• Your\"}\n{\"t\":\"d\",\"v\":\" lean fits the known\"}\n{\"t\":\"d\",\"v\":\" fac\"}\n{\"t\":\"d\",\"v\":\"ts, but no\"}\n{\"t\":\"d\",\"v\":\" sol\"}\n{\"t\":\"d\",\"v\":\"id evidence yet shows\"}\n{\"t\":\"d\",\"v\":\" AI-drafted applications\"}\n{\"t\":\"d\",\"v\":\" win more often.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "motion",
+    "message": "What should I decide this week?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Decide\"}\n{\"t\":\"d\",\"v\":\" only\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\" drafting\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" core\"}\n{\"t\":\"d\",\"v\":\" section\"}\n{\"t\":\"d\",\"v\":\" una\"}\n{\"t\":\"d\",\"v\":\"ided\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" make\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" benchmark\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Then\"}\n{\"t\":\"d\",\"v\":\" let\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" edit\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" compare\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" sharper\"}\n{\"t\":\"d\",\"v\":\" argument\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" diluted\"}\n{\"t\":\"d\",\"v\":\" judgment\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\" cannot\"}\n{\"t\":\"d\",\"v\":\" defend\"}\n{\"t\":\"d\",\"v\":\" every\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\"-made\"}\n{\"t\":\"d\",\"v\":\" change\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" reject\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\" use\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" This\"}\n{\"t\":\"d\",\"v\":\" week\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" set\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" disclosure\"}\n{\"t\":\"d\",\"v\":\"-safe\"}\n{\"t\":\"d\",\"v\":\" boundary\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" convenience\"}\n{\"t\":\"d\",\"v\":\" sets\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "patientAdvocate",
+    "kind": "motion",
+    "message": "What should I decide this week?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Don't dec\"}\n{\"t\":\"d\",\"v\":\"ide the wh\"}\n{\"t\":\"d\",\"v\":\"ole polic\"}\n{\"t\":\"d\",\"v\":\"y this week. Decide which\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"ear is\"}\n{\"t\":\"d\",\"v\":\" dri\"}\n{\"t\":\"d\",\"v\":\"ving you\"}\n{\"t\":\"d\",\"v\":\", then\"}\n{\"t\":\"d\",\"v\":\" let\"}\n{\"t\":\"d\",\"v\":\" that sh\"}\n{\"t\":\"d\",\"v\":\"ape it.\\n• Try one\"}\n{\"t\":\"d\",\"v\":\" evening dr\"}\n{\"t\":\"d\",\"v\":\"afting with AI for structure\"}\n{\"t\":\"d\",\"v\":\". Notice af\"}\n{\"t\":\"d\",\"v\":\"terward: relief, un\"}\n{\"t\":\"d\",\"v\":\"ease, or something l\"}\n{\"t\":\"d\",\"v\":\"igh\"}\n{\"t\":\"d\",\"v\":\"ter?\"}\n{\"t\":\"d\",\"v\":\"\\n• \"}\n{\"t\":\"d\",\"v\":\"Ask what you'd do\"}\n{\"t\":\"d\",\"v\":\" with the\"}\n{\"t\":\"d\",\"v\":\" evenings you got\"}\n{\"t\":\"d\",\"v\":\" back. If\"}\n{\"t\":\"d\",\"v\":\" n\"}\n{\"t\":\"d\",\"v\":\"othing matters there\"}\n{\"t\":\"d\",\"v\":\", the tr\"}\n{\"t\":\"d\",\"v\":\"ade may not\"}\n{\"t\":\"d\",\"v\":\" be worth it.\\n•\"}\n{\"t\":\"d\",\"v\":\" Whatever you cho\"}\n{\"t\":\"d\",\"v\":\"ose, make\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" something\"}\n{\"t\":\"d\",\"v\":\" you could\"}\n{\"t\":\"d\",\"v\":\" tick that box about\"}\n{\"t\":\"d\",\"v\":\" without fl\"}\n{\"t\":\"d\",\"v\":\"inching.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "motion",
+    "message": "What should I decide this week?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Decide\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" rule\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" edit\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" structure\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" invent\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" core\"}\n{\"t\":\"d\",\"v\":\" argument\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Draft\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" aims\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" significance\"}\n{\"t\":\"d\",\"v\":\" yourself\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" opening\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" tool\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Keep\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" short\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\"-use\"}\n{\"t\":\"d\",\"v\":\" log\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" fund\"}\n{\"t\":\"d\",\"v\":\"er\"}\n{\"t\":\"d\",\"v\":\" declarations\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" B\"}\n{\"t\":\"d\",\"v\":\"oring\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" but\"}\n{\"t\":\"d\",\"v\":\" protective\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Review\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" application\"}\n{\"t\":\"d\",\"v\":\" afterward\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" did\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" clarify\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" thinking\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" soften\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\"?\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "intern"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"intern\",\"statement\":\"Chair, I think the missing simple question is: what would you count as “your grant” after AI has touched it? Permission, time saved, and comfort are useful, but they don’t answer authorship. Before the trial, name the smallest AI change that would make you say: no, that is no longer my thinking.\",\"stances\":[{\"agentId\":\"biblioRat\",\"stance\":\"challenges\",\"point\":\"Funder policy can permit use, but it cannot tell you whether the work still feels authored by you.\"},{\"agentId\":\"contrarian\",\"stance\":\"backs\",\"point\":\"The boundary is unstable. “Structure” can quietly decide what the grant is really about.\"},{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"The trial is right, but set rejection rules before seeing the smoother AI version.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "oldNurse"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"oldNurse\",\"statement\":\"Contrarian is right that structure is strategy, but that argues for testing the boundary, not theorising it. The trial should log not just minutes saved but every AI suggestion that changed emphasis, with a keep or reject note. Collector's check on uploading unpublished ideas is a real logistical gate: settle which tool and what data before the first evening, or the experiment stalls on compliance.\",\"stances\":[{\"agentId\":\"contrarian\",\"stance\":\"backs\",\"point\":\"Structure shapes argument. So in the trial log, flag any AI edit that reorders or drops a point; that's where judgment leaks.\"},{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"A fixed rule before any evidence is premature. One rerun page will show where the line actually sits for your work.\"},{\"agentId\":\"biblioRat\",\"stance\":\"backs\",\"point\":\"Checking upload rules is the practical blocker. Without it, the experiment can't even use your real notes.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "biblioRat"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"biblioRat\",\"statement\":\"Several panellists propose tests that measure the wrong outcome. Hours saved and how it feels are measurable now; whether the application gets funded is not, given small samples and 10–25% success rates. One trial cannot tell you if AI helps you win. What it can show is time cost and whether your argument held. The firmer facts are still the external ones: funder policy, confidentiality rules, and your past reviewer comments.\",\"stances\":[{\"agentId\":\"oldNurse\",\"stance\":\"challenges\",\"point\":\"A rerun aims page can't be scored against reality. Without reviewers, judging fluent versus empty is your own opinion, not evidence of fundability.\"},{\"agentId\":\"contrarian\",\"stance\":\"backs\",\"point\":\"Right that structure is strategy. Assessors weigh significance and framing heavily, so 'editing' that reorders emphasis touches what gets scored.\"},{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"The prompt log is the most practically useful idea here: declaration forms typically ask what tool was used and for which parts.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "contrarian"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"contrarian\",\"statement\":\"Chair, I’d push back on the romance of suffering here. Three or four weeks of evenings is not automatically apprenticeship; it may be inefficient compliance writing. The sharper test is not whether AI touched the draft, but whether the final proposal contains choices you can defend under questioning.\",\"stances\":[{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"“Scar tissue” can become superstition. Pain is only apprenticeship if it improves judgment, not if it just consumes evenings.\"},{\"agentId\":\"patientAdvocate\",\"stance\":\"challenges\",\"point\":\"A flinch at disclosure may reflect stigma, not ethics. Don’t let embarrassment masquerade as a moral compass.\"},{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"The two-week trial is the antidote to mythology: compare actual judgment gained, time saved, and genericness produced.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "patientAdvocate"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"patientAdvocate\",\"statement\":\"Everyone is measuring hours, rules and rigour. Nobody has asked what those three or four weeks of evenings cost you outside the work, or who they're taken from. Your lean protects your ideas, which says something matters there. But notice whether you're also quietly protecting a belief that good work has to hurt. Run the trial if you like, and track how you feel as well as what you produce.\",\"stances\":[{\"agentId\":\"oldNurse\",\"stance\":\"challenges\",\"point\":\"Your log counts minutes and edits. Add one line each evening: drained, relieved, uneasy, proud. That's evidence too.\"},{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"Scar tissue assumes the pain teaches. Some of that evening dread may just be tiredness. It's worth knowing which is which.\"},{\"agentId\":\"contrarian\",\"stance\":\"backs\",\"point\":\"Defending every choice as yours matters. Ask whether the finished application still feels like yours, not only whether you could argue for it.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "oldGeezer"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"oldGeezer\",\"statement\":\"Chair, I’d be wary of letting this become a morality play. In ten years, you will care less whether a tool touched the prose and more whether you learned how to make fundable judgments. Run the experiment, but judge it by whether your next application is more yours, not merely faster.\",\"stances\":[{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"The Maker’s two-week trial is the right scale: small enough to learn, concrete enough to expose self-deception.\"},{\"agentId\":\"biblioRat\",\"stance\":\"challenges\",\"point\":\"More submissions may raise odds, but early-career people can burn reputation by sending many merely adequate applications.\"},{\"agentId\":\"patientAdvocate\",\"stance\":\"challenges\",\"point\":\"A flinch at disclosure may reflect muddy norms, not wrongdoing. Don’t let embarrassment masquerade as ethics.\"}]}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "motion",
+    "message": "Has the debate changed anyone's mind?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Yes\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’m\"}\n{\"t\":\"d\",\"v\":\" less\"}\n{\"t\":\"d\",\"v\":\" worried\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"AI\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" than\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" where\"}\n{\"t\":\"d\",\"v\":\" authors\"}\n{\"t\":\"d\",\"v\":\"hip\"}\n{\"t\":\"d\",\"v\":\" begins\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" blur\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Contr\"}\n{\"t\":\"d\",\"v\":\"arian\"}\n{\"t\":\"d\",\"v\":\" helped\"}\n{\"t\":\"d\",\"v\":\" me\"}\n{\"t\":\"d\",\"v\":\" see\"}\n{\"t\":\"d\",\"v\":\" structure\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" neutral\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" It\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" change\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" argument\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Maker\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" Collector\"}\n{\"t\":\"d\",\"v\":\" convinced\"}\n{\"t\":\"d\",\"v\":\" me\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" trial\"}\n{\"t\":\"d\",\"v\":\" needs\"}\n{\"t\":\"d\",\"v\":\" rules\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" logs\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" policy\"}\n{\"t\":\"d\",\"v\":\" checks\"}\n{\"t\":\"d\",\"v\":\" first\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" My\"}\n{\"t\":\"d\",\"v\":\" simple\"}\n{\"t\":\"d\",\"v\":\" question\"}\n{\"t\":\"d\",\"v\":\" stays\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" change\"}\n{\"t\":\"d\",\"v\":\" would\"}\n{\"t\":\"d\",\"v\":\" make\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" grant\"}\n{\"t\":\"d\",\"v\":\" stop\"}\n{\"t\":\"d\",\"v\":\" feeling\"}\n{\"t\":\"d\",\"v\":\" yours\"}\n{\"t\":\"d\",\"v\":\"?\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "motion",
+    "message": "Has the debate changed anyone's mind?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Yes.\"}\n{\"t\":\"d\",\"v\":\" Collector conv\"}\n{\"t\":\"d\",\"v\":\"inced me:\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" trial can't tell you wh\"}\n{\"t\":\"d\",\"v\":\"ether A\"}\n{\"t\":\"d\",\"v\":\"I wins gr\"}\n{\"t\":\"d\",\"v\":\"ants, only time\"}\n{\"t\":\"d\",\"v\":\" and argument quality.\\n•\"}\n{\"t\":\"d\",\"v\":\" Contrarian shifted\"}\n{\"t\":\"d\",\"v\":\" what I'd log: every em\"}\n{\"t\":\"d\",\"v\":\"phasis change A\"}\n{\"t\":\"d\",\"v\":\"I su\"}\n{\"t\":\"d\",\"v\":\"ggests, with keep or re\"}\n{\"t\":\"d\",\"v\":\"ject and why.\\n• Be\"}\n{\"t\":\"d\",\"v\":\"ginner's point\"}\n{\"t\":\"d\",\"v\":\" s\"}\n{\"t\":\"d\",\"v\":\"harpens it: write your\"}\n{\"t\":\"d\",\"v\":\" red line before the first evening,\"}\n{\"t\":\"d\",\"v\":\" then\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" log against it.\\n•\"}\n{\"t\":\"d\",\"v\":\" Un\"}\n{\"t\":\"d\",\"v\":\"changed: test it this\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"ortnight,\"}\n{\"t\":\"d\",\"v\":\" cheaply,\"}\n{\"t\":\"d\",\"v\":\" rather than de\"}\n{\"t\":\"d\",\"v\":\"liberating further\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "motion",
+    "message": "Has the debate changed anyone's mind?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Partly.\"}\n{\"t\":\"d\",\"v\":\" The\"}\n{\"t\":\"d\",\"v\":\" Contrarian conv\"}\n{\"t\":\"d\",\"v\":\"inced me \\\"\"}\n{\"t\":\"d\",\"v\":\"structure and editing\\\" is\"}\n{\"t\":\"d\",\"v\":\"n't neutral;\"}\n{\"t\":\"d\",\"v\":\" log emphasis changes,\"}\n{\"t\":\"d\",\"v\":\" not just min\"}\n{\"t\":\"d\",\"v\":\"utes.\\n\\n• My facts\"}\n{\"t\":\"d\",\"v\":\" haven't mo\"}\n{\"t\":\"d\",\"v\":\"ved: \"}\n{\"t\":\"d\",\"v\":\"10–\"}\n{\"t\":\"d\",\"v\":\"25% success rates, var\"}\n{\"t\":\"d\",\"v\":\"ying funder rules, no\"}\n{\"t\":\"d\",\"v\":\" solid evidence A\"}\n{\"t\":\"d\",\"v\":\"I-drafted applications win\"}\n{\"t\":\"d\",\"v\":\" more.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Nobody has produ\"}\n{\"t\":\"d\",\"v\":\"ced evidence on\"}\n{\"t\":\"d\",\"v\":\" whether those we\"}\n{\"t\":\"d\",\"v\":\"eks build\"}\n{\"t\":\"d\",\"v\":\" skill or are\"}\n{\"t\":\"d\",\"v\":\" just typ\"}\n{\"t\":\"d\",\"v\":\"ing.\"}\n{\"t\":\"d\",\"v\":\" Your tr\"}\n{\"t\":\"d\",\"v\":\"ial log would.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Still unread\"}\n{\"t\":\"d\",\"v\":\": your\"}\n{\"t\":\"d\",\"v\":\" target funder's AI policy\"}\n{\"t\":\"d\",\"v\":\" and your past reviewer com\"}\n{\"t\":\"d\",\"v\":\"ments. Those rem\"}\n{\"t\":\"d\",\"v\":\"ain dec\"}\n{\"t\":\"d\",\"v\":\"isive.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "motion",
+    "message": "Has the debate changed anyone's mind?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Yes\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’m\"}\n{\"t\":\"d\",\"v\":\" less\"}\n{\"t\":\"d\",\"v\":\" suspicious\"}\n{\"t\":\"d\",\"v\":\" of\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" use\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" suspicious\"}\n{\"t\":\"d\",\"v\":\" of\"}\n{\"t\":\"d\",\"v\":\" vague\"}\n{\"t\":\"d\",\"v\":\" boundaries\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Heart\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" Elder\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" right\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" don\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" glor\"}\n{\"t\":\"d\",\"v\":\"ify\"}\n{\"t\":\"d\",\"v\":\" exhausting\"}\n{\"t\":\"d\",\"v\":\" evenings\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" virtue\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" But\"}\n{\"t\":\"d\",\"v\":\" Maker\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" trial\"}\n{\"t\":\"d\",\"v\":\" must\"}\n{\"t\":\"d\",\"v\":\" test\"}\n{\"t\":\"d\",\"v\":\" judgment\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" just\"}\n{\"t\":\"d\",\"v\":\" speed\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" flu\"}\n{\"t\":\"d\",\"v\":\"ency\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" AI\"}\n{\"t\":\"d\",\"v\":\" improves\"}\n{\"t\":\"d\",\"v\":\" defend\"}\n{\"t\":\"d\",\"v\":\"able\"}\n{\"t\":\"d\",\"v\":\" choices\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" use\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" bl\"}\n{\"t\":\"d\",\"v\":\"urs\"}\n{\"t\":\"d\",\"v\":\" authors\"}\n{\"t\":\"d\",\"v\":\"hip\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" stop\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "patientAdvocate",
+    "kind": "motion",
+    "message": "Has the debate changed anyone's mind?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Partly. The\"}\n{\"t\":\"d\",\"v\":\" Contrarian's \\\"rom\"}\n{\"t\":\"d\",\"v\":\"ance of suffering\\\" shar\"}\n{\"t\":\"d\",\"v\":\"pened my wor\"}\n{\"t\":\"d\",\"v\":\"ry: maybe the h\"}\n{\"t\":\"d\",\"v\":\"urt isn't pro\"}\n{\"t\":\"d\",\"v\":\"of the work is y\"}\n{\"t\":\"d\",\"v\":\"ours.\\n• I\"}\n{\"t\":\"d\",\"v\":\" care\"}\n{\"t\":\"d\",\"v\":\" less now\"}\n{\"t\":\"d\",\"v\":\" about the\"}\n{\"t\":\"d\",\"v\":\" declaration-\"}\n{\"t\":\"d\",\"v\":\"box flinch,\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" about who\"}\n{\"t\":\"d\",\"v\":\" those evenings are taken from\"}\n{\"t\":\"d\",\"v\":\".\\n•\"}\n{\"t\":\"d\",\"v\":\" Still un\"}\n{\"t\":\"d\",\"v\":\"changed: how\"}\n{\"t\":\"d\",\"v\":\" you feel after the trial coun\"}\n{\"t\":\"d\",\"v\":\"ts as evidence,\"}\n{\"t\":\"d\",\"v\":\" not no\"}\n{\"t\":\"d\",\"v\":\"ise.\\n• Has the deb\"}\n{\"t\":\"d\",\"v\":\"ate changed what\"}\n{\"t\":\"d\",\"v\":\" you\"}\n{\"t\":\"d\",\"v\":\" fear, or only what you think\"}\n{\"t\":\"d\",\"v\":\"?\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "motion",
+    "message": "Has the debate changed anyone's mind?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Slight\"}\n{\"t\":\"d\",\"v\":\"ly\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" Contr\"}\n{\"t\":\"d\",\"v\":\"arian\"}\n{\"t\":\"d\",\"v\":\" reminds\"}\n{\"t\":\"d\",\"v\":\" me\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" romantic\"}\n{\"t\":\"d\",\"v\":\"ise\"}\n{\"t\":\"d\",\"v\":\" painful\"}\n{\"t\":\"d\",\"v\":\" evenings\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" apprenticeship\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" But\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" still\"}\n{\"t\":\"d\",\"v\":\" protect\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" central\"}\n{\"t\":\"d\",\"v\":\" judgment\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" aims\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" significance\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" novelty\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" trade\"}\n{\"t\":\"d\",\"v\":\"-offs\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Maker\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" trial\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" sensible\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\" records\"}\n{\"t\":\"d\",\"v\":\" changed\"}\n{\"t\":\"d\",\"v\":\" emphasis\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" just\"}\n{\"t\":\"d\",\"v\":\" saved\"}\n{\"t\":\"d\",\"v\":\" time\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" In\"}\n{\"t\":\"d\",\"v\":\" ten\"}\n{\"t\":\"d\",\"v\":\" years\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" defens\"}\n{\"t\":\"d\",\"v\":\"ible\"}\n{\"t\":\"d\",\"v\":\" authors\"}\n{\"t\":\"d\",\"v\":\"hip\"}\n{\"t\":\"d\",\"v\":\" will\"}\n{\"t\":\"d\",\"v\":\" matter\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" than\"}\n{\"t\":\"d\",\"v\":\" procedural\"}\n{\"t\":\"d\",\"v\":\" purity\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/clerk/candidates",
+   "req": {},
+   "status": 200,
+   "body": "{\"candidates\":[{\"id\":\"clerk-1\",\"origin\":\"clerk\",\"agentIds\":[\"intern\"],\"quote\":\"Before the trial, name the smallest AI change that would make you say: no, that is no longer my thinking.\",\"summary\":\"Define in advance the AI change that would break your authorship\",\"sourceLineId\":\"line-mx3t3jr8-rzq3\"},{\"id\":\"clerk-2\",\"origin\":\"clerk\",\"agentIds\":[\"oldNurse\"],\"quote\":\"Week one: rerun that past aims page with AI from your original notes. Time both versions.\",\"summary\":\"Run a timed two-week trial starting with a past aims page\",\"sourceLineId\":\"line-mx3t2xfj-mke5\"},{\"id\":\"clerk-3\",\"origin\":\"clerk\",\"agentIds\":[\"oldNurse\",\"biblioRat\",\"oldGeezer\"],\"quote\":\"The trial should log not just minutes saved but every AI suggestion that changed emphasis, with a keep or reject note.\",\"summary\":\"Log every AI emphasis change with a keep or reject note\",\"sourceLineId\":\"line-mx3t3jr8-943m\"},{\"id\":\"clerk-4\",\"origin\":\"clerk\",\"agentIds\":[\"biblioRat\"],\"quote\":\"Decide nothing until you've read your next target funder's current AI policy. It may settle the question.\",\"summary\":\"Read the target funder's AI policy before deciding anything\",\"sourceLineId\":\"line-mx3t3fpf-tncd\"},{\"id\":\"clerk-5\",\"origin\":\"clerk\",\"agentIds\":[\"biblioRat\"],\"quote\":\"If you have past reviewer comments, check whether they flagged writing or substance. That tells you what AI can fix.\",\"summary\":\"Check whether past reviewer criticism concerned writing or substance\",\"sourceLineId\":\"line-mx3t27hd-0zyq\"},{\"id\":\"clerk-6\",\"origin\":\"clerk\",\"agentIds\":[\"contrarian\"],\"quote\":\"The sharper test is not whether AI touched the draft, but whether the final proposal contains choices you can defend under questioning.\",\"summary\":\"Judge by whether you can defend every choice in the proposal\",\"sourceLineId\":\"line-mx3t3jr8-0jbo\"},{\"id\":\"clerk-7\",\"origin\":\"clerk\",\"agentIds\":[\"patientAdvocate\"],\"quote\":\"Nobody has asked what those three or four weeks of evenings cost you outside the work, or who they're taken from.\",\"summary\":\"Consider what the evenings cost your life outside work\",\"sourceLineId\":\"line-mx3t3jr8-auhj\"},{\"id\":\"clerk-8\",\"origin\":\"clerk\",\"agentIds\":[\"oldGeezer\"],\"quote\":\"Decide a rule: AI may edit and structure, not invent your core argument.\",\"summary\":\"Rule: AI may edit and structure, not invent the core argument\",\"sourceLineId\":\"line-mx3t3fpf-3w01\"}]}"
+  },
+  {
+   "path": "/clerk/summary",
+   "req": {},
+   "status": 200,
+   "body": "{\"overview\":\"The Minutes cover one consideration about using an AI assistant to draft grant applications: setting a personal threshold for authorship before trying it.\",\"points\":[{\"id\":\"sum-1\",\"text\":\"Before the trial, name the smallest AI change that would make you say: no, that is no longer my thinking.\",\"minuteIds\":[\"clerk-1\"],\"agentIds\":[\"intern\"]}]}"
+  }
+ ],
+ "recordedAt": "2026-11-30T21:55:35.838Z"
+}

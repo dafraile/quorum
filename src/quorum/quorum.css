@@ -748,3 +748,120 @@ body.body-thinking {
 .landing-foot .link {
   color: inherit;
 }
+
+/* ------------------------------------------------------------------ demo mode (recorded sessions, open to everyone) */
+
+.demo-banner {
+  max-width: 46em;
+  margin: 12px auto 0 !important;
+  font-size: 15px !important;
+  color: #eee3c8 !important;
+}
+
+.demo-banner a,
+.signin-demo a {
+  color: #e2bf6a;
+  font-weight: 700;
+}
+
+.mode-card {
+  position: relative;
+}
+
+.mode-card.demo-card {
+  border: 2px solid #c29a45;
+}
+
+.door-clinical .mode-card.demo-card {
+  background: #f6edd2;
+}
+
+.door-thinking .mode-card.demo-card {
+  max-width: 420px;
+  width: 100%;
+  align-self: center;
+  background: #f6f5fb;
+}
+
+.invite-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5a4a1e;
+  background: rgba(194, 154, 69, 0.28);
+}
+
+.signin-card .signin-demo {
+  font-size: 14px;
+}
+
+.signin-card .signin-demo a {
+  color: #2b5856;
+}
+
+.demo-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #241c13;
+  background: #e2bf6a;
+  white-space: nowrap;
+}
+
+.demo-note {
+  margin: 0 0 4px;
+  padding: 10px 12px;
+  border-left: 3px solid #c29a45;
+  background: rgba(194, 154, 69, 0.14);
+  font-size: 14px;
+}
+
+.demo-compose .demo-asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.demo-ask {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(43, 88, 86, 0.45);
+  background: #fffaf0;
+  color: #1d2a22;
+  cursor: pointer;
+}
+
+.demo-ask:hover:not(:disabled),
+.demo-ask:focus-visible {
+  border-color: #2b5856;
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(43, 88, 86, 0.25);
+}
+
+.demo-ask:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.theme-thinking .demo-ask {
+  border-color: rgba(75, 79, 168, 0.45);
+  background: #f6f5fb;
+  color: #1d1b33;
+}
+
+.demo-compose .demo-invite {
+  white-space: nowrap;
+}

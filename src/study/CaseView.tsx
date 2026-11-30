@@ -1186,9 +1186,11 @@ function Scale({ name, options, value, onChange }: { name: string; options: stri
 }
 
 function PrecommitForm({ slot, onSubmit }: { slot: CaseSlot; onSubmit: (value: { diagnosis: string; plan: string; confidence: number }) => void }) {
-  const [diagnosis, setDiagnosis] = useState("");
-  const [plan, setPlan] = useState("");
-  const [confidence, setConfidence] = useState<number>();
+  // A demo table replays a recording, so its plan is the one the recorded panel answered.
+  const fixed = tableConfig().demo?.plan;
+  const [diagnosis, setDiagnosis] = useState(fixed?.diagnosis ?? "");
+  const [plan, setPlan] = useState(fixed?.plan ?? "");
+  const [confidence, setConfidence] = useState<number | undefined>(fixed?.confidence);
   const ready = diagnosis.trim().length > 1 && plan.trim().length > 1 && confidence !== undefined;
   const pronoun = patientPronouns(slot.case.patientLabel);
   // A library case is a simulation with no examination; a clinician's own notes are whatever they wrote.
@@ -1207,13 +1209,19 @@ function PrecommitForm({ slot, onSubmit }: { slot: CaseSlot; onSubmit: (value: {
             ? ` There is no physical examination in this simulation: ask ${pronoun.object} about symptoms instead.`
             : " There is no physical examination in this simulation: work from the record.")}
       </p>
+      {fixed && (
+        <p className="demo-note">
+          In the demo the plan is written for you: a common first instinct, so you can watch the panel answer it. With an invite you
+          write your own.
+        </p>
+      )}
       <label className="field">
         {words().diagnosis}
-        <textarea rows={3} value={diagnosis} onChange={(event) => setDiagnosis(event.target.value)} />
+        <textarea rows={3} value={diagnosis} readOnly={Boolean(fixed)} onChange={(event) => setDiagnosis(event.target.value)} />
       </label>
       <label className="field">
         {words().plan}
-        <textarea rows={5} value={plan} onChange={(event) => setPlan(event.target.value)} />
+        <textarea rows={5} value={plan} readOnly={Boolean(fixed)} onChange={(event) => setPlan(event.target.value)} />
       </label>
       <fieldset className="field">
         <legend>{words().confidenceBefore}</legend>

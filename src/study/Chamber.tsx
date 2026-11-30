@@ -264,20 +264,19 @@ export function Table({ slot, caseState, style, open, seen, onOpen, onTurn, chil
 
   // The card in focus steps off the rim toward the Chair; the others spread evenly along the far side of the
   // table, in seat order, so none hides behind another (pilots 3 and 4 both lost a card in the old ring).
+  // With the Floor in focus no card steps forward: all of them take the far side, so none covers the Floor (a card on the
+  // near rim hid the Floor's medallion; found 2026-12-01).
   const steps = seats.length;
-  const rimCount = steps - 1;
+  const rimCount = floorFocused ? steps : steps - 1;
   const span = rimCount >= 4 ? 0.94 : rimCount === 3 ? 0.82 : rimCount === 2 ? 0.6 : 0;
   const placed: Placed[] = seats.map((seat, index) => {
     const offset = (index - focusIndex + steps) % steps;
-    if (offset === 0) {
-      const rimX = cx;
-      const rimY = cy + ry;
-      if (!floorFocused) return { seat, x: cx, y: h - 18, h: baseH, z: 200, depth: 1, front: true, rimX, rimY };
-      // With the Floor in focus, the card that would be in front sits on the near rim.
-      return { seat, x: rimX, y: rimY + 6, h: baseH * 0.62, z: 150, depth: 0.9, front: false, rimX, rimY };
+    if (offset === 0 && !floorFocused) {
+      return { seat, x: cx, y: h - 18, h: baseH, z: 200, depth: 1, front: true, rimX: cx, rimY: cy + ry };
     }
-    // offset 1 sits at the right end of the far side, the last offset at the left end.
-    const u = rimCount === 1 ? 0 : span - (2 * span * (offset - 1)) / (rimCount - 1);
+    // Along the far side in seat order, from the right end to the left end.
+    const slot = floorFocused ? offset : offset - 1;
+    const u = rimCount === 1 ? 0 : span - (2 * span * slot) / (rimCount - 1);
     const back = Math.sqrt(Math.max(0, 1 - u * u));
     const rimX = cx + rx * u;
     const rimY = cy - ry * back;
@@ -531,20 +530,58 @@ const cardEntries = (caseState: CaseState, agentId: AgentKey): Line[] => {
   );
 };
 
+/** Demo tables: the recorded questions for this seat and round that have not been asked yet. */
+const demoQuestions = (caseState: CaseState, seat: string) => {
+  const demo = tableConfig().demo;
+  if (!demo) return [];
+  const same = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
+  const asked = new Set(caseState.lines.filter((line) => line.speaker === "chair").map((line) => `${line.to}|${same(line.text)}`));
+  return demo.suggestions
+    .filter((item) => item.seat === seat && item.round === caseState.round && !asked.has(`${seat}|${same(item.text)}`))
+    .map((item) => item.text);
+};
+
 function Composer({
   placeholder,
   disabled,
   hint,
   action,
   onSend,
+  questions = [],
 }: {
   placeholder: string;
   disabled: boolean;
   hint: string;
   action: string;
   onSend: (text: string) => void;
+  /** Demo tables only: the recorded questions that can be put here. */
+  questions?: string[];
 }) {
   const [draft, setDraft] = useState("");
+  const demo = tableConfig().demo;
+  if (demo) {
+    return (
+      <footer className="paper-compose demo-compose">
+        {questions.length > 0 ? (
+          <div className="demo-asks" role="group" aria-label="Questions you can ask in the demo">
+            {questions.map((text) => (
+              <button key={text} className="demo-ask" disabled={disabled} onClick={() => onSend(text)}>
+                {text}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="compose-hint">No more recorded questions here.</p>
+        )}
+        <div className="compose-row">
+          <span className="compose-hint">{hint}</span>
+          <a className="link demo-invite" href={demo.inviteHref}>
+            Ask your own: get an invite
+          </a>
+        </div>
+      </footer>
+    );
+  }
   const submit = () => {
     const text = draft.trim();
     if (!text || disabled) return;
@@ -665,6 +702,7 @@ export function CardWindow({ agentId, ...props }: WindowProps & { agentId: Agent
           hint={budgetHint(caseState, left)}
           action={`Ask the ${agent.shortName}`}
           onSend={(text) => props.onAsk(agentId, text)}
+          questions={demoQuestions(caseState, agentId)}
         />
       )}
     </section>
@@ -975,6 +1013,7 @@ export function FloorWindow(props: WindowProps) {
           hint={budgetHint(caseState, left, true)}
           action="Ask everyone"
           onSend={(text) => props.onAsk("floor", text)}
+          questions={demoQuestions(caseState, "floor")}
         />
       )}
     </section>
@@ -1080,6 +1119,7 @@ export function PatientPane({
           hint="Free: does not use a question"
           action={`Ask ${label}`}
           onSend={(text) => onAsk("patient", text)}
+          questions={demoQuestions(caseState, "patient")}
         />
       )}
     </aside>
@@ -1473,8 +1513,13 @@ export function ClerkPaper({
         <div className="entry agent">
           <span className="entry-label">Clerk</span>
           <p>
-            Chair, the points are on the table. You might say “{clerkExample(caseState)}”, or
-            rule on each one directly.
+            {tableConfig().demo ? (
+              "Chair, the points are on the table. Rule on each one: carry it forward, carry some of its words, or leave it out."
+            ) : (
+              <>
+                Chair, the points are on the table. You might say “{clerkExample(caseState)}”, or rule on each one directly.
+              </>
+            )}
           </p>
         </div>
         {caseState.clerk.map((turn) => (
@@ -1510,6 +1555,10 @@ export function ClerkPaper({
         )}
       </div>
       <footer className="paper-compose">
+        {tableConfig().demo ? (
+          <p className="compose-hint">In the recorded demo, rule on each point directly on the table. With an invite you can tell the Clerk in your own words.</p>
+        ) : (
+        <>
         <textarea
           rows={2}
           value={draft}
@@ -1529,6 +1578,8 @@ export function ClerkPaper({
             Tell the Clerk
           </button>
         </div>
+        </>
+        )}
         <div className="seal-row">
           {sealed ? (
             <p className="seal-done">Sealed. Read the Clerk's summary on the table.</p>

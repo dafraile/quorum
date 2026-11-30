@@ -19,7 +19,15 @@ export const studyToken = () => new URLSearchParams(window.location.search).get(
  * Where the table's requests go. The GP study (default) sends the participant's token to /api/study;
  * the Quorum demo sends its table (case or question, mode) to /api/quorum and logs nothing.
  */
-type ApiTarget = { base: string; body: () => Record<string, unknown>; events: boolean };
+type ApiTarget = {
+  base: string;
+  body: () => Record<string, unknown>;
+  events: boolean;
+  /** Where requests are sent: the network by default; the demo's recorded sessions answer from the browser. */
+  fetcher?: (url: string, init: RequestInit) => Promise<Response>;
+};
+
+const send = (url: string, init: RequestInit) => (target.fetcher ?? fetch)(url, init);
 
 let target: ApiTarget = { base: "/api/study", body: () => ({ token: studyToken() }), events: true };
 
@@ -54,7 +62,7 @@ const postOnce = async <T>(path: string, body: Record<string, unknown>, timeoutM
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(path, {
+    const response = await send(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...target.body(), ...body }),
@@ -118,7 +126,7 @@ const streamChatOnce = async (input: ChatRequest, onDelta: (text: string) => voi
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   let text = "";
   try {
-    const response = await fetch(`${target.base}/chat`, {
+    const response = await send(`${target.base}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...target.body(), ...input }),

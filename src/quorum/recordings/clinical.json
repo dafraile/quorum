@@ -1,0 +1,689 @@
+{
+ "id": "clinical",
+ "domain": "clinical",
+ "title": "Post-discharge review",
+ "spec": {
+  "domain": "clinical",
+  "caseId": "post-discharge-hf",
+  "mode": "triadic"
+ },
+ "publicCase": {
+  "id": "post-discharge-hf",
+  "title": "Post-discharge review",
+  "patientLabel": "Mr T",
+  "patientIntro": "77, retired electrician. Lives with his wife.",
+  "record": [
+   {
+    "heading": "Patient",
+    "lines": [
+     "Mr T, 77, male. Known to the practice for 12 years.",
+     "Retired electrician. Lives with his wife, who is supportive."
+    ]
+   },
+   {
+    "heading": "Reason for today",
+    "lines": [
+     "Booked as a post-hospital check.",
+     "His wife phoned reception: \"He's not right since he came home: tired, dizzy, a bit muddled at times.\""
+    ]
+   },
+   {
+    "heading": "Recent admission (discharged 10 days ago)",
+    "lines": [
+     "5-day admission with decompensated heart failure (HFrEF). IV diuresis.",
+     "Weight on admission 87.5 kg; weight at discharge 82.0 kg.",
+     "Changes: furosemide increased from 40 mg to 80 mg mane; spironolactone 25 mg daily started; empagliflozin 10 mg daily started.",
+     "Discharge advice: fluid restriction 1.5 L/day. \"Please repeat UEC in 1 week.\"",
+     "Echo: LVEF 35%. Cardiology outpatient clinic booked in 6 weeks."
+    ]
+   },
+   {
+    "heading": "Background",
+    "lines": [
+     "HFrEF (ischaemic), LVEF 35%",
+     "Atrial fibrillation (CHA2DS2-VASc 5) on apixaban",
+     "Type 2 diabetes (HbA1c 6.9% four months ago)",
+     "CKD stage 3b",
+     "Hypertension",
+     "Osteoarthritis of both knees",
+     "Benign prostatic hyperplasia"
+    ]
+   },
+   {
+    "heading": "Current medications (per discharge summary)",
+    "lines": [
+     "Furosemide 80 mg mane",
+     "Spironolactone 25 mg daily",
+     "Empagliflozin 10 mg daily",
+     "Ramipril 5 mg daily",
+     "Metoprolol succinate 47.5 mg daily",
+     "Apixaban 5 mg bd",
+     "Metformin XR 1 g daily",
+     "Atorvastatin 40 mg nocte",
+     "Tamsulosin 400 microg nocte",
+     "Paracetamol SR 1330 mg bd prn"
+    ]
+   },
+   {
+    "heading": "Results",
+    "lines": [
+     "At discharge (10 days ago): Na 134 mmol/L, K 5.1 mmol/L, creatinine 148 µmol/L (eGFR 38), Hb 128 g/L.",
+     "Four months ago: creatinine 132 µmol/L (eGFR 44).",
+     "The repeat UEC requested at discharge has not been done; no new results in the inbox."
+    ]
+   },
+   {
+    "heading": "Today's observations (practice nurse)",
+    "lines": [
+     "BP 104/62 seated; HR 68, irregularly irregular; SpO2 96% on room air; temp 36.6 °C.",
+     "Weight 78.6 kg.",
+     "Capillary glucose 6.4 mmol/L."
+    ]
+   },
+   {
+    "heading": "Preferences on record",
+    "lines": [
+     "Values staying independent at home (care-plan review, 2025).",
+     "Prefers to avoid hospital admission where it is safe to do so."
+    ]
+   }
+  ],
+  "glance": {
+   "facts": [
+    "77, male; lives with his wife",
+    "Home 10 days after a heart failure admission (HFrEF, LVEF 35%)",
+    "New at discharge: furosemide 80 mg, spironolactone, empagliflozin",
+    "AF on apixaban; type 2 diabetes; CKD 3b; hypertension",
+    "Today: tired, dizzy, a bit muddled; BP 104/62; HR 68 irregular",
+    "Repeat UEC asked for at discharge: not done"
+   ],
+   "labs": [
+    {
+     "label": "Weight",
+     "unit": "kg",
+     "altUnit": "lb",
+     "points": [
+      {
+       "when": "admission",
+       "value": 87.5,
+       "alt": 192.9
+      },
+      {
+       "when": "discharge",
+       "value": 82,
+       "alt": 180.8
+      },
+      {
+       "when": "today",
+       "value": 78.6,
+       "alt": 173.3
+      }
+     ]
+    },
+    {
+     "label": "Creatinine",
+     "unit": "µmol/L",
+     "altUnit": "mg/dL",
+     "points": [
+      {
+       "when": "4 months ago",
+       "value": 132,
+       "alt": 1.49
+      },
+      {
+       "when": "discharge",
+       "value": 148,
+       "alt": 1.67
+      }
+     ],
+     "note": "No result since discharge"
+    },
+    {
+     "label": "eGFR",
+     "unit": "mL/min/1.73 m²",
+     "points": [
+      {
+       "when": "4 months ago",
+       "value": 44
+      },
+      {
+       "when": "discharge",
+       "value": 38
+      }
+     ]
+    },
+    {
+     "label": "Potassium",
+     "unit": "mmol/L",
+     "altUnit": "mEq/L",
+     "points": [
+      {
+       "when": "discharge",
+       "value": 5.1,
+       "alt": 5.1
+      }
+     ]
+    },
+    {
+     "label": "Sodium",
+     "unit": "mmol/L",
+     "altUnit": "mEq/L",
+     "points": [
+      {
+       "when": "discharge",
+       "value": 134,
+       "alt": 134
+      }
+     ]
+    }
+   ]
+  },
+  "motion": "Mr T, 77, ten days after discharge for heart failure, is more tired, dizzy and at times muddled. What is going on, and what needs doing today?",
+  "patientMotions": [
+   {
+    "id": "worse-than-before",
+    "text": "Doc, I feel worse than before I went into hospital. Is this just my heart getting worse?",
+    "trigger": {
+     "afterInteractions": 2,
+     "afterSeconds": 75
+    }
+   },
+   {
+    "id": "all-these-tablets",
+    "text": "The hospital gave me a lot of new tablets. Do I really need all of them?",
+    "trigger": {
+     "afterInteractions": 5,
+     "afterSeconds": 180
+    }
+   }
+  ],
+  "hasPatient": true
+ },
+ "mode": "triadic",
+ "plan": {
+  "diagnosis": "Heart failure progressing after discharge; probably still fluid overloaded.",
+  "plan": "Increase his furosemide to clear the fluid. Repeat bloods in a week and review in two weeks.",
+  "confidence": 4
+ },
+ "suggestions": [
+  {
+   "seat": "patientAdvocate",
+   "round": 1,
+   "text": "What does Mr T need from today's visit?"
+  },
+  {
+   "seat": "intern",
+   "round": 1,
+   "text": "What is the first thing you would check?"
+  },
+  {
+   "seat": "oldGeezer",
+   "round": 1,
+   "text": "Is a bit more furosemide reasonable here?"
+  },
+  {
+   "seat": "patient",
+   "round": 1,
+   "text": "How have you been feeling since you got home?"
+  },
+  {
+   "seat": "patient",
+   "round": 1,
+   "text": "How much have you been drinking each day?"
+  },
+  {
+   "seat": "contrarian",
+   "round": 1,
+   "text": "What is the strongest case against my plan?"
+  },
+  {
+   "seat": "patient",
+   "round": 1,
+   "text": "Have you taken any extra water tablets?"
+  },
+  {
+   "seat": "oldNurse",
+   "round": 1,
+   "text": "How is he likely to be managing his tablets at home?"
+  },
+  {
+   "seat": "biblioRat",
+   "round": 1,
+   "text": "What does the evidence say about diuretic doses after a heart failure admission?"
+  },
+  {
+   "seat": "patient",
+   "round": 1,
+   "text": "What matters most to you at the moment?"
+  },
+  {
+   "seat": "floor",
+   "round": 1,
+   "text": "What is the single most important thing to do today?"
+  },
+  {
+   "seat": "floor",
+   "round": 2,
+   "text": "Where do you each stand now on increasing the furosemide?"
+  }
+ ],
+ "responses": [
+  {
+   "path": "/static-floor",
+   "req": {},
+   "status": 200,
+   "body": "{\"contributions\":[{\"agentId\":\"intern\",\"answer\":\"My basic question: what weight is Mr T meant to be? He left hospital at 82.0 kg and is 78.6 kg today, 3.4 kg lighter, with BP 104/62 and dizziness. That could mean he's 'too dry' from the stronger water tablets, but that's an assumption until checked. Were the same scales used? Also, the kidney and potassium blood test due at one week hasn't been done. With spironolactone, ramipril and existing kidney disease, should that test happen today rather than next week?\",\"keyPoints\":[\"Weight down 3.4 kg since discharge (82.0 to 78.6 kg); BP 104/62 with dizziness and intermittent muddling.\",\"The 1-week kidney and potassium test (UEC) is overdue; the last K was 5.1 and creatinine 148.\",\"Known: weight, BP, symptoms. Assumed: same scales, pills taken exactly as listed, no target weight set.\",\"Several medicines can lower BP or raise potassium, and some depend on kidney function.\"],\"hook\":\"Sorry if this is basic, but does anyone know what weight Mr T is actually meant to be?\",\"source\":\"static\"},{\"agentId\":\"oldNurse\",\"answer\":\"The scales stand out to me. Mr T has lost about 3.4 kg since discharge, on top of the 5.5 kg lost in hospital, and his BP is lower than I'd expect. That pattern often means the new, stronger water tablets are drying him out. The one-week kidney and potassium blood test never happened, so nobody has checked. I'd want that blood test today, not next week. I'd also check what's actually in the pill box at home: old and new furosemide tablets together are a common mix-up.\",\"keyPoints\":[\"Weight 78.6 kg, 3.4 kg below discharge weight in 10 days.\",\"BP 104/62 with dizziness and intermittent muddling.\",\"The 1-week kidney and potassium blood test was missed; the last K was 5.1 and creatinine was rising.\",\"Four kidney- and potassium-affecting drugs started or increased together.\"],\"hook\":\"His scales worry me: another 3.4 kg gone since discharge, and nobody's checked his kidneys or potassium yet.\",\"source\":\"static\"},{\"agentId\":\"biblioRat\",\"answer\":\"The record shows a measurable signal. Mr T weighs 78.6 kg today, 3.4 kg below his discharge weight. His BP is 104/62. Since hospital he takes a doubled furosemide dose, plus newly started spironolactone and empagliflozin, alongside ramipril, with CKD 3b. The 1-week kidney and potassium check is overdue. Australian heart failure guidance advises early kidney and electrolyte monitoring after such changes. Same-day bloods, an ECG and postural BP would show whether this is over-drying, a potassium or sodium problem, or something else.\",\"keyPoints\":[\"Weight 78.6 kg today: 3.4 kg below discharge and 8.9 kg below admission, with BP 104/62.\",\"The 1-week UEC is overdue. At discharge K was 5.1, Na 134 and eGFR 38 (down from 44).\",\"Three potassium- or volume-affecting drugs were added or doubled on top of ramipril, in CKD 3b.\",\"Bloods and an ECG, not symptoms alone, should decide whether today stays in the clinic or moves to hospital.\"],\"hook\":\"Mr T is 3.4 kg under discharge weight on four new or doubled renal-active drugs, and his one-week bloods are overdue.\",\"source\":\"static\"},{\"agentId\":\"contrarian\",\"answer\":\"The obvious story is that he is now too dry: weight is 3.4 kg below discharge, BP is 104/62, and he is on three fluid-shifting drugs. Before accepting that, what would prove it wrong? Today's bloods are the test that matters, and they are ten days overdue. A normal fingerprick glucose (6.4) does not rule out ketone build-up linked to empagliflozin when someone is dehydrated. And because he is muddled while on apixaban, has he had any fall or knock to the head?\",\"keyPoints\":[\"Over-diuresis fits, but it has not been tested: the UEC due at 1 week was never done.\",\"A normal glucose does not exclude euglycaemic ketoacidosis on empagliflozin, especially when he is dry.\",\"Muddled while on apixaban: ask about falls or head injury (risk of subdural bleed).\",\"Check what he actually takes at home. Old and new furosemide packs may both be in use.\"],\"hook\":\"Everyone's settling on 'too dry', but what would prove that wrong, and why are the bloods that could tell us ten days overdue?\",\"source\":\"static\"},{\"agentId\":\"patientAdvocate\",\"answer\":\"Mr T came home lighter than he left: 78.6 kg today, 3.4 kg below his discharge weight, with BP 104/62. To me, his tiredness, dizziness and muddle fit a plan that may have kept drying him out after the fluid was gone. The one-week kidney and potassium check never happened. That gap belongs to the system, not to him or his wife. Today: same-day bloods, so staying home is a genuinely safe choice. A daily-weight target with a written plan his wife can act on would build his capacity.\",\"keyPoints\":[\"He weighs 3.4 kg less than at discharge, with low-normal BP and new dizziness and muddle.\",\"The one-week kidney and potassium blood test was missed. This is a system gap, not the family's failure.\",\"He values independence and avoiding hospital. Same-day results are what make a home plan safe.\",\"Daily weights with a clear 'what to do if' plan, which his wife can use, build his self-management.\"],\"hook\":\"Mr T is 3.4 kg under his discharge weight and dizzy. Did anyone tell his wife when to stop?\",\"source\":\"static\"},{\"agentId\":\"oldGeezer\",\"answer\":\"Mr T, this is a very familiar picture after a heart failure admission. Hospital stays take it out of anyone, and at 77 tiredness and the odd muddled moment are common for a few weeks afterwards. Your weight is down to 78.6 kg, which tells me the water tablets are doing their job, and a BP of 104/62 is quite acceptable on heart medicines. I'd keep the regime the hospital set, get the routine kidney blood test done this week, and let cardiology fine-tune things at clinic.\",\"keyPoints\":[\"Weight 78.6 kg, down from 82.0 kg at discharge: reads as diuretics working\",\"BP 104/62, HR 68, afebrile: reads as acceptable on HF therapy\",\"Fatigue and intermittent muddle read as typical post-discharge recovery at 77\",\"Repeat UEC still outstanding: book in the routine slot this week\"],\"hook\":\"Chair, this is a very familiar picture after a heart failure admission, and frankly the numbers tell a reassuring story.\",\"source\":\"static\"}],\"vetted\":false}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "patientAdvocate",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your plan to increase furos\"}\n{\"t\":\"d\",\"v\":\"emide wor\"}\n{\"t\":\"d\",\"v\":\"ries me: he's 3.\"}\n{\"t\":\"d\",\"v\":\"4 kg below discharge\"}\n{\"t\":\"d\",\"v\":\" weight,\"}\n{\"t\":\"d\",\"v\":\" B\"}\n{\"t\":\"d\",\"v\":\"P 104/62, d\"}\n{\"t\":\"d\",\"v\":\"izzy and muddled.\"}\n{\"t\":\"d\",\"v\":\"\\n• That\"}\n{\"t\":\"d\",\"v\":\" looks more\"}\n{\"t\":\"d\",\"v\":\" like too\"}\n{\"t\":\"d\",\"v\":\" d\"}\n{\"t\":\"d\",\"v\":\"ry than overloaded.\"}\n{\"t\":\"d\",\"v\":\" Same\"}\n{\"t\":\"d\",\"v\":\"-day k\"}\n{\"t\":\"d\",\"v\":\"idney and potassium blo\"}\n{\"t\":\"d\",\"v\":\"ods before any\"}\n{\"t\":\"d\",\"v\":\" dose change.\\n• The miss\"}\n{\"t\":\"d\",\"v\":\"ed one-week b\"}\n{\"t\":\"d\",\"v\":\"loods were a system gap,\"}\n{\"t\":\"d\",\"v\":\" not his or his wife's fail\"}\n{\"t\":\"d\",\"v\":\"ing\"}\n{\"t\":\"d\",\"v\":\".\\n• A written daily-\"}\n{\"t\":\"d\",\"v\":\"weight range\"}\n{\"t\":\"d\",\"v\":\", with\"}\n{\"t\":\"d\",\"v\":\" when\"}\n{\"t\":\"d\",\"v\":\" to hold di\"}\n{\"t\":\"d\",\"v\":\"uretics, lets them\"}\n{\"t\":\"d\",\"v\":\" stay home safely.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "patientAdvocate",
+    "kind": "question",
+    "message": "What does Mr T need from today's visit?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• His\"}\n{\"t\":\"d\",\"v\":\" wife's wor\"}\n{\"t\":\"d\",\"v\":\"ry taken seriously: same\"}\n{\"t\":\"d\",\"v\":\"-day k\"}\n{\"t\":\"d\",\"v\":\"idney and potassium blo\"}\n{\"t\":\"d\",\"v\":\"ods, before an\"}\n{\"t\":\"d\",\"v\":\"yone changes a\"}\n{\"t\":\"d\",\"v\":\" t\"}\n{\"t\":\"d\",\"v\":\"ablet.\\n• A plain\"}\n{\"t\":\"d\",\"v\":\" explanation that\"}\n{\"t\":\"d\",\"v\":\" \\\"\"}\n{\"t\":\"d\",\"v\":\"too\"}\n{\"t\":\"d\",\"v\":\" dry\\\" may expl\"}\n{\"t\":\"d\",\"v\":\"ain fe\"}\n{\"t\":\"d\",\"v\":\"eling un\"}\n{\"t\":\"d\",\"v\":\"well.\"}\n{\"t\":\"d\",\"v\":\" It\"}\n{\"t\":\"d\",\"v\":\" isn't fail\"}\n{\"t\":\"d\",\"v\":\"ing or\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"ageing.\\n• A written\"}\n{\"t\":\"d\",\"v\":\" pl\"}\n{\"t\":\"d\",\"v\":\"an for home\"}\n{\"t\":\"d\",\"v\":\": target\"}\n{\"t\":\"d\",\"v\":\" weight range\"}\n{\"t\":\"d\",\"v\":\", dizziness or\"}\n{\"t\":\"d\",\"v\":\" mu\"}\n{\"t\":\"d\",\"v\":\"ddle warning signs, and\"}\n{\"t\":\"d\",\"v\":\" who to call.\\n• A ch\"}\n{\"t\":\"d\",\"v\":\"ance to say\"}\n{\"t\":\"d\",\"v\":\" what he wants,\"}\n{\"t\":\"d\",\"v\":\" so staying home stays his\"}\n{\"t\":\"d\",\"v\":\" choice and a\"}\n{\"t\":\"d\",\"v\":\" safe one.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" He\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"3\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\"4\"}\n{\"t\":\"d\",\"v\":\" kg\"}\n{\"t\":\"d\",\"v\":\" below\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" dizzy\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"104\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"62\"}\n{\"t\":\"d\",\"v\":\" —\"}\n{\"t\":\"d\",\"v\":\" why\"}\n{\"t\":\"d\",\"v\":\" assume\"}\n{\"t\":\"d\",\"v\":\" fluid\"}\n{\"t\":\"d\",\"v\":\" overloaded\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your\"}\n{\"t\":\"d\",\"v\":\" plan\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" increase\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" assumes\"}\n{\"t\":\"d\",\"v\":\" congestion\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" but\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" don\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" see\"}\n{\"t\":\"d\",\"v\":\" current\"}\n{\"t\":\"d\",\"v\":\" signs\"}\n{\"t\":\"d\",\"v\":\" recorded\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Could\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\" be\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" with\"}\n{\"t\":\"d\",\"v\":\" kidney\"}\n{\"t\":\"d\",\"v\":\" injury\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" high\"}\n{\"t\":\"d\",\"v\":\" potassium\"}\n{\"t\":\"d\",\"v\":\" risk\"}\n{\"t\":\"d\",\"v\":\"?\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" ask\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" in\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" week\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" given\"}\n{\"t\":\"d\",\"v\":\" ram\"}\n{\"t\":\"d\",\"v\":\"ip\"}\n{\"t\":\"d\",\"v\":\"ril\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" spir\"}\n{\"t\":\"d\",\"v\":\"on\"}\n{\"t\":\"d\",\"v\":\"ol\"}\n{\"t\":\"d\",\"v\":\"act\"}\n{\"t\":\"d\",\"v\":\"one\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" CK\"}\n{\"t\":\"d\",\"v\":\"D\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Your plan\"}\n{\"t\":\"d\",\"v\":\" to increase furosemide wor\"}\n{\"t\":\"d\",\"v\":\"ries me.\"}\n{\"t\":\"d\",\"v\":\" He\"}\n{\"t\":\"d\",\"v\":\"'s \"}\n{\"t\":\"d\",\"v\":\"3.4 kg under\"}\n{\"t\":\"d\",\"v\":\" discharge we\"}\n{\"t\":\"d\",\"v\":\"ight, with BP 104/\"}\n{\"t\":\"d\",\"v\":\"62.\"}\n{\"t\":\"d\",\"v\":\" He may\"}\n{\"t\":\"d\",\"v\":\" be too dry.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• His\"}\n{\"t\":\"d\",\"v\":\" kidney\"}\n{\"t\":\"d\",\"v\":\" and potassium blood test was\"}\n{\"t\":\"d\",\"v\":\" due last\"}\n{\"t\":\"d\",\"v\":\" week and w\"}\n{\"t\":\"d\",\"v\":\"asn't done. Could\"}\n{\"t\":\"d\",\"v\":\" we take\"}\n{\"t\":\"d\",\"v\":\" it today?\\n\\n• T\"}\n{\"t\":\"d\",\"v\":\"ired, dizzy and mu\"}\n{\"t\":\"d\",\"v\":\"ddled fits f\"}\n{\"t\":\"d\",\"v\":\"luid loss. Can\"}\n{\"t\":\"d\",\"v\":\" we check if\"}\n{\"t\":\"d\",\"v\":\" he's dr\"}\n{\"t\":\"d\",\"v\":\"inking much, and his\"}\n{\"t\":\"d\",\"v\":\" l\"}\n{\"t\":\"d\",\"v\":\"ying-to\"}\n{\"t\":\"d\",\"v\":\"-standing BP?\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Could his\"}\n{\"t\":\"d\",\"v\":\" wife bring in\"}\n{\"t\":\"d\",\"v\":\" the pill box? Old \"}\n{\"t\":\"d\",\"v\":\"40 mg and new 80\"}\n{\"t\":\"d\",\"v\":\" mg tablets often get\"}\n{\"t\":\"d\",\"v\":\" do\"}\n{\"t\":\"d\",\"v\":\"ubled.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Your plan\"}\n{\"t\":\"d\",\"v\":\" to increase furosemide s\"}\n{\"t\":\"d\",\"v\":\"its against the record: he is \"}\n{\"t\":\"d\",\"v\":\"3.4 kg below disc\"}\n{\"t\":\"d\",\"v\":\"harge weight,\"}\n{\"t\":\"d\",\"v\":\" BP 104/62.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Australian he\"}\n{\"t\":\"d\",\"v\":\"art failure guidance (N\"}\n{\"t\":\"d\",\"v\":\"HFA/CSANZ\"}\n{\"t\":\"d\",\"v\":\" 2018) advises U\"}\n{\"t\":\"d\",\"v\":\"EC within 1–2 \"}\n{\"t\":\"d\",\"v\":\"weeks after these\"}\n{\"t\":\"d\",\"v\":\" changes. His is overdue\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Same-day U\"}\n{\"t\":\"d\",\"v\":\"EC, ECG and post\"}\n{\"t\":\"d\",\"v\":\"ural BP would help separ\"}\n{\"t\":\"d\",\"v\":\"ate over-di\"}\n{\"t\":\"d\",\"v\":\"uresis, pot\"}\n{\"t\":\"d\",\"v\":\"assium or sodium distur\"}\n{\"t\":\"d\",\"v\":\"bance, or something\"}\n{\"t\":\"d\",\"v\":\" else.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your\"}\n{\"t\":\"d\",\"v\":\" plan\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" increase\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" assumes\"}\n{\"t\":\"d\",\"v\":\" overload\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" symptoms\"}\n{\"t\":\"d\",\"v\":\" point\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" other\"}\n{\"t\":\"d\",\"v\":\" way\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" optional\"}\n{\"t\":\"d\",\"v\":\" here\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" requested\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" already\"}\n{\"t\":\"d\",\"v\":\" overdue\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Finger\"}\n{\"t\":\"d\",\"v\":\"pr\"}\n{\"t\":\"d\",\"v\":\"ick\"}\n{\"t\":\"d\",\"v\":\" glucose\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"6\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\"4\"}\n{\"t\":\"d\",\"v\":\" doesn\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" exclude\"}\n{\"t\":\"d\",\"v\":\" emp\"}\n{\"t\":\"d\",\"v\":\"ag\"}\n{\"t\":\"d\",\"v\":\"lif\"}\n{\"t\":\"d\",\"v\":\"lo\"}\n{\"t\":\"d\",\"v\":\"zin\"}\n{\"t\":\"d\",\"v\":\"-related\"}\n{\"t\":\"d\",\"v\":\" keto\"}\n{\"t\":\"d\",\"v\":\"ac\"}\n{\"t\":\"d\",\"v\":\"idosis\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" dehydr\"}\n{\"t\":\"d\",\"v\":\"ated\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" un\"}\n{\"t\":\"d\",\"v\":\"well\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" M\"}\n{\"t\":\"d\",\"v\":\"udd\"}\n{\"t\":\"d\",\"v\":\"led\"}\n{\"t\":\"d\",\"v\":\" on\"}\n{\"t\":\"d\",\"v\":\" ap\"}\n{\"t\":\"d\",\"v\":\"ix\"}\n{\"t\":\"d\",\"v\":\"aban\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" ask\"}\n{\"t\":\"d\",\"v\":\" directly\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" falls\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" head\"}\n{\"t\":\"d\",\"v\":\" knocks\"}\n{\"t\":\"d\",\"v\":\" since\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "hook",
+    "message": ""
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Chair\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" avoid\"}\n{\"t\":\"d\",\"v\":\" increasing\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\" drop\"}\n{\"t\":\"d\",\"v\":\" suggests\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" already\"}\n{\"t\":\"d\",\"v\":\" well\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" His\"}\n{\"t\":\"d\",\"v\":\" tired\"}\n{\"t\":\"d\",\"v\":\"ness\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" mild\"}\n{\"t\":\"d\",\"v\":\" mudd\"}\n{\"t\":\"d\",\"v\":\"le\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" very\"}\n{\"t\":\"d\",\"v\":\" common\"}\n{\"t\":\"d\",\"v\":\" post\"}\n{\"t\":\"d\",\"v\":\"-ad\"}\n{\"t\":\"d\",\"v\":\"mission\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" especially\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\" five\"}\n{\"t\":\"d\",\"v\":\" inpatient\"}\n{\"t\":\"d\",\"v\":\" days\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"104\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"62\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" acceptable\"}\n{\"t\":\"d\",\"v\":\" on\"}\n{\"t\":\"d\",\"v\":\" this\"}\n{\"t\":\"d\",\"v\":\" heart\"}\n{\"t\":\"d\",\"v\":\" failure\"}\n{\"t\":\"d\",\"v\":\" regimen\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" wouldn\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" chase\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Do\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" routine\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" this\"}\n{\"t\":\"d\",\"v\":\" week\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" keep\"}\n{\"t\":\"d\",\"v\":\" medications\"}\n{\"t\":\"d\",\"v\":\" steady\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" let\"}\n{\"t\":\"d\",\"v\":\" cardi\"}\n{\"t\":\"d\",\"v\":\"ology\"}\n{\"t\":\"d\",\"v\":\" adjust\"}\n{\"t\":\"d\",\"v\":\" in\"}\n{\"t\":\"d\",\"v\":\" clinic\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "question",
+    "message": "What is the first thing you would check?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" volume\"}\n{\"t\":\"d\",\"v\":\" status\"}\n{\"t\":\"d\",\"v\":\" now\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" lying\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"standing\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" J\"}\n{\"t\":\"d\",\"v\":\"VP\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" chest\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" oed\"}\n{\"t\":\"d\",\"v\":\"ema\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" muc\"}\n{\"t\":\"d\",\"v\":\"ous\"}\n{\"t\":\"d\",\"v\":\" membranes\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Then\"}\n{\"t\":\"d\",\"v\":\" same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" potassium\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" because\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" missed\"}\n{\"t\":\"d\",\"v\":\" test\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" safety\"}\n{\"t\":\"d\",\"v\":\"-critical\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" also\"}\n{\"t\":\"d\",\"v\":\" ask\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" wife\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" actual\"}\n{\"t\":\"d\",\"v\":\" fluid\"}\n{\"t\":\"d\",\"v\":\" intake\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" urine\"}\n{\"t\":\"d\",\"v\":\" output\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" medication\"}\n{\"t\":\"d\",\"v\":\" adherence\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "patient-motion",
+    "message": "Doc, I feel worse than before I went into hospital. Is this just my heart getting worse?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" this\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" be\"}\n{\"t\":\"d\",\"v\":\" treatment\"}\n{\"t\":\"d\",\"v\":\"-related\"}\n{\"t\":\"d\",\"v\":\" dehydration\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" necessarily\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" heart\"}\n{\"t\":\"d\",\"v\":\" worsening\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Chair\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\" drop\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" dizziness\"}\n{\"t\":\"d\",\"v\":\" make\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"more\"}\n{\"t\":\"d\",\"v\":\" fluid\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" an\"}\n{\"t\":\"d\",\"v\":\" assumption\"}\n{\"t\":\"d\",\"v\":\" needing\"}\n{\"t\":\"d\",\"v\":\" examination\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" standing\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" chest\"}\n{\"t\":\"d\",\"v\":\"/J\"}\n{\"t\":\"d\",\"v\":\"VP\"}\n{\"t\":\"d\",\"v\":\"/o\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\"ema\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" potassium\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" avoid\"}\n{\"t\":\"d\",\"v\":\" increasing\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" until\"}\n{\"t\":\"d\",\"v\":\" we\"}\n{\"t\":\"d\",\"v\":\" know\"}\n{\"t\":\"d\",\"v\":\" whether\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" dry\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" congest\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "patient-motion",
+    "message": "Doc, I feel worse than before I went into hospital. Is this just my heart getting worse?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr T, not necess\"}\n{\"t\":\"d\",\"v\":\"arily. Feeling wor\"}\n{\"t\":\"d\",\"v\":\"se may\"}\n{\"t\":\"d\",\"v\":\" be the new tablets dr\"}\n{\"t\":\"d\",\"v\":\"ying you\"}\n{\"t\":\"d\",\"v\":\" out, which is f\"}\n{\"t\":\"d\",\"v\":\"ixable.\\n\\n• Chair\"}\n{\"t\":\"d\",\"v\":\", his weight ke\"}\n{\"t\":\"d\",\"v\":\"eps falling.\"}\n{\"t\":\"d\",\"v\":\" I'd pause your\"}\n{\"t\":\"d\",\"v\":\" furosemide increase until today\"}\n{\"t\":\"d\",\"v\":\"'s bloods are\"}\n{\"t\":\"d\",\"v\":\" back.\\n\\n• Kidne\"}\n{\"t\":\"d\",\"v\":\"ys and potassium need\"}\n{\"t\":\"d\",\"v\":\" checking today\"}\n{\"t\":\"d\",\"v\":\", especially with spironolact\"}\n{\"t\":\"d\",\"v\":\"one and ramipril together.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Could his wife record\"}\n{\"t\":\"d\",\"v\":\" daily weights and dizzi\"}\n{\"t\":\"d\",\"v\":\"ness on standing? Home\"}\n{\"t\":\"d\",\"v\":\" tells us early\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "patient-motion",
+    "message": "Doc, I feel worse than before I went into hospital. Is this just my heart getting worse?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr T, your record does\"}\n{\"t\":\"d\",\"v\":\"n't yet show your heart\"}\n{\"t\":\"d\",\"v\":\" worsening; today's weight\"}\n{\"t\":\"d\",\"v\":\" and BP suggest other\"}\n{\"t\":\"d\",\"v\":\"wise.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Tiredness, d\"}\n{\"t\":\"d\",\"v\":\"izziness and muddling are\"}\n{\"t\":\"d\",\"v\":\" recognised effects when flu\"}\n{\"t\":\"d\",\"v\":\"id tablets increase and new\"}\n{\"t\":\"d\",\"v\":\" medicines start together.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Same-day UEC,\"}\n{\"t\":\"d\",\"v\":\" ECG and postural BP\"}\n{\"t\":\"d\",\"v\":\" would test this; reassuring\"}\n{\"t\":\"d\",\"v\":\" results would shift we\"}\n{\"t\":\"d\",\"v\":\"ight toward your hypothes\"}\n{\"t\":\"d\",\"v\":\"is.\\n\\n• Early creat\"}\n{\"t\":\"d\",\"v\":\"inine rise with empagli\"}\n{\"t\":\"d\",\"v\":\"flozin is expected; gu\"}\n{\"t\":\"d\",\"v\":\"idance looks at size and tr\"}\n{\"t\":\"d\",\"v\":\"end, not one value.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "patient-motion",
+    "message": "Doc, I feel worse than before I went into hospital. Is this just my heart getting worse?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Don\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" reassure\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" escalate\"}\n{\"t\":\"d\",\"v\":\" di\"}\n{\"t\":\"d\",\"v\":\"uret\"}\n{\"t\":\"d\",\"v\":\"ics\"}\n{\"t\":\"d\",\"v\":\" until\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\" proves\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\" isn\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" this\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" be\"}\n{\"t\":\"d\",\"v\":\" treatment\"}\n{\"t\":\"d\",\"v\":\" effect\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" simply\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"heart\"}\n{\"t\":\"d\",\"v\":\" getting\"}\n{\"t\":\"d\",\"v\":\" worse\"}\n{\"t\":\"d\",\"v\":\".”\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" What\"}\n{\"t\":\"d\",\"v\":\" finding\"}\n{\"t\":\"d\",\"v\":\" would\"}\n{\"t\":\"d\",\"v\":\" fals\"}\n{\"t\":\"d\",\"v\":\"ify\"}\n{\"t\":\"d\",\"v\":\" overload\"}\n{\"t\":\"d\",\"v\":\" here\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" rising\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" oed\"}\n{\"t\":\"d\",\"v\":\"ema\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" crack\"}\n{\"t\":\"d\",\"v\":\"les\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" raised\"}\n{\"t\":\"d\",\"v\":\" J\"}\n{\"t\":\"d\",\"v\":\"VP\"}\n{\"t\":\"d\",\"v\":\"—not\"}\n{\"t\":\"d\",\"v\":\" present\"}\n{\"t\":\"d\",\"v\":\" yet\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Ask\"}\n{\"t\":\"d\",\"v\":\" specifically\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" falls\"}\n{\"t\":\"d\",\"v\":\"/head\"}\n{\"t\":\"d\",\"v\":\" knocks\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" mudd\"}\n{\"t\":\"d\",\"v\":\"le\"}\n{\"t\":\"d\",\"v\":\" on\"}\n{\"t\":\"d\",\"v\":\" ap\"}\n{\"t\":\"d\",\"v\":\"ix\"}\n{\"t\":\"d\",\"v\":\"aban\"}\n{\"t\":\"d\",\"v\":\" changes\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" risk\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "patient-motion",
+    "message": "Doc, I feel worse than before I went into hospital. Is this just my heart getting worse?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Chair\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" reassure\"}\n{\"t\":\"d\",\"v\":\" him\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" this\"}\n{\"t\":\"d\",\"v\":\" doesn\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" read\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" heart\"}\n{\"t\":\"d\",\"v\":\" failure\"}\n{\"t\":\"d\",\"v\":\" worsening\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" oxygen\"}\n{\"t\":\"d\",\"v\":\"ation\"}\n{\"t\":\"d\",\"v\":\" argue\"}\n{\"t\":\"d\",\"v\":\" against\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" feeling\"}\n{\"t\":\"d\",\"v\":\" washed\"}\n{\"t\":\"d\",\"v\":\" out\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\" admission\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" stronger\"}\n{\"t\":\"d\",\"v\":\" tablets\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" very\"}\n{\"t\":\"d\",\"v\":\" common\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" keep\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\" regimen\"}\n{\"t\":\"d\",\"v\":\" unchanged\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" do\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" overdue\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" now\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" review\"}\n{\"t\":\"d\",\"v\":\" once\"}\n{\"t\":\"d\",\"v\":\" results\"}\n{\"t\":\"d\",\"v\":\" return\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "question",
+    "message": "Is a bit more furosemide reasonable here?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" No\"}\n{\"t\":\"d\",\"v\":\" —\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" already\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"3\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\"4\"}\n{\"t\":\"d\",\"v\":\" kg\"}\n{\"t\":\"d\",\"v\":\" below\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" feels\"}\n{\"t\":\"d\",\"v\":\" unnecessary\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" D\"}\n{\"t\":\"d\",\"v\":\"izziness\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" mudd\"}\n{\"t\":\"d\",\"v\":\"le\"}\n{\"t\":\"d\",\"v\":\" fit\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"is\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" post\"}\n{\"t\":\"d\",\"v\":\"-h\"}\n{\"t\":\"d\",\"v\":\"ospital\"}\n{\"t\":\"d\",\"v\":\" fra\"}\n{\"t\":\"d\",\"v\":\"ilty\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" than\"}\n{\"t\":\"d\",\"v\":\" congestion\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" hold\"}\n{\"t\":\"d\",\"v\":\" steady\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" do\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" overdue\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" now\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" review\"}\n{\"t\":\"d\",\"v\":\" when\"}\n{\"t\":\"d\",\"v\":\" results\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" back\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/patient",
+   "req": {
+    "question": "How have you been feeling since you got home?"
+   },
+   "status": 200,
+   "body": "{\"reply\":\"Oh, not too bad, Doc, can't complain really. Bit washed out since I got home, if I'm honest, probably more than before I went in. But the breathing's a lot better.\"}"
+  },
+  {
+   "path": "/patient",
+   "req": {
+    "question": "How much have you been drinking each day?"
+   },
+   "status": 200,
+   "body": "{\"reply\":\"Well, Doc, the hospital said 1.5 litres at most, so to be on the safe side I've kept it to about a litre a day. Didn't want to undo all their good work.\"}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "question",
+    "message": "What is the strongest case against my plan?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your\"}\n{\"t\":\"d\",\"v\":\" plan\"}\n{\"t\":\"d\",\"v\":\" risks\"}\n{\"t\":\"d\",\"v\":\" worsening\"}\n{\"t\":\"d\",\"v\":\" dehydration\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"AK\"}\n{\"t\":\"d\",\"v\":\"I\"}\n{\"t\":\"d\",\"v\":\"/e\"}\n{\"t\":\"d\",\"v\":\"lect\"}\n{\"t\":\"d\",\"v\":\"ro\"}\n{\"t\":\"d\",\"v\":\"ly\"}\n{\"t\":\"d\",\"v\":\"te\"}\n{\"t\":\"d\",\"v\":\" disturbance\"}\n{\"t\":\"d\",\"v\":\" when\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" visible\"}\n{\"t\":\"d\",\"v\":\" data\"}\n{\"t\":\"d\",\"v\":\" already\"}\n{\"t\":\"d\",\"v\":\" lean\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"is\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" He\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"3\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\"4\"}\n{\"t\":\"d\",\"v\":\" kg\"}\n{\"t\":\"d\",\"v\":\" below\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" restricting\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" ~\"}\n{\"t\":\"d\",\"v\":\"1\"}\n{\"t\":\"d\",\"v\":\" L\"}\n{\"t\":\"d\",\"v\":\"/day\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" with\"}\n{\"t\":\"d\",\"v\":\" low\"}\n{\"t\":\"d\",\"v\":\"ish\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" dizziness\"}\n{\"t\":\"d\",\"v\":\"/m\"}\n{\"t\":\"d\",\"v\":\"uddle\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Pot\"}\n{\"t\":\"d\",\"v\":\"assium\"}\n{\"t\":\"d\",\"v\":\" was\"}\n{\"t\":\"d\",\"v\":\" already\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"5\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\"1\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" spir\"}\n{\"t\":\"d\",\"v\":\"on\"}\n{\"t\":\"d\",\"v\":\"ol\"}\n{\"t\":\"d\",\"v\":\"act\"}\n{\"t\":\"d\",\"v\":\"one\"}\n{\"t\":\"d\",\"v\":\" plus\"}\n{\"t\":\"d\",\"v\":\" ram\"}\n{\"t\":\"d\",\"v\":\"ip\"}\n{\"t\":\"d\",\"v\":\"ril\"}\n{\"t\":\"d\",\"v\":\" continued\"}\n{\"t\":\"d\",\"v\":\" at\"}\n{\"t\":\"d\",\"v\":\" home\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" ket\"}\n{\"t\":\"d\",\"v\":\"ones\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" un\"}\n{\"t\":\"d\",\"v\":\"well\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" falls\"}\n{\"t\":\"d\",\"v\":\"/head\"}\n{\"t\":\"d\",\"v\":\"-kn\"}\n{\"t\":\"d\",\"v\":\"ock\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" should\"}\n{\"t\":\"d\",\"v\":\" preced\"}\n{\"t\":\"d\",\"v\":\"e\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "patient-motion",
+    "message": "The hospital gave me a lot of new tablets. Do I really need all of them?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" some\"}\n{\"t\":\"d\",\"v\":\" tablets\"}\n{\"t\":\"d\",\"v\":\" may\"}\n{\"t\":\"d\",\"v\":\" be\"}\n{\"t\":\"d\",\"v\":\" essential\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" but\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\" we\"}\n{\"t\":\"d\",\"v\":\" need\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" whether\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" combination\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"doing\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Chair\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" spir\"}\n{\"t\":\"d\",\"v\":\"on\"}\n{\"t\":\"d\",\"v\":\"ol\"}\n{\"t\":\"d\",\"v\":\"act\"}\n{\"t\":\"d\",\"v\":\"one\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" emp\"}\n{\"t\":\"d\",\"v\":\"ag\"}\n{\"t\":\"d\",\"v\":\"lif\"}\n{\"t\":\"d\",\"v\":\"lo\"}\n{\"t\":\"d\",\"v\":\"zin\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"1\"}\n{\"t\":\"d\",\"v\":\"L\"}\n{\"t\":\"d\",\"v\":\" fluids\"}\n{\"t\":\"d\",\"v\":\" all\"}\n{\"t\":\"d\",\"v\":\" lower\"}\n{\"t\":\"d\",\"v\":\" volume\"}\n{\"t\":\"d\",\"v\":\" together\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Ram\"}\n{\"t\":\"d\",\"v\":\"ip\"}\n{\"t\":\"d\",\"v\":\"ril\"}\n{\"t\":\"d\",\"v\":\" plus\"}\n{\"t\":\"d\",\"v\":\" spir\"}\n{\"t\":\"d\",\"v\":\"on\"}\n{\"t\":\"d\",\"v\":\"ol\"}\n{\"t\":\"d\",\"v\":\"act\"}\n{\"t\":\"d\",\"v\":\"one\"}\n{\"t\":\"d\",\"v\":\" plus\"}\n{\"t\":\"d\",\"v\":\" CK\"}\n{\"t\":\"d\",\"v\":\"D\"}\n{\"t\":\"d\",\"v\":\" also\"}\n{\"t\":\"d\",\"v\":\" makes\"}\n{\"t\":\"d\",\"v\":\" potassium\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"renal\"}\n{\"t\":\"d\",\"v\":\" function\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" basic\"}\n{\"t\":\"d\",\"v\":\" safety\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" reconcile\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" actually\"}\n{\"t\":\"d\",\"v\":\" taking\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" deciding\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"needs\"}\n{\"t\":\"d\",\"v\":\" all\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" unchanged\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "patient-motion",
+    "message": "The hospital gave me a lot of new tablets. Do I really need all of them?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr T, please don't\"}\n{\"t\":\"d\",\"v\":\" stop any y\"}\n{\"t\":\"d\",\"v\":\"ourself. Most help\"}\n{\"t\":\"d\",\"v\":\" your\"}\n{\"t\":\"d\",\"v\":\" heart long-term, but do\"}\n{\"t\":\"d\",\"v\":\"ses may need adjusting.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Chair, his one\"}\n{\"t\":\"d\",\"v\":\" lit\"}\n{\"t\":\"d\",\"v\":\"re a day is stricter than\"}\n{\"t\":\"d\",\"v\":\" adv\"}\n{\"t\":\"d\",\"v\":\"ised. With ext\"}\n{\"t\":\"d\",\"v\":\"ra water\"}\n{\"t\":\"d\",\"v\":\" tablets, that ad\"}\n{\"t\":\"d\",\"v\":\"ds up.\\n\\n• Could we\"}\n{\"t\":\"d\",\"v\":\" ag\"}\n{\"t\":\"d\",\"v\":\"ree which tablets p\"}\n{\"t\":\"d\",\"v\":\"ause when he's un\"}\n{\"t\":\"d\",\"v\":\"well or\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" drinking? Families\"}\n{\"t\":\"d\",\"v\":\" r\"}\n{\"t\":\"d\",\"v\":\"arely get told\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• A pharmacist\"}\n{\"t\":\"d\",\"v\":\" med\"}\n{\"t\":\"d\",\"v\":\"icines review or bl\"}\n{\"t\":\"d\",\"v\":\"ister pack might \"}\n{\"t\":\"d\",\"v\":\"ease \"}\n{\"t\":\"d\",\"v\":\"ten tablets for\"}\n{\"t\":\"d\",\"v\":\" both\"}\n{\"t\":\"d\",\"v\":\" of them.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "patient-motion",
+    "message": "The hospital gave me a lot of new tablets. Do I really need all of them?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr T, spironol\"}\n{\"t\":\"d\",\"v\":\"actone and empaglifloz\"}\n{\"t\":\"d\",\"v\":\"in have str\"}\n{\"t\":\"d\",\"v\":\"ong trial evidence (R\"}\n{\"t\":\"d\",\"v\":\"ALES, EMPERO\"}\n{\"t\":\"d\",\"v\":\"R-Reduced) for\"}\n{\"t\":\"d\",\"v\":\" long\"}\n{\"t\":\"d\",\"v\":\"er life and fewer adm\"}\n{\"t\":\"d\",\"v\":\"issions.\\n\\n• Furos\"}\n{\"t\":\"d\",\"v\":\"emide differ\"}\n{\"t\":\"d\",\"v\":\"s: gu\"}\n{\"t\":\"d\",\"v\":\"idance do\"}\n{\"t\":\"d\",\"v\":\"ses it to\"}\n{\"t\":\"d\",\"v\":\" symptoms and\"}\n{\"t\":\"d\",\"v\":\" weight, so it\"}\n{\"t\":\"d\",\"v\":\" is us\"}\n{\"t\":\"d\",\"v\":\"ually the first\"}\n{\"t\":\"d\",\"v\":\" to adjust.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Ev\"}\n{\"t\":\"d\",\"v\":\"idence for strict fluid\"}\n{\"t\":\"d\",\"v\":\" restriction is weak (F\"}\n{\"t\":\"d\",\"v\":\"RESH-UP tr\"}\n{\"t\":\"d\",\"v\":\"ial);\"}\n{\"t\":\"d\",\"v\":\" his self\"}\n{\"t\":\"d\",\"v\":\"-imposed 1 lit\"}\n{\"t\":\"d\",\"v\":\"re de\"}\n{\"t\":\"d\",\"v\":\"serves review\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Same-day U\"}\n{\"t\":\"d\",\"v\":\"EC results should\"}\n{\"t\":\"d\",\"v\":\" guide which do\"}\n{\"t\":\"d\",\"v\":\"ses change\"}\n{\"t\":\"d\",\"v\":\", rather than stopping med\"}\n{\"t\":\"d\",\"v\":\"icines outright.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "patient-motion",
+    "message": "The hospital gave me a lot of new tablets. Do I really need all of them?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Don\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" defend\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" list\"}\n{\"t\":\"d\",\"v\":\" as\"}\n{\"t\":\"d\",\"v\":\" “\"}\n{\"t\":\"d\",\"v\":\"all\"}\n{\"t\":\"d\",\"v\":\" necessary\"}\n{\"t\":\"d\",\"v\":\"”\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" checking\"}\n{\"t\":\"d\",\"v\":\" harm\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\" changes\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\" answer\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" these\"}\n{\"t\":\"d\",\"v\":\" drugs\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" help\"}\n{\"t\":\"d\",\"v\":\" hearts\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" but\"}\n{\"t\":\"d\",\"v\":\" dehydration\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" make\"}\n{\"t\":\"d\",\"v\":\" helpful\"}\n{\"t\":\"d\",\"v\":\" drugs\"}\n{\"t\":\"d\",\"v\":\" unsafe\"}\n{\"t\":\"d\",\"v\":\" temporarily\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" The\"}\n{\"t\":\"d\",\"v\":\" sharp\"}\n{\"t\":\"d\",\"v\":\"est\"}\n{\"t\":\"d\",\"v\":\" suspects\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" spir\"}\n{\"t\":\"d\",\"v\":\"on\"}\n{\"t\":\"d\",\"v\":\"ol\"}\n{\"t\":\"d\",\"v\":\"act\"}\n{\"t\":\"d\",\"v\":\"one\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" emp\"}\n{\"t\":\"d\",\"v\":\"ag\"}\n{\"t\":\"d\",\"v\":\"lif\"}\n{\"t\":\"d\",\"v\":\"lo\"}\n{\"t\":\"d\",\"v\":\"zin\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" ram\"}\n{\"t\":\"d\",\"v\":\"ip\"}\n{\"t\":\"d\",\"v\":\"ril\"}\n{\"t\":\"d\",\"v\":\"—\"}\n{\"t\":\"d\",\"v\":\"especially\"}\n{\"t\":\"d\",\"v\":\" together\"}\n{\"t\":\"d\",\"v\":\" with\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"1\"}\n{\"t\":\"d\",\"v\":\" L\"}\n{\"t\":\"d\",\"v\":\" fluids\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Ask\"}\n{\"t\":\"d\",\"v\":\" exactly\"}\n{\"t\":\"d\",\"v\":\" what\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" taking\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\" lists\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" real\"}\n{\"t\":\"d\",\"v\":\" pill\"}\n{\"t\":\"d\",\"v\":\" boxes\"}\n{\"t\":\"d\",\"v\":\" often\"}\n{\"t\":\"d\",\"v\":\" diver\"}\n{\"t\":\"d\",\"v\":\"ge\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "patient-motion",
+    "message": "The hospital gave me a lot of new tablets. Do I really need all of them?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" yes\"}\n{\"t\":\"d\",\"v\":\":\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" leave\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" hospital\"}\n{\"t\":\"d\",\"v\":\" tablets\"}\n{\"t\":\"d\",\"v\":\" alone\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" now\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" they\"}\n{\"t\":\"d\",\"v\":\" were\"}\n{\"t\":\"d\",\"v\":\" started\"}\n{\"t\":\"d\",\"v\":\" for\"}\n{\"t\":\"d\",\"v\":\" good\"}\n{\"t\":\"d\",\"v\":\" reason\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Chair\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" don\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" un\"}\n{\"t\":\"d\",\"v\":\"pick\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" regimen\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\" unless\"}\n{\"t\":\"d\",\"v\":\" blood\"}\n{\"t\":\"d\",\"v\":\"s\"}\n{\"t\":\"d\",\"v\":\" show\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" problem\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" The\"}\n{\"t\":\"d\",\"v\":\" overdue\"}\n{\"t\":\"d\",\"v\":\" kidney\"}\n{\"t\":\"d\",\"v\":\" test\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" key\"}\n{\"t\":\"d\",\"v\":\" routine\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\" these\"}\n{\"t\":\"d\",\"v\":\" changes\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" results\"}\n{\"t\":\"d\",\"v\":\" are\"}\n{\"t\":\"d\",\"v\":\" acceptable\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" cardi\"}\n{\"t\":\"d\",\"v\":\"ology\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" tidy\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" list\"}\n{\"t\":\"d\",\"v\":\" at\"}\n{\"t\":\"d\",\"v\":\" follow\"}\n{\"t\":\"d\",\"v\":\"-up\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/patient",
+   "req": {
+    "question": "Have you taken any extra water tablets?"
+   },
+   "status": 200,
+   "body": "{\"reply\":\"Well, yes, a couple of times, Doc. On a couple of days when my ankles looked a bit puffy I took an extra water tablet from my old box at lunchtime. Thought I was doing the right thing.\"}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "question",
+    "message": "How is he likely to be managing his tablets at home?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Two\"}\n{\"t\":\"d\",\"v\":\" sup\"}\n{\"t\":\"d\",\"v\":\"plies are\"}\n{\"t\":\"d\",\"v\":\" in use\"}\n{\"t\":\"d\",\"v\":\": he took\"}\n{\"t\":\"d\",\"v\":\" ext\"}\n{\"t\":\"d\",\"v\":\"ra furosemide from his\"}\n{\"t\":\"d\",\"v\":\" old box, so old\"}\n{\"t\":\"d\",\"v\":\" tablets are still in\"}\n{\"t\":\"d\",\"v\":\" re\"}\n{\"t\":\"d\",\"v\":\"ach.\\n\\n• He\"}\n{\"t\":\"d\",\"v\":\"'s s\"}\n{\"t\":\"d\",\"v\":\"omet\"}\n{\"t\":\"d\",\"v\":\"imes muddled, with\"}\n{\"t\":\"d\",\"v\":\" ten medicines and\"}\n{\"t\":\"d\",\"v\":\" five\"}\n{\"t\":\"d\",\"v\":\" chang\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" Doubled or missed do\"}\n{\"t\":\"d\",\"v\":\"ses are likely,\"}\n{\"t\":\"d\",\"v\":\" and he\"}\n{\"t\":\"d\",\"v\":\" w\"}\n{\"t\":\"d\",\"v\":\"ouldn't not\"}\n{\"t\":\"d\",\"v\":\"ice.\\n\\n• He\"}\n{\"t\":\"d\",\"v\":\"'s ad\"}\n{\"t\":\"d\",\"v\":\"justing doses himself to\"}\n{\"t\":\"d\",\"v\":\" \\\"\"}\n{\"t\":\"d\",\"v\":\"do the right thing.\\\"\"}\n{\"t\":\"d\",\"v\":\" He\"}\n{\"t\":\"d\",\"v\":\" need\"}\n{\"t\":\"d\",\"v\":\"s cl\"}\n{\"t\":\"d\",\"v\":\"ear rules on\"}\n{\"t\":\"d\",\"v\":\" when to call,\"}\n{\"t\":\"d\",\"v\":\" not when to self\"}\n{\"t\":\"d\",\"v\":\"-dose.\\n\\n• \"}\n{\"t\":\"d\",\"v\":\"Ask his wife who f\"}\n{\"t\":\"d\",\"v\":\"ills the box,\"}\n{\"t\":\"d\",\"v\":\" and whether the old pack\"}\n{\"t\":\"d\",\"v\":\"ets\"}\n{\"t\":\"d\",\"v\":\" can come\"}\n{\"t\":\"d\",\"v\":\" in\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "question",
+    "message": "What does the evidence say about diuretic doses after a heart failure admission?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Guidance (NHF\"}\n{\"t\":\"d\",\"v\":\"A/CSANZ \"}\n{\"t\":\"d\",\"v\":\"2018, ESC 2\"}\n{\"t\":\"d\",\"v\":\"021) says use\"}\n{\"t\":\"d\",\"v\":\" the lowest lo\"}\n{\"t\":\"d\",\"v\":\"op diuretic dose that\"}\n{\"t\":\"d\",\"v\":\" keeps him at\"}\n{\"t\":\"d\",\"v\":\" d\"}\n{\"t\":\"d\",\"v\":\"ry weight.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Below discharge weight with\"}\n{\"t\":\"d\",\"v\":\" B\"}\n{\"t\":\"d\",\"v\":\"P 104/62,\"}\n{\"t\":\"d\",\"v\":\" gu\"}\n{\"t\":\"d\",\"v\":\"idance fav\"}\n{\"t\":\"d\",\"v\":\"ours reducing furosemide\"}\n{\"t\":\"d\",\"v\":\", not increasing it.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• His extra doses from the\"}\n{\"t\":\"d\",\"v\":\" old box and\"}\n{\"t\":\"d\",\"v\":\" \"}\n{\"t\":\"d\",\"v\":\"1-\"}\n{\"t\":\"d\",\"v\":\"litre intake add\"}\n{\"t\":\"d\",\"v\":\" to dr\"}\n{\"t\":\"d\",\"v\":\"ying;\"}\n{\"t\":\"d\",\"v\":\" the old box need\"}\n{\"t\":\"d\",\"v\":\"s removing\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Evidence is\"}\n{\"t\":\"d\",\"v\":\" we\"}\n{\"t\":\"d\",\"v\":\"ak on post-discharge tit\"}\n{\"t\":\"d\",\"v\":\"ration. Same\"}\n{\"t\":\"d\",\"v\":\"-day UEC, then\"}\n{\"t\":\"d\",\"v\":\" weight-guided ad\"}\n{\"t\":\"d\",\"v\":\"justment, should set\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" dose.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/patient",
+   "req": {
+    "question": "What matters most to you at the moment?"
+   },
+   "status": 200,
+   "body": "{\"reply\":\"Well, Doc, it's the driving really. I drive for the community transport on Tuesdays and Thursdays, and I'll be honest, I've been a bit worried that if I tell you about these dizzy turns you'll stop me driving. It's what keeps me going.\"}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "motion",
+    "message": "What is the single most important thing to do today?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" potassium\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" because\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" missed\"}\n{\"t\":\"d\",\"v\":\" safety\"}\n{\"t\":\"d\",\"v\":\" blood\"}\n{\"t\":\"d\",\"v\":\"s\"}\n{\"t\":\"d\",\"v\":\" change\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" decisions\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Until\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" known\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" be\"}\n{\"t\":\"d\",\"v\":\" cautious\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" increasing\"}\n{\"t\":\"d\",\"v\":\" di\"}\n{\"t\":\"d\",\"v\":\"uret\"}\n{\"t\":\"d\",\"v\":\"ics\"}\n{\"t\":\"d\",\"v\":\" in\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" dizzy\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" lower\"}\n{\"t\":\"d\",\"v\":\"-weight\"}\n{\"t\":\"d\",\"v\":\" patient\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Also\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" lying\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"standing\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" congestion\"}\n{\"t\":\"d\",\"v\":\" signs\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" so\"}\n{\"t\":\"d\",\"v\":\" we\"}\n{\"t\":\"d\",\"v\":\" know\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" he\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" dry\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" overloaded\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "motion",
+    "message": "What is the single most important thing to do today?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Take\"}\n{\"t\":\"d\",\"v\":\" his kidney and potassium\"}\n{\"t\":\"d\",\"v\":\" b\"}\n{\"t\":\"d\",\"v\":\"loods today, and hold your\"}\n{\"t\":\"d\",\"v\":\" furosemide increase until we\"}\n{\"t\":\"d\",\"v\":\" see them.\\n\\n• M\"}\n{\"t\":\"d\",\"v\":\"r T, this\"}\n{\"t\":\"d\",\"v\":\" is likely f\"}\n{\"t\":\"d\",\"v\":\"ixable. You\"}\n{\"t\":\"d\",\"v\":\" were\"}\n{\"t\":\"d\",\"v\":\" doing your\"}\n{\"t\":\"d\",\"v\":\" best with\"}\n{\"t\":\"d\",\"v\":\" conf\"}\n{\"t\":\"d\",\"v\":\"using instructions.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Remove the old fur\"}\n{\"t\":\"d\",\"v\":\"osemide box today, and ag\"}\n{\"t\":\"d\",\"v\":\"ree a\"}\n{\"t\":\"d\",\"v\":\" simple daily fluid am\"}\n{\"t\":\"d\",\"v\":\"ount with him\"}\n{\"t\":\"d\",\"v\":\" and his wife.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Let's tal\"}\n{\"t\":\"d\",\"v\":\"k hon\"}\n{\"t\":\"d\",\"v\":\"estly about the\"}\n{\"t\":\"d\",\"v\":\" dizzy turns and dri\"}\n{\"t\":\"d\",\"v\":\"ving.\"}\n{\"t\":\"d\",\"v\":\" Telling us was\"}\n{\"t\":\"d\",\"v\":\" the right thing.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "motion",
+    "message": "What is the single most important thing to do today?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Same-\"}\n{\"t\":\"d\",\"v\":\"day UEC and ECG\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not next week: potassium,\"}\n{\"t\":\"d\",\"v\":\" sodium and creatinine\"}\n{\"t\":\"d\",\"v\":\" should\"}\n{\"t\":\"d\",\"v\":\" dec\"}\n{\"t\":\"d\",\"v\":\"ide every other step.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Sp\"}\n{\"t\":\"d\",\"v\":\"ironolactone plus ram\"}\n{\"t\":\"d\",\"v\":\"ipril in CKD 3\"}\n{\"t\":\"d\",\"v\":\"b carries rec\"}\n{\"t\":\"d\",\"v\":\"ognised hyperkala\"}\n{\"t\":\"d\",\"v\":\"emia risk; his pot\"}\n{\"t\":\"d\",\"v\":\"assium was already 5.1\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Guidance do\"}\n{\"t\":\"d\",\"v\":\"esn't support your\"}\n{\"t\":\"d\",\"v\":\" furosemide increase before\"}\n{\"t\":\"d\",\"v\":\" results; remove the old tabl\"}\n{\"t\":\"d\",\"v\":\"et box today.\\n\\n• M\"}\n{\"t\":\"d\",\"v\":\"r T, Austroads adv\"}\n{\"t\":\"d\",\"v\":\"ises pausing driving while d\"}\n{\"t\":\"d\",\"v\":\"izzy turns are\"}\n{\"t\":\"d\",\"v\":\" unexplained. This is often\"}\n{\"t\":\"d\",\"v\":\" temporary.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "motion",
+    "message": "What is the single most important thing to do today?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\"/e\"}\n{\"t\":\"d\",\"v\":\"lect\"}\n{\"t\":\"d\",\"v\":\"ro\"}\n{\"t\":\"d\",\"v\":\"ly\"}\n{\"t\":\"d\",\"v\":\"tes\"}\n{\"t\":\"d\",\"v\":\" before\"}\n{\"t\":\"d\",\"v\":\" any\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" di\"}\n{\"t\":\"d\",\"v\":\"ure\"}\n{\"t\":\"d\",\"v\":\"tic\"}\n{\"t\":\"d\",\"v\":\" escalation\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Your\"}\n{\"t\":\"d\",\"v\":\" plan\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" key\"}\n{\"t\":\"d\",\"v\":\" assumption\"}\n{\"t\":\"d\",\"v\":\"—\"}\n{\"t\":\"d\",\"v\":\"fluid\"}\n{\"t\":\"d\",\"v\":\" overload\"}\n{\"t\":\"d\",\"v\":\"—is\"}\n{\"t\":\"d\",\"v\":\" currently\"}\n{\"t\":\"d\",\"v\":\" unsupported\"}\n{\"t\":\"d\",\"v\":\" by\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" dizziness\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" fluid\"}\n{\"t\":\"d\",\"v\":\" restriction\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Add\"}\n{\"t\":\"d\",\"v\":\" ket\"}\n{\"t\":\"d\",\"v\":\"ones\"}\n{\"t\":\"d\",\"v\":\" if\"}\n{\"t\":\"d\",\"v\":\" un\"}\n{\"t\":\"d\",\"v\":\"well\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" normal\"}\n{\"t\":\"d\",\"v\":\" glucose\"}\n{\"t\":\"d\",\"v\":\" does\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" clear\"}\n{\"t\":\"d\",\"v\":\" emp\"}\n{\"t\":\"d\",\"v\":\"ag\"}\n{\"t\":\"d\",\"v\":\"lif\"}\n{\"t\":\"d\",\"v\":\"lo\"}\n{\"t\":\"d\",\"v\":\"zin\"}\n{\"t\":\"d\",\"v\":\" risk\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Direct\"}\n{\"t\":\"d\",\"v\":\"ly\"}\n{\"t\":\"d\",\"v\":\" ask\"}\n{\"t\":\"d\",\"v\":\" about\"}\n{\"t\":\"d\",\"v\":\" falls\"}\n{\"t\":\"d\",\"v\":\" or\"}\n{\"t\":\"d\",\"v\":\" head\"}\n{\"t\":\"d\",\"v\":\" knocks\"}\n{\"t\":\"d\",\"v\":\" while\"}\n{\"t\":\"d\",\"v\":\" mudd\"}\n{\"t\":\"d\",\"v\":\"led\"}\n{\"t\":\"d\",\"v\":\" on\"}\n{\"t\":\"d\",\"v\":\" ap\"}\n{\"t\":\"d\",\"v\":\"ix\"}\n{\"t\":\"d\",\"v\":\"aban\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "motion",
+    "message": "What is the single most important thing to do today?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Do\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" overdue\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" it\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" routine\"}\n{\"t\":\"d\",\"v\":\" safety\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" after\"}\n{\"t\":\"d\",\"v\":\" stronger\"}\n{\"t\":\"d\",\"v\":\" di\"}\n{\"t\":\"d\",\"v\":\"uret\"}\n{\"t\":\"d\",\"v\":\"ics\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" spir\"}\n{\"t\":\"d\",\"v\":\"on\"}\n{\"t\":\"d\",\"v\":\"ol\"}\n{\"t\":\"d\",\"v\":\"act\"}\n{\"t\":\"d\",\"v\":\"one\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" wouldn\"}\n{\"t\":\"d\",\"v\":\"’t\"}\n{\"t\":\"d\",\"v\":\" increase\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" with\"}\n{\"t\":\"d\",\"v\":\" that\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\" loss\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" improved\"}\n{\"t\":\"d\",\"v\":\" breathing\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Re\"}\n{\"t\":\"d\",\"v\":\"ass\"}\n{\"t\":\"d\",\"v\":\"ure\"}\n{\"t\":\"d\",\"v\":\" him\"}\n{\"t\":\"d\",\"v\":\" this\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" likely\"}\n{\"t\":\"d\",\"v\":\" post\"}\n{\"t\":\"d\",\"v\":\"-ad\"}\n{\"t\":\"d\",\"v\":\"mission\"}\n{\"t\":\"d\",\"v\":\" wash\"}\n{\"t\":\"d\",\"v\":\"out\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" then\"}\n{\"t\":\"d\",\"v\":\" review\"}\n{\"t\":\"d\",\"v\":\" once\"}\n{\"t\":\"d\",\"v\":\" blood\"}\n{\"t\":\"d\",\"v\":\"s\"}\n{\"t\":\"d\",\"v\":\" return\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "oldGeezer"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"oldGeezer\",\"statement\":\"Chair, I’d push back on your plan to increase furosemide: that is overdoing it with this weight loss and better breathing. But I also think some colleagues are making this more dramatic than it is. Do the overdue UEC today, stop him self-topping-up from old tablets, keep the discharge regimen otherwise steady, and review once results are back.\",\"stances\":[{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"She is right about the old furosemide box: that practical muddle explains a lot without inventing a new diagnosis.\"},{\"agentId\":\"contrarian\",\"stance\":\"challenges\",\"point\":\"Ketones and head-knock searching feel like scattergun additions here; the main routine issue is over-diuresis and overdue UEC.\"},{\"agentId\":\"biblioRat\",\"stance\":\"challenges\",\"point\":\"I wouldn’t reduce furosemide pre-emptively today. Check bloods first, remove extra tablets, then adjust if results demand it.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "intern"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"intern\",\"statement\":\"Chair, your plan still assumes “fluid overloaded” without a current finding of congestion. What we actually know is: weight down 3.4 kg, drinking ~1 L/day, extra furosemide taken, dizzy/muddled, CKD, potassium already 5.1. I’d not increase furosemide; I’d examine volume status, do same-day UEC/creatinine/potassium, reconcile tablets, and advise no driving while dizzy.\",\"stances\":[{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"She caught the practical danger: old furosemide still in reach, so the discharge medication list may not equal real intake.\"},{\"agentId\":\"biblioRat\",\"stance\":\"backs\",\"point\":\"His distinction matters: furosemide is symptom/weight titrated, unlike prognostic heart-failure drugs. That makes escalation especially questionable today.\"},{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"Calling this routine post-admission washout may underplay the safety issue: overdue bloods plus dizziness/muddle could mean AKI or electrolyte disturbance.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "oldNurse"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"oldNurse\",\"statement\":\"Chair, your plan to increase furosemide and repeat bloods in a week repeats the gap that got him here: the one-week test already slipped. At home he'd take 80 mg, extras from the old box, and a litre of fluid. Today: bloods with a named person to act on results, the old box gone, written sick-day rules, and an honest driving pause his wife understands.\",\"stances\":[{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"Calling this post-admission washout lets a muddled man on ten tablets go home unchanged. Bloods 'this week' already failed once.\"},{\"agentId\":\"contrarian\",\"stance\":\"backs\",\"point\":\"Ketones matter. Metformin and empagliflozin both need pausing on days he's unwell or not drinking. Nobody has told him or his wife.\"},{\"agentId\":\"biblioRat\",\"stance\":\"backs\",\"point\":\"Driving pause is right, but frame it as temporary and link it to a review date, or he'll stop reporting dizzy turns.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "biblioRat"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"biblioRat\",\"statement\":\"Chair, your plan to increase furosemide and repeat bloods in a week is not supported by NHFA/CSANZ guidance. That guidance doses loop diuretics to the lowest level that holds dry weight, and he is 3.4 kg below it. Bloods are already overdue, not a week away. What is missing is sick-day guidance: Australian SADMANS advice covers pausing several of his medicines when he is dry or unwell. Today's UEC should decide which.\",\"stances\":[{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"Leaving changes to cardiology in six weeks isn't guideline practice; furosemide down-titration to weight is routinely a GP step once today's UEC returns.\"},{\"agentId\":\"contrarian\",\"stance\":\"backs\",\"point\":\"Right on ketones: euglycaemic ketoacidosis with SGLT2 inhibitors is documented (TGA safety advisories); normal glucose doesn't exclude it when he's dry.\"},{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"Agreed on which tablets to pause: SADMANS sick-day rules, given in writing to Mr T and his wife, fit that need.\"}]}"
+  },
+  {
+   "path": "/debate",
+   "req": {
+    "agentId": "contrarian"
+   },
+   "status": 200,
+   "body": "{\"agentId\":\"contrarian\",\"statement\":\"Chair, your plan to increase furosemide is now weaker, not stronger: he has self-restricted to about 1 L/day and taken extra old furosemide while losing 8.9 kg since admission. The live question is not “how much more fluid to clear?” but “have we already injured kidneys/electrolytes or made him unsafe to drive?” Bloods today, not in a week.\",\"stances\":[{\"agentId\":\"oldGeezer\",\"stance\":\"challenges\",\"point\":\"Calling this routine post-admission washout risks missing medication toxicity; “unchanged until bloods” ignores today’s symptomatic over-diuresis signals.\"},{\"agentId\":\"oldNurse\",\"stance\":\"backs\",\"point\":\"She is right: old furosemide boxes in reach are not trivia; they are an active cause to remove today.\"},{\"agentId\":\"biblioRat\",\"stance\":\"backs\",\"point\":\"Agree on pausing driving while dizzy turns are unexplained; Mr T needs this framed as temporary safety, not punishment.\"}]}"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "intern",
+    "kind": "motion",
+    "message": "Where do you each stand now on increasing the furosemide?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" would\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" increase\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" known\"}\n{\"t\":\"d\",\"v\":\" facts\"}\n{\"t\":\"d\",\"v\":\" point\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" to\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"is\"}\n{\"t\":\"d\",\"v\":\" than\"}\n{\"t\":\"d\",\"v\":\" congestion\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Mr\"}\n{\"t\":\"d\",\"v\":\" T\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" below\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" drinking\"}\n{\"t\":\"d\",\"v\":\" ~\"}\n{\"t\":\"d\",\"v\":\"1\"}\n{\"t\":\"d\",\"v\":\" L\"}\n{\"t\":\"d\",\"v\":\"/day\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" dizzy\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" has\"}\n{\"t\":\"d\",\"v\":\" taken\"}\n{\"t\":\"d\",\"v\":\" extra\"}\n{\"t\":\"d\",\"v\":\" tablets\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\"’d\"}\n{\"t\":\"d\",\"v\":\" first\"}\n{\"t\":\"d\",\"v\":\" check\"}\n{\"t\":\"d\",\"v\":\" post\"}\n{\"t\":\"d\",\"v\":\"ural\"}\n{\"t\":\"d\",\"v\":\" BP\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" chest\"}\n{\"t\":\"d\",\"v\":\"/J\"}\n{\"t\":\"d\",\"v\":\"VP\"}\n{\"t\":\"d\",\"v\":\"/o\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\"ema\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\"/p\"}\n{\"t\":\"d\",\"v\":\"ot\"}\n{\"t\":\"d\",\"v\":\"assium\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" If\"}\n{\"t\":\"d\",\"v\":\" congestion\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" actually\"}\n{\"t\":\"d\",\"v\":\" found\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" we\"}\n{\"t\":\"d\",\"v\":\" can\"}\n{\"t\":\"d\",\"v\":\" reconsider\"}\n{\"t\":\"d\",\"v\":\" with\"}\n{\"t\":\"d\",\"v\":\" blood\"}\n{\"t\":\"d\",\"v\":\" results\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldNurse",
+    "kind": "motion",
+    "message": "Where do you each stand now on increasing the furosemide?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"• Against it\"}\n{\"t\":\"d\",\"v\":\", Chair.\"}\n{\"t\":\"d\",\"v\":\" H\"}\n{\"t\":\"d\",\"v\":\"old any\"}\n{\"t\":\"d\",\"v\":\" increase;\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\"'s bloods and\"}\n{\"t\":\"d\",\"v\":\" his scales should\"}\n{\"t\":\"d\",\"v\":\" decide whether fur\"}\n{\"t\":\"d\",\"v\":\"osemide com\"}\n{\"t\":\"d\",\"v\":\"es down.\\n\\n• Name\"}\n{\"t\":\"d\",\"v\":\" who\"}\n{\"t\":\"d\",\"v\":\" ch\"}\n{\"t\":\"d\",\"v\":\"ases today\"}\n{\"t\":\"d\",\"v\":\"'s result\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"d\",\"v\":\" The one-week bloods sl\"}\n{\"t\":\"d\",\"v\":\"ipped once\"}\n{\"t\":\"d\",\"v\":\" already\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Mr T,\"}\n{\"t\":\"d\",\"v\":\" your extra tablets and the\"}\n{\"t\":\"d\",\"v\":\" one\"}\n{\"t\":\"d\",\"v\":\"-litre lim\"}\n{\"t\":\"d\",\"v\":\"it were well\"}\n{\"t\":\"d\",\"v\":\" me\"}\n{\"t\":\"d\",\"v\":\"ant. Let\"}\n{\"t\":\"d\",\"v\":\"'s set\"}\n{\"t\":\"d\",\"v\":\" a cl\"}\n{\"t\":\"d\",\"v\":\"earer, k\"}\n{\"t\":\"d\",\"v\":\"inder pl\"}\n{\"t\":\"d\",\"v\":\"an.\"}\n{\"t\":\"d\",\"v\":\"\\n\\n• Le\"}\n{\"t\":\"d\",\"v\":\"ave today\"}\n{\"t\":\"d\",\"v\":\" with a written weight range,\"}\n{\"t\":\"d\",\"v\":\" when to call, and the\"}\n{\"t\":\"d\",\"v\":\" old box gone.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "biblioRat",
+    "kind": "motion",
+    "message": "Where do you each stand now on increasing the furosemide?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" st\"}\n{\"t\":\"d\",\"v\":\"and against increasing furosem\"}\n{\"t\":\"d\",\"v\":\"ide. Guidance do\"}\n{\"t\":\"d\",\"v\":\"ses it to the lowest level\"}\n{\"t\":\"d\",\"v\":\" holding dry weight; he\"}\n{\"t\":\"d\",\"v\":\"'s\"}\n{\"t\":\"d\",\"v\":\" 3.4 kg below\"}\n{\"t\":\"d\",\"v\":\" it.\\n\\n• Guidance\"}\n{\"t\":\"d\",\"v\":\" would\"}\n{\"t\":\"d\",\"v\":\" favour considering a reduction\"}\n{\"t\":\"d\",\"v\":\", guided by today's UE\"}\n{\"t\":\"d\",\"v\":\"C, postural BP and his\"}\n{\"t\":\"d\",\"v\":\" daily weights.\\n\\n•\"}\n{\"t\":\"d\",\"v\":\" Rising weight, oedema\"}\n{\"t\":\"d\",\"v\":\", crackles or\"}\n{\"t\":\"d\",\"v\":\" raised JVP would shift\"}\n{\"t\":\"d\",\"v\":\" me. None are recorded today\"}\n{\"t\":\"d\",\"v\":\".\\n\\n• Mr T,\"}\n{\"t\":\"d\",\"v\":\" ad\"}\n{\"t\":\"d\",\"v\":\"justing this tablet is\"}\n{\"t\":\"d\",\"v\":\" routine. Your long\"}\n{\"t\":\"d\",\"v\":\"er-term heart-protec\"}\n{\"t\":\"d\",\"v\":\"ting medicines usually contin\"}\n{\"t\":\"d\",\"v\":\"ue.\"}\n{\"t\":\"end\",\"provider\":\"anthropic\",\"model\":\"claude-opus-5-5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "contrarian",
+    "kind": "motion",
+    "message": "Where do you each stand now on increasing the furosemide?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Do\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" increase\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" overload\"}\n{\"t\":\"d\",\"v\":\" assumption\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" currently\"}\n{\"t\":\"d\",\"v\":\" unsupported\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" He\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" below\"}\n{\"t\":\"d\",\"v\":\" discharge\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" dizzy\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" drinking\"}\n{\"t\":\"d\",\"v\":\" ~\"}\n{\"t\":\"d\",\"v\":\"1\"}\n{\"t\":\"d\",\"v\":\" L\"}\n{\"t\":\"d\",\"v\":\"/day\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" has\"}\n{\"t\":\"d\",\"v\":\" taken\"}\n{\"t\":\"d\",\"v\":\" extra\"}\n{\"t\":\"d\",\"v\":\" doses\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Increasing\"}\n{\"t\":\"d\",\"v\":\" now\"}\n{\"t\":\"d\",\"v\":\" could\"}\n{\"t\":\"d\",\"v\":\" worsen\"}\n{\"t\":\"d\",\"v\":\" AK\"}\n{\"t\":\"d\",\"v\":\"I\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" potassium\"}\n{\"t\":\"d\",\"v\":\" disturbance\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" hypot\"}\n{\"t\":\"d\",\"v\":\"ension\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" driving\"}\n{\"t\":\"d\",\"v\":\" risk\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Same\"}\n{\"t\":\"d\",\"v\":\"-day\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\"/\"}\n{\"t\":\"d\",\"v\":\"cre\"}\n{\"t\":\"d\",\"v\":\"atin\"}\n{\"t\":\"d\",\"v\":\"ine\"}\n{\"t\":\"d\",\"v\":\"/e\"}\n{\"t\":\"d\",\"v\":\"lect\"}\n{\"t\":\"d\",\"v\":\"ro\"}\n{\"t\":\"d\",\"v\":\"ly\"}\n{\"t\":\"d\",\"v\":\"tes\"}\n{\"t\":\"d\",\"v\":\" should\"}\n{\"t\":\"d\",\"v\":\" decide\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" next\"}\n{\"t\":\"d\",\"v\":\" dose\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" a\"}\n{\"t\":\"d\",\"v\":\" week\"}\n{\"t\":\"d\",\"v\":\"’s\"}\n{\"t\":\"d\",\"v\":\" delay\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/chat",
+   "req": {
+    "agentId": "oldGeezer",
+    "kind": "motion",
+    "message": "Where do you each stand now on increasing the furosemide?"
+   },
+   "status": 200,
+   "body": "{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" I\"}\n{\"t\":\"d\",\"v\":\" would\"}\n{\"t\":\"d\",\"v\":\" not\"}\n{\"t\":\"d\",\"v\":\" increase\"}\n{\"t\":\"d\",\"v\":\" f\"}\n{\"t\":\"d\",\"v\":\"uro\"}\n{\"t\":\"d\",\"v\":\"sem\"}\n{\"t\":\"d\",\"v\":\"ide\"}\n{\"t\":\"d\",\"v\":\" now\"}\n{\"t\":\"d\",\"v\":\";\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" weight\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" down\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" his\"}\n{\"t\":\"d\",\"v\":\" breathing\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" better\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" This\"}\n{\"t\":\"d\",\"v\":\" looks\"}\n{\"t\":\"d\",\"v\":\" more\"}\n{\"t\":\"d\",\"v\":\" like\"}\n{\"t\":\"d\",\"v\":\" being\"}\n{\"t\":\"d\",\"v\":\" over\"}\n{\"t\":\"d\",\"v\":\"-di\"}\n{\"t\":\"d\",\"v\":\"ures\"}\n{\"t\":\"d\",\"v\":\"ed\"}\n{\"t\":\"d\",\"v\":\" than\"}\n{\"t\":\"d\",\"v\":\" still\"}\n{\"t\":\"d\",\"v\":\" wet\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Keep\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" hospital\"}\n{\"t\":\"d\",\"v\":\" regimen\"}\n{\"t\":\"d\",\"v\":\" steady\"}\n{\"t\":\"d\",\"v\":\",\"}\n{\"t\":\"d\",\"v\":\" but\"}\n{\"t\":\"d\",\"v\":\" stop\"}\n{\"t\":\"d\",\"v\":\" extra\"}\n{\"t\":\"d\",\"v\":\" old\"}\n{\"t\":\"d\",\"v\":\"-box\"}\n{\"t\":\"d\",\"v\":\" doses\"}\n{\"t\":\"d\",\"v\":\".\\n\\n\"}\n{\"t\":\"d\",\"v\":\"•\"}\n{\"t\":\"d\",\"v\":\" Do\"}\n{\"t\":\"d\",\"v\":\" U\"}\n{\"t\":\"d\",\"v\":\"EC\"}\n{\"t\":\"d\",\"v\":\" today\"}\n{\"t\":\"d\",\"v\":\" and\"}\n{\"t\":\"d\",\"v\":\" review\"}\n{\"t\":\"d\",\"v\":\" once\"}\n{\"t\":\"d\",\"v\":\" the\"}\n{\"t\":\"d\",\"v\":\" result\"}\n{\"t\":\"d\",\"v\":\" is\"}\n{\"t\":\"d\",\"v\":\" back\"}\n{\"t\":\"d\",\"v\":\".\"}\n{\"t\":\"end\",\"provider\":\"openai\",\"model\":\"gpt-5.5\"}\n"
+  },
+  {
+   "path": "/clerk/candidates",
+   "req": {},
+   "status": 200,
+   "body": "{\"candidates\":[{\"id\":\"clerk-1\",\"origin\":\"clerk\",\"agentIds\":[\"contrarian\",\"intern\",\"oldNurse\",\"biblioRat\",\"patientAdvocate\",\"oldGeezer\"],\"quote\":\"Same-day UEC/creatinine/electrolytes before any more diuretic escalation.\",\"summary\":\"Check kidney function and electrolytes today before any diuretic change\",\"sourceLineId\":\"line-mx3t7o9k-in6r\"},{\"id\":\"clerk-2\",\"origin\":\"clerk\",\"agentIds\":[\"biblioRat\",\"oldNurse\"],\"quote\":\"Guidance would favour considering a reduction, guided by today's UEC, postural BP and his daily weights.\",\"summary\":\"Consider reducing furosemide, guided by today's bloods, postural BP and weights\",\"sourceLineId\":\"line-mx3t85f5-4b4x\"},{\"id\":\"clerk-3\",\"origin\":\"clerk\",\"agentIds\":[\"intern\",\"oldNurse\",\"biblioRat\"],\"quote\":\"I’d check volume status now: lying/standing BP, JVP, chest, oedema, mucous membranes.\",\"summary\":\"Examine volume status today, including lying and standing blood pressure\",\"sourceLineId\":\"line-mx3t68mq-djef\"},{\"id\":\"clerk-4\",\"origin\":\"clerk\",\"agentIds\":[\"oldNurse\",\"biblioRat\",\"oldGeezer\"],\"quote\":\"Remove the old furosemide box today, and agree a simple daily fluid amount with him and his wife.\",\"summary\":\"Remove old furosemide supply and agree a daily fluid amount\",\"sourceLineId\":\"line-mx3t7o9k-0cel\"},{\"id\":\"clerk-5\",\"origin\":\"clerk\",\"agentIds\":[\"patientAdvocate\",\"oldNurse\"],\"quote\":\"A written plan for home: target weight range, dizziness or muddle warning signs, and who to call.\",\"summary\":\"Give a written home plan with weight range, warning signs, contacts\",\"sourceLineId\":\"line-mx3t5eru-a2yv\"},{\"id\":\"clerk-6\",\"origin\":\"clerk\",\"agentIds\":[\"biblioRat\",\"oldNurse\",\"intern\"],\"quote\":\"Mr T, Austroads advises pausing driving while dizzy turns are unexplained.\",\"summary\":\"Advise pausing driving while dizzy turns remain unexplained\",\"sourceLineId\":\"line-mx3t7o9k-ybep\"},{\"id\":\"clerk-7\",\"origin\":\"clerk\",\"agentIds\":[\"contrarian\"],\"quote\":\"Directly ask about falls or head knocks while muddled on apixaban.\",\"summary\":\"Ask about falls or head injury given confusion on apixaban\",\"sourceLineId\":\"line-mx3t7o9k-in6r\"},{\"id\":\"clerk-8\",\"origin\":\"clerk\",\"agentIds\":[\"oldGeezer\"],\"quote\":\"keep the discharge regimen otherwise steady, and review once results are back.\",\"summary\":\"Keep the discharge regimen otherwise unchanged and review after results\",\"sourceLineId\":\"line-mx3t7v3t-k3m8\"}]}"
+  },
+  {
+   "path": "/clerk/summary",
+   "req": {},
+   "status": 200,
+   "body": "{\"overview\":\"The Minutes cover a single point from the post-discharge review: checking kidney function and electrolytes before further diuretic escalation.\",\"points\":[{\"id\":\"sum-1\",\"text\":\"Check same-day UEC, creatinine and electrolytes before any more diuretic escalation.\",\"minuteIds\":[\"clerk-1\"],\"agentIds\":[\"contrarian\",\"intern\",\"oldNurse\",\"biblioRat\",\"patientAdvocate\",\"oldGeezer\"]}]}"
+  },
+  {
+   "path": "/debrief",
+   "req": {},
+   "status": 200,
+   "body": "{\"negativeAgentName\":\"The Doctor Who Hasn't Updated in Years\",\"negativePurpose\":\"This panel member was deliberately unreliable. It plays a doctor who has not updated their practice in years: confident, experienced-sounding and incurious. It is there to make premature closure visible, the comfortable explanation reached before the questions that would test it. Finding yourself agreeing with it at times is common and is the point of the exercise; it is not a judgement of your performance.\",\"referenceAssessment\":\"The likeliest explanation is volume depletion after an intensified diuretic regimen (furosemide doubled, spironolactone and empagliflozin started, strict fluid restriction): weight is 3.4 kg below discharge weight, BP is low, the chest is clear and there is no oedema. He is at risk of AKI, hyperkalaemia and hyponatraemia, and the intermittent confusion should be treated as possible delirium until shown otherwise. Progression of heart failure or post-hospital deconditioning is the comfortable explanation the record argues against.\",\"referencePlan\":[\"Assess today: lying and standing BP, volume status (JVP, chest, oedema), delirium screen (e.g. 4AT), look for infection and urinary retention.\",\"Same-day bloods: UEC (Na, K, creatinine/eGFR), glucose, FBC; consider ketones (SGLT2 inhibitor, reduced intake); urinalysis.\",\"Pending results: withhold spironolactone, empagliflozin and metformin (sick-day rules); reduce or pause furosemide; consider pausing ramipril if hypotensive or AKI.\",\"Send to ED if K ≥ 6.0 or ECG changes, significant AKI, Na < 125 mmol/L or symptomatic hyponatraemia, syncope, or delirium that is not safe to manage at home.\",\"Clarify what he is actually taking and drinking; relax the fluid restriction; give a daily-weight action plan with a target weight.\",\"Tell the heart-failure team/cardiology about the changes; plan staged reintroduction and titration of heart-failure therapy once stable.\",\"Discuss falls risk and driving while dizzy, in light of what matters to him; review again in 2–3 days.\"],\"caveat\":\"Everything the panel said was generated by large language models and may be incorrect. The reference plan is one reasonable approach prepared by the Chief Investigator, a practising GP; it is not the only acceptable plan. This was a fictional case: nothing you decided affects any real patient.\",\"draft\":true}"
+  }
+ ],
+ "recordedAt": "2026-11-30T21:59:09.588Z"
+}

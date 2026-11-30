@@ -5,7 +5,7 @@ import { thinkingAgents, thinkingCardBack } from "../../shared/thinkingRoster";
 import type { AgentKey, PublicCase, StudyMode } from "../../shared/studyTypes";
 import { configureApi } from "../study/api";
 import { newCaseState, type CaseSlot, type CaseState } from "../study/state";
-import { clinicalWords, setTableConfig, type TableWords } from "../study/tableConfig";
+import { clinicalWords, setTableConfig, type DemoTable, type TableWords } from "../study/tableConfig";
 
 export type TableSpec =
   | { domain: "clinical"; caseId: string; mode: StudyMode }
@@ -39,11 +39,18 @@ const thinkingWords: TableWords = {
   recordButton: "Question",
 };
 
-/** Points every request at the demo API with this table, and sets who sits and how the table talks. */
-export const setUpTable = (spec: TableSpec, finishLabel: string) => {
-  configureApi({ base: "/api/quorum", body: () => ({ table: spec }), events: false });
+/** Points every request at the demo API with this table, and sets who sits and how the table talks. A demo table
+ * passes a replay: its recording answers from the browser instead of the server. */
+export const setUpTable = (
+  spec: TableSpec,
+  finishLabel: string,
+  replay?: { fetcher: (url: string, init: RequestInit) => Promise<Response>; demo: DemoTable },
+) => {
+  configureApi({ base: "/api/quorum", body: () => ({ table: spec }), events: false, fetcher: replay?.fetcher });
+  const demo = replay?.demo;
   if (spec.domain === "thinking") {
     setTableConfig({
+      demo,
       domain: "thinking",
       agents: thinkingAgents,
       cardBack: thinkingCardBack,
@@ -56,6 +63,7 @@ export const setUpTable = (spec: TableSpec, finishLabel: string) => {
   }
   const library = "caseId" in spec;
   setTableConfig({
+    demo,
     domain: "clinical",
     agents: studyAgents,
     cardBack: cardBackArt,

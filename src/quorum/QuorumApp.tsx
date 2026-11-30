@@ -7,44 +7,75 @@ import "../study/study.css";
 import "./quorum.css";
 import { applyRedactions, findRedactions, kindLabels, manualRedaction, placeholder, type Redaction } from "./anonymise";
 import { budgets, customCase, freshTable, setUpTable, slotFor, studyAgents, thinkingAgents, type Budget, type TableSpec } from "./demo";
+import { loadRecording, replayFetch, type Recording } from "./replay";
 
-type Route = "landing" | "training" | "consult" | "thinking";
+type Route = "landing" | "training" | "consult" | "thinking" | "clinical-demo" | "thinking-demo" | "signin";
 
 const routeOf = (path: string): Route =>
-  path.startsWith("/clinical/training") ? "training" : path.startsWith("/clinical/consult") ? "consult" : path.startsWith("/thinking") ? "thinking" : "landing";
+  path.startsWith("/clinical/demo")
+    ? "clinical-demo"
+    : path.startsWith("/thinking/demo")
+      ? "thinking-demo"
+      : path.startsWith("/signin")
+        ? "signin"
+        : path.startsWith("/clinical/training")
+          ? "training"
+          : path.startsWith("/clinical/consult")
+            ? "consult"
+            : path.startsWith("/thinking")
+              ? "thinking"
+              : "landing";
+
+/** Where to go after signing in: a path on this site only. */
+const nextPath = () => {
+  const next = new URLSearchParams(window.location.search).get("next") ?? "/";
+  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
+};
+const inviteHref = (next: string) => `/signin?next=${encodeURIComponent(next)}`;
 
 export function QuorumApp() {
   const route = routeOf(window.location.pathname);
-  // The study server keeps the demo's API off (a plain page there); the demo server asks for an invite first.
-  const [access, setAccess] = useState<"open" | "invite" | "closed">();
+  // The study server keeps the demo's API off (a plain page there). The demo server is open to everyone in demo mode
+  // (recorded sessions, no model calls); the live table asks for an invite.
+  const [access, setAccess] = useState<"open" | "demo" | "closed">();
   const [gated, setGated] = useState(false);
-  const check = () =>
+  useEffect(() => {
     fetch("/api/quorum/library")
       .then(async (response) => {
         if (response.headers.get("X-Quorum-Gate") === "invite") setGated(true);
         if (response.ok) return setAccess("open");
         const body = await response.json().catch(() => ({}));
-        if (response.status === 401 && body?.gate === "invite") return setAccess("invite");
+        if (response.status === 401 && body?.gate === "invite") return setAccess("demo");
         setAccess("closed");
       })
       .catch(() => setAccess("closed"));
-  useEffect(() => {
-    void check();
   }, []);
+  const thinking = route === "thinking" || route === "thinking-demo";
   useEffect(() => {
-    document.body.classList.toggle("body-thinking", route === "thinking");
-    document.title = route === "thinking" ? "Quorum · Thinking" : route === "landing" ? "Quorum" : "Quorum · Clinical";
-  }, [route]);
+    document.body.classList.toggle("body-thinking", thinking);
+    document.title = thinking ? "Quorum · Thinking" : route === "landing" || route === "signin" ? "Quorum" : "Quorum · Clinical";
+  }, [route, thinking]);
   if (access === undefined) return null;
   if (access === "closed") return <Closed />;
-  if (access === "invite") return <SignIn onIn={() => void check()} />;
+  if (route === "clinical-demo") return <DemoTable which="clinical" />;
+  if (route === "thinking-demo") return <DemoTable which="thinking" />;
+  if (route === "signin") {
+    if (access === "open") {
+      window.location.replace(nextPath());
+      return null;
+    }
+    return <SignIn next={nextPath()} />;
+  }
+  // The live table needs an invite on the demo server.
+  if (access === "demo" && route !== "landing") return <SignIn next={window.location.pathname} />;
   if (route === "training") return <Training />;
   if (route === "consult") return <Consult />;
   if (route === "thinking") return <Thinking />;
-  return <Landing gated={gated} />;
+  return <Landing gated={gated} demo={access === "demo"} />;
 }
 
-function SignIn({ onIn }: { onIn: () => void }) {
+function SignIn({ next }: { next: string }) {
+  const onIn = () => window.location.assign(next);
   const [id, setId] = useState("");
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
@@ -80,8 +111,11 @@ function SignIn({ onIn }: { onIn: () => void }) {
           void submit();
         }}
       >
-        <h2>This demo is by invitation</h2>
-        <p>Enter the WhatsApp number (with its country code) or the email address you asked for the invite with.</p>
+        <h2>The live table is by invitation</h2>
+        <p>
+          With an invite you bring your own case or question to the live panel. Enter the WhatsApp number (with its country code) or the
+          email address you asked for the invite with.
+        </p>
         <input
           type="text"
           inputMode="email"
@@ -95,6 +129,10 @@ function SignIn({ onIn }: { onIn: () => void }) {
           {busy ? "Checking…" : "Enter"}
         </button>
         {error && <p className="signin-error" role="alert">{error}</p>}
+        <p className="signin-demo">
+          No invite? <a href="/clinical/demo">Try a recorded clinical case</a> or <a href="/thinking/demo">watch a sample question</a>,
+          no sign-in needed. <a href="/">Back to the start</a>
+        </p>
         <p className="signin-note">
           Your number or address is only checked against the invite list; it is not stored with anything you do here. Nothing you type at
           the table is saved. A research prototype from Macquarie University, not a validated clinical tool.
@@ -117,12 +155,21 @@ function Closed() {
 
 // ================================================================ landing
 
-function Landing({ gated = false }: { gated?: boolean }) {
+function Landing({ gated = false, demo = false }: { gated?: boolean; demo?: boolean }) {
+  // In demo mode the live tables lead to the invite page first.
+  const live = (path: string) => (demo ? inviteHref(path) : path);
+  const inviteTag = demo ? <span className="invite-tag">Invite</span> : null;
   return (
     <div className="landing">
       <header className="landing-head">
         <span className="wordmark">Quorum</span>
         <p>A table of different minds. You chair it; you decide.</p>
+        {demo && (
+          <p className="demo-banner">
+            Try it now: the recorded demos need no sign-in and replay a real session. Have an invite?{" "}
+            <a href={inviteHref("/")}>Sign in for the live table</a>.
+          </p>
+        )}
       </header>
       <main className="doors">
         <section className="door door-clinical" aria-labelledby="door-clinical">
@@ -137,13 +184,20 @@ function Landing({ gated = false }: { gated?: boolean }) {
               <img key={agent.id} src={agent.art} alt="" />
             ))}
           </div>
+          <a className="mode-card demo-card" href="/clinical/demo">
+            <h3>Try a case now</h3>
+            <p>A heart failure follow-up with the patient in the room. A recorded session replays, so no sign-in is needed.</p>
+            <span className="mode-go">Open the demo case</span>
+          </a>
           <div className="door-modes">
-            <a className="mode-card" href="/clinical/training">
+            <a className="mode-card" href={live("/clinical/training")}>
+              {inviteTag}
               <h3>Training</h3>
               <p>Work through hard cases, with a simulated patient in the room if you like. A reference plan waits at the end.</p>
               <span className="mode-go">Open the case library</span>
             </a>
-            <a className="mode-card" href="/clinical/consult">
+            <a className="mode-card" href={live("/clinical/consult")}>
+              {inviteTag}
               <h3>Consultation</h3>
               <p>Bring your own case. It is anonymised in your browser, and you check every redaction, before anything is sent.</p>
               <span className="mode-go">Bring a case</span>
@@ -163,8 +217,14 @@ function Landing({ gated = false }: { gated?: boolean }) {
               <img key={agent.id} src={agent.art} alt="" />
             ))}
           </div>
+          <a className="mode-card demo-card" href="/thinking/demo">
+            <h3>Watch a sample question</h3>
+            <p>Should a researcher let AI draft their grant applications? A recorded table replays, so no sign-in is needed.</p>
+            <span className="mode-go">Open the demo table</span>
+          </a>
           <div className="door-modes single">
-            <a className="mode-card" href="/thinking">
+            <a className="mode-card" href={live("/thinking")}>
+              {inviteTag}
               <h3>Bring a question</h3>
               <p>A decision, a dilemma, a plan you are unsure of. No limit on questions, unless you want one.</p>
               <span className="mode-go">Sit down at the table</span>
@@ -202,6 +262,7 @@ function TablePage({
   finishLabel,
   onFinished,
   thinking = false,
+  replay,
 }: {
   spec: TableSpec;
   publicCase: PublicCase;
@@ -212,18 +273,27 @@ function TablePage({
   finishLabel: string;
   onFinished: () => void;
   thinking?: boolean;
+  /** A demo table: the recording answers instead of the server. */
+  replay?: Recording;
 }) {
   // Configure before the first render of the table.
   const ready = useRef(false);
   if (!ready.current) {
-    setUpTable(spec, finishLabel);
+    setUpTable(
+      spec,
+      finishLabel,
+      replay && {
+        fetcher: replayFetch(replay),
+        demo: { suggestions: replay.suggestions, plan: replay.domain === "clinical" ? replay.plan : undefined, inviteHref: inviteHref(thinking ? "/thinking" : "/") },
+      },
+    );
     ready.current = true;
   }
   const [caseState, setCaseState] = useState(initial);
   const slot: CaseSlot = useMemo(() => slotFor(publicCase, mode, library), [publicCase, mode, library]);
   return (
     <div className={`study quorum-table ${thinking ? "theme-thinking" : ""}`}>
-      <TopBar thinking={thinking} />
+      <TopBar thinking={thinking} demo={Boolean(replay)} />
       <CaseView
         slot={slot}
         caseIndex={0}
@@ -237,13 +307,18 @@ function TablePage({
   );
 }
 
-function TopBar({ thinking = false, back }: { thinking?: boolean; back?: { label: string; onClick: () => void } }) {
+function TopBar({ thinking = false, back, demo = false }: { thinking?: boolean; back?: { label: string; onClick: () => void }; demo?: boolean }) {
   return (
     <header className="study-header quorum-bar">
       <a className="bar-home" href="/">
         Quorum
       </a>
       <span className="study-meta">{thinking ? "Thinking" : "Clinical"}</span>
+      {demo && (
+        <span className="demo-chip" title="A recorded session replays: no model is called, and nothing you do is sent anywhere.">
+          Demo · recorded answers
+        </span>
+      )}
       {back ? (
         <button className="link" onClick={back.onClick}>
           <ArrowLeft size={14} /> {back.label}
@@ -270,6 +345,35 @@ function BudgetPicker({ value, onChange }: { value: string; onChange: (key: stri
         ))}
       </div>
     </fieldset>
+  );
+}
+
+// ================================================================ demo mode: a recorded session, open to everyone
+
+function DemoTable({ which }: { which: "clinical" | "thinking" }) {
+  const [recording, setRecording] = useState<Recording>();
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    loadRecording(which)
+      .then(setRecording)
+      .catch(() => setError("Could not load the demo."));
+  }, [which]);
+  if (error) return <Closed />;
+  if (!recording) return null;
+  const thinking = recording.domain === "thinking";
+  return (
+    <TablePage
+      thinking={thinking}
+      replay={recording}
+      spec={recording.spec}
+      publicCase={recording.publicCase ?? customCase(recording.spec as Exclude<TableSpec, { caseId: string }>)}
+      mode={recording.mode}
+      library={!thinking}
+      initial={freshTable({ 1: null, 2: null }, recording.seats)}
+      startWith={thinking ? recording.plan : undefined}
+      finishLabel="Back to the start"
+      onFinished={() => window.location.assign("/")}
+    />
   );
 }
 

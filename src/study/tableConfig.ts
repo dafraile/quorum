@@ -30,6 +30,16 @@ export type TableWords = {
   recordButton?: string;
 };
 
+/** Demo mode: a recorded session answers, so the table offers the recorded questions instead of a free-text box. */
+export type DemoTable = {
+  /** Questions from the recording, by seat (a panel member, "floor" or "patient") and round. */
+  suggestions: Array<{ seat: string; round: 1 | 2; text: string }>;
+  /** The Chair's plan, written for the visitor so the recorded panel can answer it. */
+  plan?: { diagnosis: string; plan: string; confidence: number };
+  /** Where "ask your own" leads (the invite page). */
+  inviteHref: string;
+};
+
 export type TableConfig = {
   domain: "clinical" | "thinking";
   agents: StudyAgent[];
@@ -41,6 +51,8 @@ export type TableConfig = {
   debrief: boolean;
   /** Label of the button that leaves the debrief or the record; the study's own labels when unset. */
   finishLabel?: string;
+  /** Set only on a demo table that replays a recording. */
+  demo?: DemoTable;
 };
 
 export const clinicalWords: TableWords = {
