@@ -15,27 +15,93 @@ const routeOf = (path: string): Route =>
 
 export function QuorumApp() {
   const route = routeOf(window.location.pathname);
-  // The demo's API is off on the public server until it is gated (QUORUM_DEMO); show a plain page there.
-  const [open, setOpen] = useState<boolean>();
-  useEffect(() => {
-    let cancelled = false;
+  // The study server keeps the demo's API off (a plain page there); the demo server asks for an invite first.
+  const [access, setAccess] = useState<"open" | "invite" | "closed">();
+  const [gated, setGated] = useState(false);
+  const check = () =>
     fetch("/api/quorum/library")
-      .then((response) => !cancelled && setOpen(response.ok))
-      .catch(() => !cancelled && setOpen(false));
-    return () => {
-      cancelled = true;
-    };
+      .then(async (response) => {
+        if (response.headers.get("X-Quorum-Gate") === "invite") setGated(true);
+        if (response.ok) return setAccess("open");
+        const body = await response.json().catch(() => ({}));
+        if (response.status === 401 && body?.gate === "invite") return setAccess("invite");
+        setAccess("closed");
+      })
+      .catch(() => setAccess("closed"));
+  useEffect(() => {
+    void check();
   }, []);
   useEffect(() => {
     document.body.classList.toggle("body-thinking", route === "thinking");
     document.title = route === "thinking" ? "Quorum · Thinking" : route === "landing" ? "Quorum" : "Quorum · Clinical";
   }, [route]);
-  if (open === undefined) return null;
-  if (!open) return <Closed />;
+  if (access === undefined) return null;
+  if (access === "closed") return <Closed />;
+  if (access === "invite") return <SignIn onIn={() => void check()} />;
   if (route === "training") return <Training />;
   if (route === "consult") return <Consult />;
   if (route === "thinking") return <Thinking />;
-  return <Landing />;
+  return <Landing gated={gated} />;
+}
+
+function SignIn({ onIn }: { onIn: () => void }) {
+  const [id, setId] = useState("");
+  const [error, setError] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const submit = async () => {
+    if (!id.trim() || busy) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const response = await fetch("/api/quorum/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: id.trim() }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok) return onIn();
+      setError(body?.error ?? "Could not sign in.");
+    } catch {
+      setError("Could not reach the server. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="landing closed signin">
+      <header className="landing-head">
+        <span className="wordmark">Quorum</span>
+        <p>A table of different minds. You chair it; you decide.</p>
+      </header>
+      <form
+        className="signin-card"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void submit();
+        }}
+      >
+        <h2>This demo is by invitation</h2>
+        <p>Enter the WhatsApp number (with its country code) or the email address you asked for the invite with.</p>
+        <input
+          type="text"
+          inputMode="email"
+          autoComplete="tel"
+          placeholder="+1 415 555 0123 or you@example.org"
+          value={id}
+          onChange={(event) => setId(event.target.value)}
+          aria-label="WhatsApp number or email address"
+        />
+        <button className="brass big" type="submit" disabled={busy || !id.trim()}>
+          {busy ? "Checking…" : "Enter"}
+        </button>
+        {error && <p className="signin-error" role="alert">{error}</p>}
+        <p className="signin-note">
+          Your number or address is only checked against the invite list; it is not stored with anything you do here. Nothing you type at
+          the table is saved. A research prototype from Macquarie University, not a validated clinical tool.
+        </p>
+      </form>
+    </div>
+  );
 }
 
 function Closed() {
@@ -51,7 +117,7 @@ function Closed() {
 
 // ================================================================ landing
 
-function Landing() {
+function Landing({ gated = false }: { gated?: boolean }) {
   return (
     <div className="landing">
       <header className="landing-head">
@@ -106,7 +172,20 @@ function Landing() {
           </div>
         </section>
       </main>
-      <footer className="landing-foot">The GP study runs separately, by invitation, under Macquarie University ethics approval.</footer>
+      <footer className="landing-foot">
+        The GP study runs separately, by invitation, under Macquarie University ethics approval.
+        {gated && (
+          <>
+            {" "}
+            <button
+              className="link"
+              onClick={() => void fetch("/api/quorum/signout", { method: "POST" }).then(() => window.location.reload())}
+            >
+              Sign out
+            </button>
+          </>
+        )}
+      </footer>
     </div>
   );
 }

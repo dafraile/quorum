@@ -1,0 +1,30 @@
+# The Quorum demo server (Clinical and Thinking) for invited guests. Same image as the study, separate app, so a demo
+# deploy or an invite-list change (which restarts the machine) never touches a study session.
+#   flyctl deploy --config fly.demo.toml --ha=false --remote-only
+# Secrets (never in this file): OPENAI_API_KEY, ANTHROPIC_API_KEY, QUORUM_INVITE_KEY, QUORUM_INVITES
+# (built locally by scripts/demo-invites.mjs from the untracked study-data/demo-invites.txt).
+app = "quorum-demo"
+primary_region = "syd"
+
+[build]
+
+[env]
+  QUORUM_DEMO = "on"
+  QUORUM_GATE = "invite"
+  QUORUM_STUDY = "off"
+  QUORUM_WORKBENCH = "off"
+  # Model calls per invite per day, and for the whole server per day (both reset at midnight UTC or on restart).
+  QUORUM_DAILY_PER_INVITE = "150"
+  QUORUM_DAILY_TOTAL = "1500"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Kept up so a guest never waits on a cold start or loses a streaming reply.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

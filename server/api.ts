@@ -10,6 +10,7 @@ import {
 } from "./prompts.ts";
 import { ProviderError, callStructured, isProviderId, providerStatus } from "./providers/index.ts";
 import { quorumEnabled, quorumRoutes } from "./quorum/api.ts";
+import { gateRoutes } from "./quorum/gate.ts";
 import { studyRoutes } from "./study/api.ts";
 
 export type ApiHandler = (req: IncomingMessage, res: ServerResponse) => Promise<void> | void;
@@ -150,7 +151,9 @@ const workbenchRoutes: Record<string, ApiHandler> =
 export const apiRoutes: Record<string, ApiHandler> = {
   "/api/runtime": handleRuntime,
   ...workbenchRoutes,
-  ...studyRoutes,
-  // The demo table (Clinical and Thinking) calls the models for anyone: off in production unless QUORUM_DEMO=on.
-  ...(quorumEnabled() ? quorumRoutes : {}),
+  // The demo server (quorum-demo) runs without the study: QUORUM_STUDY=off.
+  ...(process.env.QUORUM_STUDY === "off" ? {} : studyRoutes),
+  // The demo table (Clinical and Thinking) calls the models: off in production unless QUORUM_DEMO=on, and behind the
+  // invite list when QUORUM_GATE=invite.
+  ...(quorumEnabled() ? gateRoutes(quorumRoutes) : {}),
 };
