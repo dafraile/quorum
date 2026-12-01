@@ -1,8 +1,8 @@
 // Production server: serves the built client from dist/ and the same /api routes
 // the Vite dev server mounts. Build with `npm run build`, run with `npm start`.
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
-import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { createServer, type IncomingMessage } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { apiRoutes, sendJson } from "./api.ts";
@@ -23,6 +23,15 @@ const contentTypes: Record<string, string> = {
   ".ico": "image/x-icon",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
+};
+
+/** This server's own address, for the absolute URLs link previews need (index.html's __SITE_ORIGIN__). */
+const originOf = (req: IncomingMessage) => {
+  const host = String(req.headers.host ?? "").toLowerCase();
+  if (!/^[a-z0-9.-]+(:\d+)?$/.test(host)) return "";
+  const forwarded = String(req.headers["x-forwarded-proto"] ?? "").split(",")[0].trim();
+  const scheme = forwarded === "https" || forwarded === "http" ? forwarded : process.env.NODE_ENV === "production" ? "https" : "http";
+  return `${scheme}://${host}`;
 };
 
 const fileExists = async (filePath: string) => {
@@ -64,6 +73,11 @@ const server = createServer(async (req, res) => {
   }
   if (req.method === "HEAD") {
     res.end();
+    return;
+  }
+  if (path.basename(filePath) === "index.html") {
+    res.setHeader("Cache-Control", "no-cache");
+    res.end((await readFile(filePath, "utf8")).replaceAll("__SITE_ORIGIN__", originOf(req)));
     return;
   }
   createReadStream(filePath).pipe(res);
