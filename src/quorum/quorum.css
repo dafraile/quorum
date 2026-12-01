@@ -797,12 +797,35 @@ body.body-thinking {
   background: rgba(194, 154, 69, 0.28);
 }
 
+/* The invitation strip at the foot of the doors: each half continues its door's colour, so it reads as part of the doors. */
+.landing:has(.invite-strip) {
+  grid-template-rows: auto 1fr auto auto;
+}
+
+.invite-strip {
+  padding: 4px 16px 34px;
+  text-align: center;
+  background: linear-gradient(90deg, #0d231c 0%, #0d231c 50%, #13122a 50%, #13122a 100%);
+}
+
+.invite-strip p {
+  margin: 0;
+  font-size: 16px;
+  color: #eee3c8;
+}
+
 .demo-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
   margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .invite-strip {
+    background: #13122a;
+  }
 }
 
 .demo-actions a {

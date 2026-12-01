@@ -280,20 +280,10 @@ function Landing({ gated = false, demo = false }: { gated?: boolean; demo?: bool
         <span className="wordmark">Quorum</span>
         <p>A table of different minds. You chair it; you decide.</p>
         {demo && (
-          <>
-            <p className="demo-banner">
-              Try it now: the recorded demos below need no sign-in and replay a real session. The live table, with your own case or
-              question, is by invitation.
-            </p>
-            <div className="demo-actions">
-              <a className="brass big" href="/invite">
-                Request an invite
-              </a>
-              <a className="brass big ghost" href={inviteHref("/")}>
-                I have an invite
-              </a>
-            </div>
-          </>
+          <p className="demo-banner">
+            Try it now: the recorded demos below need no sign-in and replay a real session. The live table, with your own case or
+            question, is by invitation.
+          </p>
         )}
       </header>
       <main className="doors">
@@ -357,6 +347,19 @@ function Landing({ gated = false, demo = false }: { gated?: boolean; demo?: bool
           </div>
         </section>
       </main>
+      {demo && (
+        <section className="invite-strip" aria-label="Invitations">
+          <p>Want the live table, with your own case or question? It is open by invitation.</p>
+          <div className="demo-actions">
+            <a className="brass big" href="/invite">
+              Request an invite
+            </a>
+            <a className="brass big ghost" href={inviteHref("/")}>
+              I have an invite
+            </a>
+          </div>
+        </section>
+      )}
       <footer className="landing-foot">
         The GP study runs separately, by invitation, under Macquarie University ethics approval.
         {gated && (
