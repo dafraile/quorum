@@ -152,7 +152,7 @@ const workbenchRoutes: Record<string, ApiHandler> =
 export const apiRoutes: Record<string, ApiHandler> = {
   "/api/runtime": handleRuntime,
   ...workbenchRoutes,
-  // The demo server (quorum-demo) runs without the study: QUORUM_STUDY=off.
+  // The public server (wehavequorum) runs without the study: QUORUM_STUDY=off.
   ...(process.env.QUORUM_STUDY === "off" ? {} : studyRoutes),
   // The demo table (Clinical and Thinking) calls the models: off in production unless QUORUM_DEMO=on, and behind the
   // invite list when QUORUM_GATE=invite, where anyone can also ask for an invite.

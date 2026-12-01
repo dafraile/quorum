@@ -1,12 +1,14 @@
-# The Quorum demo server (Clinical and Thinking) for invited guests. Same image as the study, separate app, so a demo
-# deploy or an invite-list change (which restarts the machine) never touches a study session.
+# The public Quorum server (Clinical and Thinking), https://wehavequorum.fly.dev: recorded demos for everyone, the live
+# table for invited guests. Same image as the study, separate app, so a deploy or an invite-list change (which restarts
+# the machine) never touches a study session. (Until 2026-12-01 this was quorum-demo.fly.dev, which now redirects here:
+# fly.redirect.toml.)
 #   flyctl deploy --config fly.demo.toml --ha=false --remote-only
 # Secrets (never in this file): OPENAI_API_KEY, ANTHROPIC_API_KEY, QUORUM_INVITE_KEY, QUORUM_INVITES
 # (built locally by scripts/demo-invites.mjs from the untracked study-data/demo-invites.txt), QUORUM_ADMIN_TOKEN (reads the
 # invite requests: scripts/invite-requests.mjs).
 # The 1 GB volume keeps invite requests (invite-requests.jsonl) across restarts and deploys:
-#   flyctl volumes create quorum_demo_data --app quorum-demo --region syd --size 1
-app = "quorum-demo"
+#   flyctl volumes create quorum_demo_data --app wehavequorum --region syd --size 1
+app = "wehavequorum"
 primary_region = "syd"
 
 [build]

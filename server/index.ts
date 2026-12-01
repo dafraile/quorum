@@ -42,7 +42,17 @@ const fileExists = async (filePath: string) => {
   }
 };
 
+/** A retired address forwards everything to the current one (QUORUM_REDIRECT_TO=https://wehavequorum.fly.dev). */
+const redirectTo = process.env.QUORUM_REDIRECT_TO?.replace(/\/$/, "");
+
 const server = createServer(async (req, res) => {
+  if (redirectTo) {
+    // 301 for pages; 308 keeps the method and body for API calls from a page still open on the old address.
+    res.statusCode = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
+    res.setHeader("Location", `${redirectTo}${req.url || "/"}`);
+    res.end();
+    return;
+  }
   const pathname = decodeURIComponent(new URL(req.url || "/", "http://localhost").pathname);
 
   if (pathname.startsWith("/api/")) {

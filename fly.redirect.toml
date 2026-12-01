@@ -1,0 +1,23 @@
+# quorum-demo.fly.dev, the public server's first address (shared in the Cosmos WhatsApp group on 2026-12-01), now only
+# forwards every path to https://wehavequorum.fly.dev. A tiny machine that sleeps when idle and wakes on a request.
+#   flyctl deploy --config fly.redirect.toml --ha=false --remote-only
+app = "quorum-demo"
+primary_region = "syd"
+
+[build]
+
+[env]
+  QUORUM_REDIRECT_TO = "https://wehavequorum.fly.dev"
+  QUORUM_STUDY = "off"
+  QUORUM_WORKBENCH = "off"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

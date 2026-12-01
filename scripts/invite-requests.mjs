@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Invite requests left on the demo server's landing page (quorum-demo.fly.dev/invite). Nothing is sent to anyone: you
+// Invite requests left on the demo server's landing page (wehavequorum.fly.dev/invite). Nothing is sent to anyone: you
 // read the list, approve the people you want, and write to them yourself.
 //
 //   node scripts/invite-requests.mjs                  pending requests (newest first)
 //   node scripts/invite-requests.mjs --all            every request: pending, invited and dismissed
 //   node scripts/invite-requests.mjs approve <email>  adds the address to study-data/demo-invites.txt and updates the
-//                                                     server's invite list (restarts the demo machine, ~20 s)
+//                                                     server's invite list (restarts the machine, ~20 s)
 //   node scripts/invite-requests.mjs dismiss <email>  hides a request you will not take up (restore <email> undoes it)
 //
 // The admin token is study-data/demo-admin-token.txt (made on first run); the same value is the QUORUM_ADMIN_TOKEN secret
-// on quorum-demo. QUORUM_DEMO_URL points elsewhere (e.g. a local run).
+// on the Fly app (wehavequorum). QUORUM_DEMO_URL points elsewhere (e.g. a local run).
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +17,8 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const base = (process.env.QUORUM_DEMO_URL || "https://quorum-demo.fly.dev").replace(/\/$/, "");
+const app = "wehavequorum";
+const base = (process.env.QUORUM_DEMO_URL || `https://${app}.fly.dev`).replace(/\/$/, "");
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.resolve(repo, process.env.STUDY_DATA_DIR || "study-data");
 const tokenFile = path.join(dir, "demo-admin-token.txt");
@@ -27,7 +28,7 @@ const flyctl = process.env.FLYCTL || path.join(os.homedir(), ".fly/bin/flyctl");
 if (!existsSync(tokenFile)) {
   writeFileSync(tokenFile, randomBytes(32).toString("base64url"), { mode: 0o600 });
   console.log(`Made a new admin token in ${tokenFile}. Set it on the server once:`);
-  console.log(`  ${flyctl} secrets set --app quorum-demo QUORUM_ADMIN_TOKEN="$(cat ${tokenFile})"`);
+  console.log(`  ${flyctl} secrets set --app ${app} QUORUM_ADMIN_TOKEN="$(cat ${tokenFile})"`);
 }
 const token = readFileSync(tokenFile, "utf8").trim();
 
@@ -82,8 +83,8 @@ const main = async () => {
       encoding: "utf8",
       env: { ...process.env, STUDY_DATA_DIR: dir },
     });
-    console.log("Updating the invite list on quorum-demo (the demo machine restarts, about 20 s)…");
-    execFileSync(flyctl, ["secrets", "set", "--app", "quorum-demo", `QUORUM_INVITES=${digests}`], { stdio: ["ignore", "ignore", "inherit"] });
+    console.log(`Updating the invite list on ${app} (the machine restarts, about 20 s)…`);
+    execFileSync(flyctl, ["secrets", "set", "--app", app, `QUORUM_INVITES=${digests}`], { stdio: ["ignore", "ignore", "inherit"] });
     let after;
     for (let tries = 0; tries < 15 && after?.status !== "invited"; tries++) {
       after = await call("GET")

@@ -2,7 +2,7 @@
 // they would use Quorum for). Nothing is sent to them automatically; the researcher reviews the list and invites by hand
 // (scripts/invite-requests.mjs lists, approves and dismisses).
 //
-// Requests are appended to invite-requests.jsonl in QUORUM_DATA_DIR (or STUDY_DATA_DIR), which on quorum-demo is a
+// Requests are appended to invite-requests.jsonl in QUORUM_DATA_DIR (or STUDY_DATA_DIR), which on wehavequorum is a
 // small volume, so they survive restarts and invite-list updates. Listing needs Authorization: Bearer $QUORUM_ADMIN_TOKEN.
 import { timingSafeEqual } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
