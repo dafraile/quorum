@@ -81,13 +81,17 @@ const server = createServer(async (req, res) => {
   if (filePath.includes(`${path.sep}assets${path.sep}`)) {
     res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
   }
-  if (req.method === "HEAD") {
-    res.end();
+  if (path.basename(filePath) === "index.html") {
+    const page = Buffer.from((await readFile(filePath, "utf8")).replaceAll("__SITE_ORIGIN__", originOf(req)));
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Content-Length", page.length);
+    res.end(req.method === "HEAD" ? undefined : page);
     return;
   }
-  if (path.basename(filePath) === "index.html") {
-    res.setHeader("Cache-Control", "no-cache");
-    res.end((await readFile(filePath, "utf8")).replaceAll("__SITE_ORIGIN__", originOf(req)));
+  // The size up front: some link-preview fetchers (WhatsApp, Slack…) check it before taking an image.
+  res.setHeader("Content-Length", (await stat(filePath)).size);
+  if (req.method === "HEAD") {
+    res.end();
     return;
   }
   createReadStream(filePath).pipe(res);
