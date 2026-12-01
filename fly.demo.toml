@@ -2,7 +2,10 @@
 # deploy or an invite-list change (which restarts the machine) never touches a study session.
 #   flyctl deploy --config fly.demo.toml --ha=false --remote-only
 # Secrets (never in this file): OPENAI_API_KEY, ANTHROPIC_API_KEY, QUORUM_INVITE_KEY, QUORUM_INVITES
-# (built locally by scripts/demo-invites.mjs from the untracked study-data/demo-invites.txt).
+# (built locally by scripts/demo-invites.mjs from the untracked study-data/demo-invites.txt), QUORUM_ADMIN_TOKEN (reads the
+# invite requests: scripts/invite-requests.mjs).
+# The 1 GB volume keeps invite requests (invite-requests.jsonl) across restarts and deploys:
+#   flyctl volumes create quorum_demo_data --app quorum-demo --region syd --size 1
 app = "quorum-demo"
 primary_region = "syd"
 
@@ -16,6 +19,12 @@ primary_region = "syd"
   # Model calls per invite per day, and for the whole server per day (both reset at midnight UTC or on restart).
   QUORUM_DAILY_PER_INVITE = "150"
   QUORUM_DAILY_TOTAL = "1500"
+  # Where invite requests are kept (the volume below).
+  QUORUM_DATA_DIR = "/data"
+
+[mounts]
+  source = "quorum_demo_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 8080

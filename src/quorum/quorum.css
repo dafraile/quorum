@@ -797,6 +797,71 @@ body.body-thinking {
   background: rgba(194, 154, 69, 0.28);
 }
 
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.demo-actions a {
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.demo-actions .brass.ghost {
+  color: #e2bf6a;
+  border-color: rgba(226, 191, 106, 0.7);
+}
+
+.demo-actions .brass.ghost:hover {
+  background: rgba(226, 191, 106, 0.14);
+}
+
+.signin-field {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.signin-field em {
+  font-weight: 400;
+  font-style: normal;
+  color: #5a5446;
+}
+
+.signin-card textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(29, 42, 34, 0.35);
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #1d2a22;
+  resize: vertical;
+}
+
+.signin-card textarea:focus-visible {
+  outline: 2px solid #c29a45;
+  outline-offset: 1px;
+}
+
+.signin-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.signin-card .signin-go {
+  justify-self: start;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
 .signin-card .signin-demo {
   font-size: 14px;
 }

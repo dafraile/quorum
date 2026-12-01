@@ -43,7 +43,7 @@ export const identifierCandidates = (raw: string): string[] => {
 };
 
 /** The digest an identifier is listed under (what scripts/demo-invites.mjs writes), or undefined if it is not invited. */
-const invitedDigest = (raw: string) => {
+export const invitedDigest = (raw: string) => {
   const listed = invites();
   return identifierCandidates(raw)
     .map(digest)
@@ -106,21 +106,21 @@ const spend = (invite: string) => {
 const attempts = new Map<string, number[]>();
 const attemptWindowMs = 15 * 60 * 1000;
 const maxAttempts = 8;
-const clientOf = (req: IncomingMessage) =>
+export const clientOf = (req: IncomingMessage) =>
   String(req.headers["fly-client-ip"] ?? req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "unknown")
     .split(",")[0]
     .trim();
 
 // ------------------------------------------------------------------ routes
 
-const json = (res: ServerResponse, status: number, payload: unknown) => {
+export const json = (res: ServerResponse, status: number, payload: unknown) => {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store");
   res.end(JSON.stringify(payload));
 };
 
-const readJson = async (req: IncomingMessage) => {
+export const readJson = async (req: IncomingMessage) => {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {

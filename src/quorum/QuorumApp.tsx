@@ -9,7 +9,7 @@ import { applyRedactions, findRedactions, kindLabels, manualRedaction, placehold
 import { budgets, customCase, freshTable, setUpTable, slotFor, studyAgents, thinkingAgents, type Budget, type TableSpec } from "./demo";
 import { loadRecording, replayFetch, type Recording } from "./replay";
 
-type Route = "landing" | "training" | "consult" | "thinking" | "clinical-demo" | "thinking-demo" | "signin";
+type Route = "landing" | "training" | "consult" | "thinking" | "clinical-demo" | "thinking-demo" | "signin" | "request";
 
 const routeOf = (path: string): Route =>
   path.startsWith("/clinical/demo")
@@ -18,6 +18,8 @@ const routeOf = (path: string): Route =>
       ? "thinking-demo"
       : path.startsWith("/signin")
         ? "signin"
+        : path.startsWith("/invite")
+          ? "request"
         : path.startsWith("/clinical/training")
           ? "training"
           : path.startsWith("/clinical/consult")
@@ -53,7 +55,7 @@ export function QuorumApp() {
   const thinking = route === "thinking" || route === "thinking-demo";
   useEffect(() => {
     document.body.classList.toggle("body-thinking", thinking);
-    document.title = thinking ? "Quorum · Thinking" : route === "landing" || route === "signin" ? "Quorum" : "Quorum · Clinical";
+    document.title = thinking ? "Quorum · Thinking" : route === "landing" || route === "signin" || route === "request" ? "Quorum" : "Quorum · Clinical";
   }, [route, thinking]);
   if (access === undefined) return null;
   if (access === "closed") return <Closed />;
@@ -66,6 +68,7 @@ export function QuorumApp() {
     }
     return <SignIn next={nextPath()} />;
   }
+  if (route === "request") return access === "open" && !gated ? <Landing /> : <RequestInvite />;
   // The live table needs an invite on the demo server.
   if (access === "demo" && route !== "landing") return <SignIn next={window.location.pathname} />;
   if (route === "training") return <Training />;
@@ -130,14 +133,126 @@ function SignIn({ next }: { next: string }) {
         </button>
         {error && <p className="signin-error" role="alert">{error}</p>}
         <p className="signin-demo">
-          No invite? <a href="/clinical/demo">Try a recorded clinical case</a> or <a href="/thinking/demo">watch a sample question</a>,
-          no sign-in needed. <a href="/">Back to the start</a>
+          No invite yet? <a href="/invite">Request one</a>. Meanwhile, <a href="/clinical/demo">try a recorded clinical case</a> or{" "}
+          <a href="/thinking/demo">watch a sample question</a>, no sign-in needed. <a href="/">Back to the start</a>
         </p>
         <p className="signin-note">
           Your number or address is only checked against the invite list; it is not stored with anything you do here. Nothing you type at
           the table is saved. A research prototype from Macquarie University, not a validated clinical tool.
         </p>
       </form>
+    </div>
+  );
+}
+
+/** Anyone can ask for an invite. Requests are reviewed by hand; nothing is sent automatically. */
+function RequestInvite() {
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [note, setNote] = useState("");
+  const [website, setWebsite] = useState(""); // hidden from people; filled in only by bots
+  const [state, setState] = useState<"idle" | "busy" | "sent" | "invited">("idle");
+  const [error, setError] = useState<string>();
+  const submit = async () => {
+    if (!email.trim() || state === "busy") return;
+    setState("busy");
+    setError(undefined);
+    try {
+      const response = await fetch("/api/quorum/request-invite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), name: name.trim(), note: note.trim(), website }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok) return setState(body?.invited ? "invited" : "sent");
+      setError(body?.error ?? "Could not send the request.");
+    } catch {
+      setError("Could not reach the server. Please try again.");
+    }
+    setState("idle");
+  };
+  return (
+    <div className="landing closed signin">
+      <header className="landing-head">
+        <span className="wordmark">Quorum</span>
+        <p>A table of different minds. You chair it; you decide.</p>
+      </header>
+      {state === "sent" || state === "invited" ? (
+        <div className="signin-card" role="status">
+          <h2>{state === "sent" ? "Thank you, your request is in" : "You already have an invite"}</h2>
+          {state === "sent" ? (
+            <p>
+              Each request is read by a person, so it may take a few days. When your invite is ready we will email {email.trim()}, and you
+              sign in with that address.
+            </p>
+          ) : (
+            <p>That address is already on the invite list. Sign in with it to open the live table.</p>
+          )}
+          {state === "invited" && (
+            <a className="brass big signin-go" href={inviteHref("/")}>
+              Sign in
+            </a>
+          )}
+          <p className="signin-demo">
+            {state === "sent" && "Meanwhile, "}
+            <a href="/clinical/demo">try a recorded clinical case</a> or <a href="/thinking/demo">watch a sample question</a>.{" "}
+            <a href="/">Back to the start</a>
+          </p>
+        </div>
+      ) : (
+        <form
+          className="signin-card"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit();
+          }}
+        >
+          <h2>Request an invite</h2>
+          <p>
+            The live table is open by invitation while it is a research prototype. Leave your email and we will write to you when your
+            invite is ready. Each request is read by a person; nothing is sent automatically.
+          </p>
+          <label className="signin-field">
+            <span>Email</span>
+            <input
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.org"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </label>
+          <label className="signin-field">
+            <span>
+              Name <em>(optional)</em>
+            </span>
+            <input type="text" autoComplete="name" maxLength={100} value={name} onChange={(event) => setName(event.target.value)} />
+          </label>
+          <label className="signin-field">
+            <span>
+              What would you like to try it for? <em>(optional)</em>
+            </span>
+            <textarea rows={3} maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} />
+          </label>
+          <label className="signin-trap" aria-hidden="true">
+            Website
+            <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+          </label>
+          <button className="brass big" type="submit" disabled={state === "busy" || !email.trim()}>
+            {state === "busy" ? "Sending…" : "Request an invite"}
+          </button>
+          {error && <p className="signin-error" role="alert">{error}</p>}
+          <p className="signin-demo">
+            Already invited? <a href={inviteHref("/")}>Sign in</a>. Or <a href="/clinical/demo">try a recorded clinical case</a> now, no
+            sign-in needed. <a href="/">Back to the start</a>
+          </p>
+          <p className="signin-note">
+            Your email, name and note are kept only to review your request and write back to you. A research prototype from Macquarie
+            University, not a validated clinical tool.
+          </p>
+        </form>
+      )}
     </div>
   );
 }
@@ -165,10 +280,20 @@ function Landing({ gated = false, demo = false }: { gated?: boolean; demo?: bool
         <span className="wordmark">Quorum</span>
         <p>A table of different minds. You chair it; you decide.</p>
         {demo && (
-          <p className="demo-banner">
-            Try it now: the recorded demos need no sign-in and replay a real session. Have an invite?{" "}
-            <a href={inviteHref("/")}>Sign in for the live table</a>.
-          </p>
+          <>
+            <p className="demo-banner">
+              Try it now: the recorded demos below need no sign-in and replay a real session. The live table, with your own case or
+              question, is by invitation.
+            </p>
+            <div className="demo-actions">
+              <a className="brass big" href="/invite">
+                Request an invite
+              </a>
+              <a className="brass big ghost" href={inviteHref("/")}>
+                I have an invite
+              </a>
+            </div>
+          </>
         )}
       </header>
       <main className="doors">
