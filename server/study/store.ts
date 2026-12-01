@@ -213,7 +213,9 @@ export const createParticipant = async (input: CreateParticipantInput): Promise<
     // Instrument version: from 2026-11-30 live chat and debate see the Chair's own plan, the debate opens with
     // the unreliable card, and the table shows "We have Quorum" when every seated card has spoken. 2026-11-30b: an opened
     // card makes its full point straight away (no "Hear them out" click; hook_opened is logged with auto: true).
-    data: { design: oneCase ? "one-case" : "two-case", instrument: "2026-11-30b", allocation, sequence, providerMix: record.config.providerMix, pilot },
+    // 2026-12-01: with the Floor in focus every card takes the far side, so the Floor can always be reopened (before, the
+    // front card sat over it until another card was opened).
+    data: { design: oneCase ? "one-case" : "two-case", instrument: "2026-12-01", allocation, sequence, providerMix: record.config.providerMix, pilot },
   });
   return record;
 };
