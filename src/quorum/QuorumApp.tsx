@@ -362,7 +362,7 @@ function Landing({ gated = false, demo = false }: { gated?: boolean; demo?: bool
       )}
       <footer className="landing-foot">
         The GP study runs separately, by invitation, under Macquarie University ethics approval.
-        {gated && (
+        {gated && !demo && (
           <>
             {" "}
             <button

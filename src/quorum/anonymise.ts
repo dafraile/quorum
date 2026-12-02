@@ -79,7 +79,8 @@ const patterns: Array<{ kind: RedactionKind; pattern: RegExp; group?: number }> 
   { kind: "dva", pattern: /\b(DVA\s*(?:file\s*)?(?:no\.?|number|#)?\s*:?\s*[A-Z]{1,4}\s?\d{4,6}[A-Z]?)\b/gi, group: 1 },
   {
     kind: "health-id",
-    pattern: /\b(?:MRN|URN|UR|NHI|Patient\s*ID|Hospital\s*(?:no\.?|number)|Record\s*(?:no\.?|number)|CRN|Pension\s*(?:no\.?|number)|Concession\s*(?:no\.?|number))\s*[:#]?\s*([A-Z0-9-]{4,})\b/gi,
+    // The value must hold a digit: without that, "UR" swallowed the rest of "urgency", "urinary" and "urgent".
+    pattern: /\b(?:MRN|URN|UR|NHI|Patient\s*ID|Hospital\s*(?:no\.?|number)|Record\s*(?:no\.?|number)|CRN|Pension\s*(?:no\.?|number)|Concession\s*(?:no\.?|number))\s*[:#]?\s*((?=[A-Z0-9-]*\d)[A-Z0-9-]{4,})\b/gi,
     group: 1,
   },
   { kind: "phone", pattern: /(?:\+61\s?|\b0)[2-478](?:[\s-]?\d){8}\b/g },
