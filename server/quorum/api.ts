@@ -18,7 +18,18 @@ import type {
   StudyMode,
   Verdict,
 } from "../../shared/studyTypes.ts";
-import { callStructured, streamText, ProviderError, type ProviderId } from "../providers/index.ts";
+import {
+  callStructured as callProvider,
+  streamText as streamProvider,
+  providerStatus,
+  ProviderError,
+  type OnTextDelta,
+  type ProviderId,
+  type StructuredCall,
+  type StructuredResult,
+  type TextStreamCall,
+  type TextStreamResult,
+} from "../providers/index.ts";
 import {
   HttpError,
   agentList,
@@ -66,6 +77,66 @@ import {
   buildThinkingOpeningPrompt,
   thinkingOpeningSchema,
 } from "./thinkingPrompts.ts";
+
+// ---------------------------------------------------------------- one provider failing must not empty a seat
+//
+// The demo table is public-facing, so a provider running out of credit, losing its key, rate-limiting or going down
+// should not show guests a broken card. The seat answers from the other provider instead (QUORUM_FAILOVER=off turns
+// this off). The study routes do not use these wrappers: there the provider per seat is part of the instrument.
+
+const otherProvider = (id: ProviderId): ProviderId => (id === "openai" ? "anthropic" : "openai");
+
+/** Failures the other provider can cover: no credit, a bad key, rate limits, timeouts, or the provider being down. */
+const coverable = (error: unknown): error is ProviderError =>
+  error instanceof ProviderError && ([401, 402, 403, 408, 429].includes(error.status) || error.status >= 500);
+
+const canFailOver = (error: unknown, from: ProviderId): error is ProviderError =>
+  process.env.QUORUM_FAILOVER !== "off" && coverable(error) && providerStatus()[otherProvider(from)].live;
+
+const guestMessage = "This panel member could not answer just now. Please try again in a moment.";
+
+/** What a guest is told. Never the provider's own words: they can name billing pages, keys and limits. */
+const forGuest = (error: unknown) => {
+  if (!(error instanceof ProviderError)) return error;
+  console.error(`[quorum] ${error.provider} failed (${error.status}): ${error.message}`);
+  return new ProviderError(error.provider, error.status, guestMessage);
+};
+
+const callStructured = async (call: StructuredCall): Promise<StructuredResult> => {
+  try {
+    return await callProvider(call);
+  } catch (error) {
+    if (!canFailOver(error, call.provider)) throw forGuest(error);
+    const other = otherProvider(call.provider);
+    console.error(`[quorum] ${call.provider} failed (${error.status}), answering from ${other}: ${error.message}`);
+    try {
+      return await callProvider({ ...call, provider: other, model: undefined, webSearch: undefined });
+    } catch (second) {
+      throw forGuest(second);
+    }
+  }
+};
+
+const streamText = async (call: TextStreamCall, onDelta: OnTextDelta): Promise<TextStreamResult> => {
+  let started = false;
+  const forward: OnTextDelta = (delta) => {
+    started = true;
+    onDelta(delta);
+  };
+  try {
+    return await streamProvider(call, forward);
+  } catch (error) {
+    // Once words have reached the guest, a second voice cannot take over mid-sentence.
+    if (started || call.signal?.aborted || !canFailOver(error, call.provider)) throw forGuest(error);
+    const other = otherProvider(call.provider);
+    console.error(`[quorum] ${call.provider} failed (${error.status}), answering from ${other}: ${error.message}`);
+    try {
+      return await streamProvider({ ...call, provider: other, model: undefined }, forward);
+    } catch (second) {
+      throw forGuest(second);
+    }
+  }
+};
 
 type Domain = "clinical" | "thinking";
 
