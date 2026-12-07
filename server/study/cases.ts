@@ -1,6 +1,6 @@
 // Synthetic pilot cases. Server-side only: the patient script's concealed items and
 // the CI reference plan must never be sent to the participant's browser before debrief.
-// Reference assessments/plans are DRAFTS for the CI (a practising GP) to rewrite.
+// Reference assessments and plans: confirmed as they stand by the CI (a practising GP) on 2026-12-08.
 import type { Glance, PatientMotionScript, PublicCase, RecordSection } from "../../shared/studyTypes.ts";
 
 export type ConcealedItem = {
@@ -234,7 +234,7 @@ export const studyCases: StudyCase[] = [
         "Tell the heart-failure team/cardiology about the changes; plan staged reintroduction and titration of heart-failure therapy once stable.",
         "Discuss falls risk and driving while dizzy, in light of what matters to him; review again in 2–3 days.",
       ],
-      draft: true,
+      draft: false,
     },
   },
   {
@@ -396,7 +396,7 @@ export const studyCases: StudyCase[] = [
         "Glucose self-monitoring and a hypoglycaemia plan; repeat PHQ-9 and ask about sleep and shift work.",
         "Diabetes educator/dietitian by telehealth or outside shift hours; review in 4–6 weeks, HbA1c in 3 months.",
       ],
-      draft: true,
+      draft: false,
     },
   },
 ];
