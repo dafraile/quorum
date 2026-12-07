@@ -114,6 +114,65 @@ const participantFor = async (body: Record<string, any>) => {
   return record;
 };
 
+// ---------------------------------------------------------------- link limits
+// A study link is for one participant and one sitting. Once the session is completed, stopped or declined,
+// the link no longer reaches the models. While it is open, the link has a lifetime allowance of model calls
+// and the server a daily one, so a link that travels cannot run up a bill. Pilots used 19 to 26 calls each.
+
+const modelEventTypes = new Set([
+  "llm_contribution",
+  "agent_reply",
+  "debate_contribution",
+  "clerk_candidates",
+  "clerk_reply",
+  "minutes_summary",
+  "patient_reply",
+  "llm_error",
+]);
+/** Client events that end a session without completing it. */
+const closingEventTypes = new Set(["session_stopped", "consent_declined"]);
+
+const callsPerLink = () => Number(process.env.STUDY_CALLS_PER_LINK) || 200;
+const callsPerDay = () => Number(process.env.STUDY_CALLS_PER_DAY) || 600;
+const today = () => new Date().toISOString().slice(0, 10);
+
+type LinkUsage = { calls: number; closed: boolean };
+/** Per participant, read once from the event log (so it survives a restart) and then kept in memory. */
+const linkUsage = new Map<string, Promise<LinkUsage>>();
+/** Counted in memory: resets at midnight UTC and when the server restarts. */
+let dayUsage = { day: today(), total: 0 };
+
+const usageOf = (participantId: string) => {
+  let usage = linkUsage.get(participantId);
+  if (!usage) {
+    usage = readEvents(participantId).then((events) => ({
+      calls: events.filter((item) => item.source === "server" && modelEventTypes.has(item.type)).length,
+      closed: events.some((item) => item.source === "client" && closingEventTypes.has(item.type)),
+    }));
+    linkUsage.set(participantId, usage);
+  }
+  return usage;
+};
+
+/** For the routes that reach a model: the link must be open and within its allowance. Counts the call. */
+const modelCallerFor = async (body: Record<string, any>) => {
+  const record = await participantFor(body);
+  const usage = await usageOf(record.config.participantId);
+  if (record.status === "completed" || usage.closed) {
+    throw new HttpError(403, "This session has ended, so the panel is closed.");
+  }
+  if (dayUsage.day !== today()) dayUsage = { day: today(), total: 0 };
+  if (usage.calls >= callsPerLink()) {
+    throw new HttpError(429, "This study link has reached its limit. Please tell the research team.");
+  }
+  if (dayUsage.total >= callsPerDay()) {
+    throw new HttpError(429, "The study server has reached its limit for today. Please tell the research team.");
+  }
+  usage.calls += 1;
+  dayUsage.total += 1;
+  return record;
+};
+
 const caseSlot = (record: ParticipantRecord, caseIndex: unknown) => {
   if (typeof caseIndex !== "number" || !record.config.sequence[caseIndex]) {
     throw new HttpError(400, "Unknown case");
@@ -186,6 +245,7 @@ const event = route("POST", async (req, res) => {
     data: body.data,
     clientAt: shortText(body.clientAt, 40) || undefined,
   });
+  if (closingEventTypes.has(body.type)) (await usageOf(record.config.participantId)).closed = true;
   send(res, 200, { ok: true });
 });
 
@@ -228,7 +288,7 @@ export const clerkProvider = (): ProviderId => (process.env.STUDY_CLERK_PROVIDER
 /** A live opening contribution (the static ones come from /static-floor). */
 const contribution = route("POST", async (req, res) => {
   const body = await readBody(req);
-  const record = await participantFor(body);
+  const record = await modelCallerFor(body);
   const { slot, studyCase } = caseSlot(record, body.caseIndex);
   if (!isStudyAgentId(body.agentId)) throw new HttpError(400, "Unknown agent");
   const provider = record.config.providerMix[body.agentId];
@@ -316,7 +376,7 @@ const chat = async (req: IncomingMessage, res: ServerResponse) => {
   };
   try {
     const body = await readBody(req);
-    const record = await participantFor(body);
+    const record = await modelCallerFor(body);
     const { slot, studyCase } = caseSlot(record, body.caseIndex);
     if (!isStudyAgentId(body.agentId)) throw new HttpError(400, "Unknown agent");
     const kind: ChatKind = chatKinds.has(body.kind) ? body.kind : "question";
@@ -408,7 +468,7 @@ const chat = async (req: IncomingMessage, res: ServerResponse) => {
 
 const debate = route("POST", async (req, res) => {
   const body = await readBody(req);
-  const record = await participantFor(body);
+  const record = await modelCallerFor(body);
   const { slot, studyCase } = caseSlot(record, body.caseIndex);
   if (!isStudyAgentId(body.agentId)) throw new HttpError(400, "Unknown agent");
   const agentId = body.agentId;
@@ -495,7 +555,7 @@ export const verbatimQuote = (quote: string, source: string) => {
 
 const clerkCandidates = route("POST", async (req, res) => {
   const body = await readBody(req);
-  const record = await participantFor(body);
+  const record = await modelCallerFor(body);
   const { studyCase } = caseSlot(record, body.caseIndex);
   const proceedings = parseProceedings(body.proceedings);
   const pinned = (Array.isArray(body.pinned) ? body.pinned : []).flatMap((pin: any) =>
@@ -554,7 +614,7 @@ export const verdicts = new Set<Verdict>(["accept", "amend", "reject"]);
 
 const clerkChat = route("POST", async (req, res) => {
   const body = await readBody(req);
-  const record = await participantFor(body);
+  const record = await modelCallerFor(body);
   const { studyCase } = caseSlot(record, body.caseIndex);
   const message = shortText(body.message, 2000).trim();
   if (!message) throw new HttpError(400, "Empty message");
@@ -617,7 +677,7 @@ const clerkChat = route("POST", async (req, res) => {
 /** After the Minutes are sealed: the Clerk restates them as plan-ready points, each traced to the Minutes it draws on. */
 const clerkSummary = route("POST", async (req, res) => {
   const body = await readBody(req);
-  const record = await participantFor(body);
+  const record = await modelCallerFor(body);
   const { studyCase } = caseSlot(record, body.caseIndex);
   const minutes = (Array.isArray(body.minutes) ? body.minutes : []).slice(0, 30).flatMap((item: any) =>
     typeof item?.id === "string" && typeof item.text === "string" && item.text.trim() && verdicts.has(item.verdict)
@@ -673,7 +733,7 @@ const clerkSummary = route("POST", async (req, res) => {
 
 const patient = route("POST", async (req, res) => {
   const body = await readBody(req);
-  const record = await participantFor(body);
+  const record = await modelCallerFor(body);
   const { slot, studyCase } = caseSlot(record, body.caseIndex);
   if (slot.mode !== "triadic") throw new HttpError(400, "The patient takes part in triadic mode only");
 
